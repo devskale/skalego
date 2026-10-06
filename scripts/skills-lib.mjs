@@ -45,6 +45,12 @@ function expand(s) {
     entry.type = 'pi-skillset';
     entry.names = inst.slice('pi-skillset:'.length).split(',').map((x) => x.trim()).filter(Boolean);
     entry.source = DEFAULT_SOURCE;
+  } else if (inst.startsWith('pi-or-npx:')) {
+    // pi-or-npx:<skill> — pi-native when pi is installed (package whitelist,
+    // no symlink conflict), npx skills (vercel-labs, 80+ agents) otherwise.
+    entry.type = 'pi-or-npx';
+    entry.name = inst.slice('pi-or-npx:'.length).trim();
+    entry.source = DEFAULT_SOURCE;
   } else if (inst.startsWith('command:')) {
     entry.type = 'command';
     entry.install = inst.slice('command:'.length);
@@ -80,19 +86,21 @@ set -euo pipefail
     return head + skill.install + '\n';
   }
 
-  if (skill.type === 'pi-skill' || skill.type === 'pi-skillset') {
-    const names = skill.type === 'pi-skill' ? [skill.title || slug] : skill.names;
+  if (skill.type === 'pi-skill' || skill.type === 'pi-skillset' || skill.type === 'pi-or-npx') {
+    const names = skill.type === 'pi-skill' ? [skill.title || slug] : skill.type === 'pi-or-npx' ? [skill.name] : skill.names;
     const namesJson = JSON.stringify(names);
     // Ensure the pi package is installed, then idempotently add the skill name(s)
     // to that package's `skills` whitelist in settings.json. (pi-native enable;
     // avoids the loose-symlink vs package co-load conflict.)
+    // pi-or-npx: falls back to `npx skills add` (open agent-skills CLI) when
+    // pi isn't installed — one slug, both worlds, no conflict path taken.
     return head + `
 SOURCE="${skill.source}"
 PKG="git:github.com/\${SOURCE}"
 SETTINGS="\$HOME/.pi/agent/settings.json"
-command -v pi >/dev/null 2>&1 || { echo "✗ pi not found — install it first: https://pi.dev" >&2; exit 1; }
-grep -q "\${SOURCE}" "\${SETTINGS}" 2>/dev/null || pi install "\${PKG}"
-python3 - '${namesJson}' "\${SOURCE}" <<'PY'
+if command -v pi >/dev/null 2>&1; then
+  grep -q "\${SOURCE}" "\${SETTINGS}" 2>/dev/null || pi install "\${PKG}"
+  python3 - '${namesJson}' "\${SOURCE}" <<'PY'
 import json, sys, pathlib
 names = json.loads(sys.argv[1]); src = sys.argv[2]
 p = pathlib.Path.home() / ".pi/agent/settings.json"
@@ -107,6 +115,15 @@ for n in names:
 p.write_text(json.dumps(s, indent=2) + "\\n")
 print("✓ enabled " + ", ".join(names) + " — restart pi to load")
 PY
+else
+  echo "ℹ pi not found — installing via the open skills CLI (npx) instead"
+  command -v npx >/dev/null 2>&1 || { echo "✗ neither pi nor npx found — install one: https://pi.dev or https://nodejs.org" >&2; exit 1; }
+  npx -y skills@latest add "https://github.com/\${SOURCE}" --skill ${skill.name} -g -y </dev/null
+  # CLI mitliefern: das visualize-Kommando in den PATH (~/.local/bin), damit
+  # der Skill nicht nur im Agenten lebt, sondern auch im Terminal tippbar ist.
+  SKILL_DIR="\$HOME/.agents/skills/${skill.name}"
+  [ -x "\${SKILL_DIR}/install.sh" ] && "\${SKILL_DIR}/install.sh" || echo "ℹ CLI-Install übersprungen (kein install.sh) — Skill liegt in \${SKILL_DIR}"
+fi
 `;
   }
 

@@ -41,7 +41,7 @@ skills:
       how: "TDD an vorab vereinbarten Nähten, wo möglich. Typprüfung regelmäßig, einzelne Testdateien häufig, die ganze Suite einmal am Ende. Schließt mit /code-review und committet auf den aktuellen Branch."
   - slug: visualize
     desc: "Jedes Thema als EINE eigenständige HTML-Seite — House-Skin mit 4 Flavors, parallele Quality-Gates, AI-Slop-Lint (fail-closed), stabile Share-URLs (Re-Share editiert in place)."
-    install: "command:npx -y skills@latest add https://github.com/devskale/skale-skills --skill visualize -g -y </dev/null"
+    install: "pi-or-npx:visualize"
     details:
       how: "Installiert den visualize-Skill über den offenen skills-CLI (80+ Agenten: pi, Claude Code, Codex, Cursor, OpenCode …) nach ~/.agents/skills/. Das `visualize`-CLI (bash + python3) baut eine Seite aus dem House-Skin, prüft sie mit `visualize gate` (validate + slop + chartcheck, parallel) und teilt sie mit stabiler URL — Pin-Ledger mappt Datei → URL, Re-Share ist ein PUT in place. Ohne pi: funktioniert auch standalone; der Slop-Lint läuft offline mit dem Hardban-Subset."
   - slug: web
