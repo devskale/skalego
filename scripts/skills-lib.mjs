@@ -179,7 +179,11 @@ s = json.loads(p.read_text())
 pkg = next((x for x in s.get("packages", []) if isinstance(x, dict) and src in x.get("source", "")), None)
 if pkg is None:
     raise SystemExit("package %s not found in %s — run: pi install git:github.com/%s" % (src, p, src))
-pkg["skills"] = names  # whitelist = EXACTLY the requested skills
+if names == ["all"]:
+    pkg.pop("skills", None)  # no whitelist → pi loads every skill in the package
+    names = ["(all skills in the package)"]
+else:
+    pkg["skills"] = names  # whitelist = EXACTLY the requested skills
 known = set(json.loads(r'''${namesJson}'''))
 unknown = [n for n in names if n not in known]
 if unknown:
