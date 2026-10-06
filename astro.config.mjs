@@ -6,7 +6,7 @@ import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildRegistry, bashScript, notFoundText } from './scripts/skills-lib.mjs';
+import { buildRegistry, bashScript, notFoundText, piScript } from './scripts/skills-lib.mjs';
 
 // skillsStatic — write one static install-script file per skill into dist/s/<slug>
 // at build done. Serves `curl -fsSL https://skale.dev/s/<slug> | bash` from plain
@@ -25,6 +25,8 @@ function skillsStatic() {
           fs.writeFileSync(path.join(sDir, slug), bashScript(skill, slug));
         }
         fs.writeFileSync(path.join(sDir, 'available'), notFoundText(registry));
+        // /s/pi — generic installer with runtime args (subskill-precise whitelist)
+        fs.writeFileSync(path.join(sDir, 'pi'), piScript(registry));
         logger.info(
           `skills-static: wrote ${Object.keys(registry).length} install scripts → dist/s/ (${Object.keys(registry).join(', ')})`
         );

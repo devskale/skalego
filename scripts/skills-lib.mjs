@@ -140,3 +140,52 @@ export function notFoundText(registry) {
     `browse: https://skale.dev/skills\n`
   );
 }
+
+// Generic pi installer with runtime args: /s/pi <skill> [<skill>…]
+// Installs the skale-skills package (if missing) and reduces the pi skills
+// whitelist to EXACTLY the named skills — one command, subskill-precise.
+// No args → prints usage + the installable names (the pi-* registry entries).
+export function piScript(registry) {
+  const piSkills = Object.values(registry)
+    .filter((s) => s.type === 'pi-skill' || s.type === 'pi-skillset' || s.type === 'pi-or-npx')
+    .flatMap((s) => (s.type === 'pi-skillset' ? s.names : [s.type === 'pi-or-npx' ? s.name : s.title]));
+  const namesJson = JSON.stringify([...new Set(piSkills)]);
+  return `#!/usr/bin/env bash
+# pi — install skale-skills into pi with a per-skill whitelist.
+#   curl -fsSL https://skale.dev/s/pi | bash -s visualize
+#   curl -fsSL https://skale.dev/s/pi | bash -s fetch-url web-search surf
+#   (no args → list installable skills)
+set -euo pipefail
+
+SOURCE="${'devskale/skale-skills'}"
+PKG="git:github.com/\${SOURCE}"
+SETTINGS="\$HOME/.pi/agent/settings.json"
+command -v pi >/dev/null 2>&1 || { echo "✗ pi not found — install it first: https://pi.dev" >&2; exit 1; }
+
+NAMES="\$*"
+if [ -z "\${NAMES}" ]; then
+  echo "usage: curl -fsSL https://skale.dev/s/pi | bash -s <skill> [<skill>…]"
+  echo "installable: ${[...new Set(piSkills)].join(', ')}"
+  echo "browse: https://skale.dev/skills"
+  exit 0
+fi
+
+grep -q "\${SOURCE}" "\${SETTINGS}" 2>/dev/null || pi install "\${PKG}"
+python3 - "\${NAMES}" "\${SOURCE}" <<'PY'
+import json, sys, pathlib
+names = sys.argv[1].split(); src = sys.argv[2]
+p = pathlib.Path.home() / ".pi/agent/settings.json"
+s = json.loads(p.read_text())
+pkg = next((x for x in s.get("packages", []) if isinstance(x, dict) and src in x.get("source", "")), None)
+if pkg is None:
+    raise SystemExit("package %s not found in %s — run: pi install git:github.com/%s" % (src, p, src))
+pkg["skills"] = names  # whitelist = EXACTLY the requested skills
+known = set(json.loads(r'''${namesJson}'''))
+unknown = [n for n in names if n not in known]
+if unknown:
+    print("⚠ not in the skale.dev registry (installed anyway): " + ", ".join(unknown))
+p.write_text(json.dumps(s, indent=2) + "\\n")
+print("✓ pi loads exactly: " + ", ".join(names) + " — restart pi")
+PY
+`;
+}
