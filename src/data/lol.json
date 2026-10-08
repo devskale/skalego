@@ -1,0 +1,128 @@
+{
+  "updated": "2026-10-08",
+  "boards": [
+    {
+      "id": "llm",
+      "label": "LLM-Intelligenz",
+      "metric": "AA Intelligence Index v4.3.2",
+      "unit": "Index (höher = besser)",
+      "source": "Artificial Analysis",
+      "sourceUrl": "https://artificialanalysis.ai/",
+      "top": [
+        { "name": "Claude Opus 5.5 (max)", "org": "Anthropic", "score": "58", "open": false, "icon": "anthropic" },
+        { "name": "Claude Sonnet 5.5 (max)", "org": "Anthropic", "score": "56", "open": false, "icon": "anthropic" },
+        { "name": "Claude Opus 5.5 (high)", "org": "Anthropic", "score": "55", "open": false, "icon": "anthropic" },
+        { "name": "Claude Fable 5.1 (max)", "org": "Anthropic", "score": "54", "open": false, "icon": "anthropic" },
+        { "name": "GPT-6 Astra (max)", "org": "OpenAI", "score": "53", "open": false, "icon": "openai" },
+        { "name": "Gemini 4 Argon (high)", "org": "Google", "score": "52", "open": false, "icon": "google" },
+        { "name": "GPT-6.1 Sol (max)", "org": "OpenAI", "score": "51", "open": false, "icon": "openai" },
+        { "name": "Claude Opus 5.5 (medium)", "org": "Anthropic", "score": "50", "open": false, "icon": "anthropic" }
+      ]
+    },
+    {
+      "id": "embeddings",
+      "label": "Embedding-Modelle",
+      "metric": "MTEB (Overall)",
+      "unit": "Score (höher = besser)",
+      "source": "MTEB Leaderboard (Hugging Face)",
+      "sourceUrl": "https://huggingface.co/spaces/mteb/leaderboard",
+      "top": [
+        { "name": "Gemini Embedding 001", "org": "Google", "score": "68.3", "open": false, "icon": "google" },
+        { "name": "Qwen3-Embedding-8B", "org": "Alibaba", "score": "67.9", "open": true, "icon": "alibabacloud" },
+        { "name": "NV-Embed-v2", "org": "NVIDIA", "score": "67.3", "open": true, "icon": "nvidia" },
+        { "name": "Voyage-Large-2", "org": "Voyage AI", "score": "67.0", "open": false },
+        { "name": "Cohere Embed v4", "org": "Cohere", "score": "66.7", "open": false },
+        { "name": "text-embedding-3-large", "org": "OpenAI", "score": "66.5", "open": false, "icon": "openai" },
+        { "name": "BGE-Large-v2", "org": "BAAI", "score": "65.9", "open": true }
+      ]
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal-Agents",
+      "metric": "Terminal-Bench 4.0",
+      "unit": "% gelöste Aufgaben",
+      "source": "Terminal-Bench (via Artificial Analysis)",
+      "sourceUrl": "https://www.llmlearner.com/rankings/terminal-bench-4-0",
+      "top": [
+        { "name": "Claude Sonnet 5.5", "org": "Anthropic", "score": "70.6", "open": false, "icon": "anthropic" },
+        { "name": "Claude Opus 5.5", "org": "Anthropic", "score": "66.4", "open": false, "icon": "anthropic" },
+        { "name": "Claude Mythos 5.1", "org": "Anthropic", "score": "60.9", "open": false, "icon": "anthropic" },
+        { "name": "GPT-6 Astra", "org": "OpenAI", "score": "58.2", "open": false, "icon": "openai" },
+        { "name": "Claude Fable 5.1", "org": "Anthropic", "score": "57.9", "open": false, "icon": "anthropic" },
+        { "name": "Gemini 4 Argon", "org": "Google", "score": "57.4", "open": false, "icon": "google" },
+        { "name": "GPT-6.1 Sol", "org": "OpenAI", "score": "56.1", "open": false, "icon": "openai" },
+        { "name": "Claude Opus 5", "org": "Anthropic", "score": "53.9", "open": false, "icon": "anthropic" },
+        { "name": "Claude Fable 5", "org": "Anthropic", "score": "44.5", "open": false, "icon": "anthropic" },
+        { "name": "GPT-6 Sol", "org": "OpenAI", "score": "43.9", "open": false, "icon": "openai" },
+        { "name": "GLM-5.3", "org": "Z AI", "score": "41.8", "open": true, "note": "bestes Open-Weight-Modell" }
+      ]
+    },
+    {
+      "id": "decisions",
+      "label": "Decision-Modelle",
+      "metric": "Requests",
+      "unit": "Anfragen (Verwendung, nicht Benchmark)",
+      "source": "OpenRouter",
+      "sourceUrl": "https://openrouter.ai/rankings/decisions",
+      "top": [
+        { "name": "Jev 1.13", "org": "typesafe", "score": "981M", "note": "+4 %", "open": true },
+        { "name": "Span-01 Lite", "org": "respan", "score": "9.51M", "note": "+9 %", "open": true },
+        { "name": "d1", "org": "liquid", "score": "3.53M", "note": "neu", "open": true },
+        { "name": "GPT-6 Luna Decisions", "org": "openai", "score": "3.53M", "note": "neu", "open": false, "icon": "openai" },
+        { "name": "Clef Flash", "org": "cloudflare", "score": "3.46M", "note": "neu", "open": true, "icon": "cloudflare" },
+        { "name": "Clef", "org": "cloudflare", "score": "2.7M", "note": "neu", "open": true, "icon": "cloudflare" },
+        { "name": "Kev 4B", "org": "jaredpalmer", "score": "2.45M", "note": "+305 %", "open": true },
+        { "name": "Decider V1 27B", "org": "perplexity", "score": "1.95M", "note": "neu", "open": false, "icon": "perplexity" }
+      ]
+    },
+    {
+      "id": "image",
+      "label": "Bildgenerierung",
+      "metric": "AA-Image-T2I v2.0 (Arena-Elo)",
+      "unit": "Elo aus Blind-Votings (höher = besser)",
+      "source": "Artificial Analysis",
+      "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
+      "top": [
+        { "name": "GPT Image 2.5 Sunburst", "org": "OpenAI", "score": "1198", "open": false, "icon": "openai" },
+        { "name": "GPT Image 2.5 Flare", "org": "OpenAI", "score": "1191", "open": false, "icon": "openai" },
+        { "name": "GPT Image 2", "org": "OpenAI", "score": "1172", "open": false, "icon": "openai" },
+        { "name": "Nano Banana 2.1", "org": "Google", "score": "1160", "open": false, "icon": "google" },
+        { "name": "Grok Imagine Image 2.0", "org": "xAI", "score": "1156", "open": false },
+        { "name": "MAI-Image-2.6", "org": "Microsoft", "score": "1151", "open": false, "icon": "microsoft" }
+      ]
+    },
+    {
+      "id": "tts",
+      "label": "Text-to-Speech",
+      "metric": "Speech Arena (Arena-Elo)",
+      "unit": "Elo aus Blind-Votings (höher = besser)",
+      "source": "Artificial Analysis",
+      "sourceUrl": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+      "top": [
+        { "name": "Eleven v4 Turbo", "org": "ElevenLabs", "score": "1332", "open": false, "icon": "elevenlabs" },
+        { "name": "Eleven v4", "org": "ElevenLabs", "score": "1324", "open": false, "icon": "elevenlabs" },
+        { "name": "Qwen-Audio-3.1-TTS-Plus", "org": "Alibaba", "score": "1295", "open": true, "icon": "alibabacloud" },
+        { "name": "Sonic 3.6", "org": "Cartesia", "score": "1279", "open": false },
+        { "name": "Gemini 3.8 Flash TTS", "org": "Google", "score": "1276", "open": false, "icon": "google" },
+        { "name": "Qwen-Audio-3.0-TTS-Plus", "org": "Alibaba", "score": "1263", "open": true, "icon": "alibabacloud" }
+      ]
+    },
+    {
+      "id": "stt",
+      "label": "Speech-to-Text",
+      "metric": "AA-WER v2",
+      "unit": "Fehlerrate (niedriger = besser)",
+      "source": "Artificial Analysis",
+      "sourceUrl": "https://artificialanalysis.ai/speech-to-text",
+      "top": [
+        { "name": "StepAudio 3 ASR", "org": "StepFun", "score": "1.7 %", "open": true },
+        { "name": "Fun-Realtime-ASR-preview", "org": "Alibaba", "score": "1.7 %", "open": true, "icon": "alibabacloud" },
+        { "name": "MAI-Transcribe-2", "org": "Microsoft", "score": "2.0 %", "open": false, "icon": "microsoft" },
+        { "name": "Scribe v2", "org": "ElevenLabs", "score": "2.2 %", "open": false, "icon": "elevenlabs" },
+        { "name": "Grok Voice Transcribe 2.0", "org": "xAI", "score": "2.3 %", "open": false },
+        { "name": "Universal-3 Pro", "org": "AssemblyAI", "score": "3.1 %", "open": false },
+        { "name": "GPT Transcribe", "org": "OpenAI", "score": "3.3 %", "open": false, "icon": "openai" }
+      ]
+    }
+  ]
+}

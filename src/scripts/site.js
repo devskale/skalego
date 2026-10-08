@@ -31,8 +31,26 @@ function initSkaleMatrix() {
     hiLeft: '#8a1f18',
     hiRight: '#b3271f',
     hiEdge: '#ff5a4d',
+    // calm pulse: slower rise, gentler wobble
+    bumpMs: 1200,
+    holdMs: 260,
+    inMs: 700,
+    overshoot: 0.3,
+    staggerMs: 55,
     reducedMotion: prefersReducedMotion ? 'reduce' : 'auto',
   });
+  // pause the animation while the hero is off-screen — no idle RAF
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) matrix.start();
+          else matrix.stop();
+        }
+      },
+      { threshold: 0.05 },
+    ).observe(el);
+  }
   return matrix;
 }
 

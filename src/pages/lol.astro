@@ -1,0 +1,125 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import lol from '@data/lol.json';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://skale.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'Leaderboards', item: 'https://skale.dev/lol/' },
+      ],
+    },
+    {
+      '@type': 'CollectionPage',
+      name: 'Leaderboard der Leaderboards – skale.dev',
+      url: 'https://skale.dev/lol/',
+      description: 'Die Top-Modelle jeder Kategorie auf einen Blick: LLM-Intelligenz, Embeddings, Terminal-Agents, Decision-Modelle, Bildgenerierung, Text-to-Speech und Speech-to-Text — aus den Leaderboards von Artificial Analysis, MTEB, OpenRouter und Terminal-Bench.',
+      isPartOf: { '@id': 'https://skale.dev/#website' },
+    },
+  ],
+};
+
+const title = 'LoL — das Leaderboard der Leaderboards: LLMs, Terminal-Agents, Decisions, STT – skale.dev';
+const description = 'Die Top-Modelle jeder Kategorie auf einen Blick: LLM-Intelligenz, Embeddings, Terminal-Agents, Decision-Modelle, Bildgenerierung, Text-to-Speech und Speech-to-Text — aus den Leaderboards von Artificial Analysis, MTEB, OpenRouter und Terminal-Bench.';
+---
+
+<BaseLayout title={title} description={description} path="/lol/">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </Fragment>
+
+  <style is:global>
+    .lol-page { padding: 120px 0 80px; }
+    .lol-page .container { max-width: 960px; }
+    .lol-page .apps-back {
+      display: inline-block; font-family: var(--mono); font-size: 0.78rem;
+      color: var(--text-dim); text-decoration: none; margin-bottom: 28px;
+    }
+    .lol-page .apps-back:hover { color: var(--red-bright); }
+    .lol-page .apps-head h1 {
+      font-family: var(--display); font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600; letter-spacing: -0.02em; color: var(--text-bright);
+    }
+    .lol-page .apps-head p { margin-top: 14px; color: var(--text-dim); max-width: 56ch; line-height: 1.65; }
+    .lol-detail { margin-top: 56px; }
+    .lol-detail-head h2 {
+      font-family: var(--display); font-size: 1.35rem; font-weight: 600;
+      letter-spacing: -0.01em; color: var(--text-bright);
+    }
+    .lol-detail-metric {
+      font-family: var(--mono); font-size: 0.74rem; color: var(--text-dim);
+      margin-top: 6px; margin-bottom: 16px;
+    }
+    .lol-detail-metric a { color: var(--text-dim); }
+    .lol-detail-metric a:hover { color: var(--red-bright); }
+    .lol-page-foot { margin-top: 48px; }
+    .lol-page-foot .table-source { font-size: 0.76rem; color: var(--text-faint); font-family: var(--mono); line-height: 1.7; }
+  </style>
+
+  <section class="lol-page">
+    <div class="container">
+      <a href="/" class="apps-back">← Zurück zur Startseite</a>
+
+      <header class="apps-head">
+        <h1>LoL — das Leaderboard der Leaderboards</h1>
+        <p>
+          Die Top-Modelle jeder Kategorie — kompiliert aus den Boards,
+          die wir selbst für Modellwahl und Architekturempfehlungen heranziehen.
+        </p>
+      </header>
+
+      {lol.boards.map((b) => (
+        <article class="lol-detail" id={b.id}>
+          <header class="lol-detail-head">
+            <h2>{b.label}</h2>
+            <p class="lol-detail-metric">
+              {b.metric} · {b.unit} · <a href={b.sourceUrl} target="_blank" rel="noopener">{b.source}</a>
+            </p>
+          </header>
+          <div class="table-scroll">
+            <div class="table-scroll-inner">
+              <table class="models-table lol-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="num">#</th>
+                    <th scope="col">Modell</th>
+                    <th scope="col" class="num">{b.id === 'stt' ? 'WER' : b.id === 'decisions' ? 'Requests' : 'Score'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {b.top.map((m, i) => (
+                    <tr>
+                      <td class="num lol-rank">{i + 1}</td>
+                      <td>
+                        {m.icon && <img class="lol-picon" src={`/logos/providers/${m.icon}.svg`} alt="" width="14" height="14" loading="lazy" />}
+                        <span class="model-name">{m.name}</span>
+                        <span class="model-creator">{m.org}</span>
+                        {m.open === true && <span class="lol-open-tag" title="Open Weights">open</span>}
+                        {m.note && <span class="lol-note">{m.note}</span>}
+                      </td>
+                      <td class="num lol-score">{m.score}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <footer class="lol-page-foot">
+        <p class="table-source">
+          Stand: {lol.updated} · Täglich aktualisiert.
+          Scores sind nicht zwischen Kategorien vergleichbar — jedes Board misst auf seiner eigenen Skala.
+        </p>
+        <p class="table-source">
+          Quellen: Artificial Analysis (Intelligence Index v4.3.2, AA-WER v2, Image-T2I, Speech Arena) ·
+          MTEB (Hugging Face) · Terminal-Bench 4.0 · OpenRouter Decision Rankings.
+        </p>
+      </footer>
+    </div>
+  </section>
+</BaseLayout>

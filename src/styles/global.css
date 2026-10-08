@@ -279,6 +279,87 @@ body {
 .table-notes dd { font-size: 0.84rem; color: var(--text-faint); line-height: 1.6; }
 .table-notes .table-source { font-size: 0.76rem; color: var(--text-faint); font-family: var(--mono); }
 
+/* ---- LoL: LEADERBOARD DER LEADERBOARDS ---- */
+#lol .lol-title { display: inline-flex; align-items: center; gap: 14px; }
+#lol .lol-icon {
+  display: inline-flex; width: 44px; height: 44px; flex-shrink: 0;
+  color: var(--red-bright);
+  background: var(--red-glow);
+  border: 1px solid rgba(229, 57, 53, 0.22);
+  border-radius: var(--radius);
+  padding: 9px;
+}
+#lol .lol-icon svg { width: 100%; height: 100%; }
+#lol .models-table .lol-rank { font-family: var(--mono); font-size: 0.78rem; color: var(--text-dim); }
+#lol .lol-main-src { margin-top: 14px; font-size: 0.76rem; color: var(--text-faint); font-family: var(--mono); }
+#lol .lol-main-src a { color: var(--text-dim); text-decoration: none; }
+#lol .lol-main-src a:hover { color: var(--red-bright); }
+#lol .lol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 22px;
+  margin-top: 38px;
+  align-items: start;
+}
+.lol-board {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.lol-board-head {
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+}
+.lol-board-title { font-family: var(--display); font-size: 1.05rem; font-weight: 600; color: var(--text-bright); letter-spacing: -0.01em; }
+.lol-board-metric { font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim); margin-top: 4px; }
+.lol-board-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim);
+  text-decoration: none; padding: 5px 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  white-space: nowrap; flex-shrink: 0;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.lol-board-link:hover { color: var(--red-bright); border-color: rgba(229, 57, 53, 0.35); }
+.lol-board-arrow { display: inline-flex; width: 12px; height: 12px; }
+.lol-board-arrow svg { width: 100%; height: 100%; }
+.lol-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.lol-table thead th {
+  font-family: var(--mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-dim);
+  padding: 10px 20px; text-align: left; border-bottom: 1px solid var(--border);
+}
+.lol-table th.num, .lol-table td.num { text-align: right; }
+.lol-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.18s var(--ease); }
+.lol-table tbody tr:last-child { border-bottom: none; }
+.lol-table tbody tr:hover { background: var(--bg-card); }
+.lol-table td { padding: 10px 20px; vertical-align: middle; }
+.lol-table .lol-rank { font-family: var(--mono); font-size: 0.78rem; color: var(--text-dim); }
+.lol-table .lol-score { font-family: var(--mono); font-size: 0.84rem; color: var(--text-bright); font-weight: 600; }
+.lol-table .lol-note { display: block; font-family: var(--mono); font-size: 0.68rem; color: var(--red-bright); margin-top: 2px; }
+.lol-open-tag {
+  display: inline-block; font-family: var(--mono); font-size: 0.62rem; font-weight: 600;
+  color: var(--red-bright); border: 1px solid rgba(229, 57, 53, 0.3);
+  background: var(--red-soft); border-radius: var(--radius-pill);
+  padding: 1px 7px; margin-left: 8px; vertical-align: 1px;
+  letter-spacing: 0.04em;
+}
+/* provider mini icons — x/twitter sized, inline before the model name */
+.lol-picon {
+  display: inline-block; width: 14px; height: 14px;
+  margin-right: 7px; vertical-align: -2px;
+  filter: grayscale(1) brightness(1.6); opacity: 0.75;
+  transition: opacity 0.18s var(--ease), filter 0.18s var(--ease);
+}
+tr:hover .lol-picon { filter: none; opacity: 1; }
+.lol-board-src { display: none; }
+#lol .table-source { margin-top: 22px; font-size: 0.76rem; color: var(--text-faint); font-family: var(--mono); }
+#lol .table-source a { color: var(--text-dim); }
+#lol .table-source a:hover { color: var(--red-bright); }
+
 /* ---- FAQ ACCORDION ---- */
 .faq { display: flex; flex-direction: column; }
 .faq-item { border-bottom: 1px solid var(--border); }
@@ -365,12 +446,12 @@ body {
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ---- HERO ---- */
+/* ---- HERO (split: copy left, calm matrix right) ---- */
 #hero {
-    position: relative; min-height: 92vh;
+    position: relative; min-height: 78vh;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
-    padding: 112px 24px 96px;
+    padding: 112px 24px 80px;
 }
 .hero-glow {
     position: absolute; inset: 0; z-index: 0; pointer-events: none;
@@ -378,27 +459,37 @@ body {
         radial-gradient(60% 50% at 50% 8%, rgba(229, 57, 53, 0.10), transparent 70%),
         radial-gradient(40% 30% at 50% 0%, rgba(229, 57, 53, 0.06), transparent 60%);
 }
-/* the serial skale-matrix char: a large, dimmed watermark centered behind the headline */
+.hero-inner {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 48px;
+    max-width: 1120px; width: 100%;
+    margin: 0 auto;
+}
+/* the serial skale-matrix char: a calm visual anchor on the right */
 .hero-matrix {
-    position: absolute; inset: 0; z-index: 0;
-    width: 100%; height: 100%;
-    opacity: 0.12;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.55;
     pointer-events: none;
 }
 .hero-matrix svg {
-    position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
-    width: min(42vh, 60vw);
-    height: min(42vh, 60vw);
+    width: min(34vh, 100%);
+    height: auto;
+    aspect-ratio: 400 / 320;
 }
 /* soft fade at the edges so the glyph melts into the background */
 .hero-matrix::after {
     content: "";
     position: absolute; inset: 0;
-    background: radial-gradient(55% 50% at 50% 50%, transparent 40%, var(--bg) 90%);
+    background: radial-gradient(60% 60% at 50% 50%, transparent 45%, var(--bg) 92%);
+    border-radius: 50%;
 }
 .hero-content {
-    position: relative; z-index: 1; text-align: center;
-    max-width: 720px; width: 100%;
+    position: relative; z-index: 1; text-align: left;
+    max-width: 640px; width: 100%;
 }
 .hero-badge {
     display: inline-flex; align-items: center; padding: 5px 14px;
@@ -420,7 +511,7 @@ body {
     color: var(--text-dim); max-width: 520px; margin: 0 auto 34px;
     line-height: 1.6; font-weight: 400; text-wrap: pretty;
 }
-.hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.hero-actions { display: flex; gap: 14px; justify-content: flex-start; flex-wrap: wrap; }
 /* ---- SECTION SCAFFOLDING ---- */
 section { padding: 132px 0; position: relative; }
 /* keep anchored sections clear of the fixed nav + announcement when jumping via #hash */
@@ -784,6 +875,8 @@ section#clients { padding: 56px 0 64px; }
 
     section { padding: 84px 0; }
     #hero { min-height: auto; padding: 116px 20px 80px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-content { text-align: center; max-width: 720px; margin: 0 auto; }
     .hero-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; margin: 0 auto; }
     .hero-actions .btn { width: 100%; }
 

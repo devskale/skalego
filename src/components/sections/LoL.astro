@@ -1,0 +1,110 @@
+---
+// LoL — Leaderboard der Leaderboards. Data from src/data/lol.json,
+// kept fresh by the daily lol-update agent run.
+import lol from '@data/lol.json';
+
+const [main, ...rest] = lol.boards;
+
+// Diagonal "open" arrow (same glyph as /apps/)
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5"/><path d="M5.5 4.5h6v6"/></svg>';
+---
+
+<section id="lol">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2 class="section-title lol-title">
+        <span class="lol-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20h16"/>
+            <path d="M6 20v-6h4v6"/>
+            <path d="M10 20v-9h4v9"/>
+            <path d="M14 20v-4h4v4"/>
+            <path d="M5 4h14"/>
+            <path d="M8 4v3.5a4 4 0 0 0 8 0V4"/>
+          </svg>
+        </span>
+        LoL — das Leaderboard der Leaderboards.
+      </h2>
+      <p class="section-sub">
+        Modelle sind austauschbar. Was zählt, ist zu wissen,
+        welches Board die Wahrheit misst.
+      </p>
+      <p class="section-sub-note">
+        Die Top-Modelle jeder Kategorie — Intelligenz, Terminal-Agents,
+        Decision-Modelle, Speech-to-Text — aus den Boards, die wir selbst
+        für Modellwahl und Architekturempfehlungen heranziehen.
+      </p>
+    </header>
+
+    <div class="table-scroll reveal">
+      <div class="table-scroll-inner">
+        <table class="models-table">
+          <thead>
+            <tr>
+              <th scope="col" class="num">#</th>
+              <th scope="col">Modell</th>
+              <th scope="col" class="num">
+                <span class="th-label">{main.label}</span>
+                <span class="th-unit">{main.metric}</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {main.top.map((m, i) => (
+              <tr>
+                <td class="num lol-rank">{i + 1}</td>
+                <td>
+                  {m.icon && <img class="lol-picon" src={`/logos/providers/${m.icon}.svg`} alt="" width="14" height="14" loading="lazy" />}
+                  <span class="model-name">{m.name}</span><span class="model-creator">{m.org}</span>
+                  {m.open === true && <span class="lol-open-tag" title="Open Weights">open</span>}
+                </td>
+                <td class="num idx">{m.score}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="lol-main-src reveal">
+      Quelle: <a href={main.sourceUrl} target="_blank" rel="noopener">{main.source}</a>
+    </p>
+
+    <div class="lol-grid">
+      {rest.map((b) => (
+        <article class="lol-board reveal">
+          <header class="lol-board-head">
+            <div>
+              <h3 class="lol-board-title">{b.label}</h3>
+              <p class="lol-board-metric">{b.metric}</p>
+            </div>
+            <a class="lol-board-link" href={b.sourceUrl} target="_blank" rel="noopener" aria-label={`${b.label}: ${b.source} öffnen`}>
+              <span class="lol-board-src-name">{b.source}</span>
+              <span class="lol-board-arrow" set:html={arrow} />
+            </a>
+          </header>
+          <table class="lol-table">
+            <tbody>
+              {b.top.map((m, i) => (
+                <tr>
+                  <td class="num lol-rank">{i + 1}</td>
+                  <td>
+                    {m.icon && <img class="lol-picon" src={`/logos/providers/${m.icon}.svg`} alt="" width="14" height="14" loading="lazy" />}
+                    <span class="model-name">{m.name}</span>
+                    <span class="model-creator">{m.org}</span>
+                    {m.open === true && <span class="lol-open-tag" title="Open Weights">open</span>}
+                    {m.note && <span class="lol-note">{m.note}</span>}
+                  </td>
+                  <td class="num lol-score">{m.score}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </article>
+      ))}
+    </div>
+
+    <p class="table-source reveal">
+      Stand: {lol.updated} · Täglich aktualisiert · <a href="/lol/">Alle Boards im Detail →</a>
+    </p>
+  </div>
+</section>
