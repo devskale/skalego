@@ -16,7 +16,7 @@ Env (all optional — unconfigured parts degrade, they never crash):
   SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / MAIL_FROM   → unset = dry-run (mail is logged)
   MAIL_DAILY_MAX (100) / MAIL_PER_MINUTE (10) · NOTIFY_TO (dev@skale.dev)
   LLM_BASE_URL / LLM_MODEL / LLM_API_KEY  → OpenAI-compatible; unset = curated feedback
-  LLM_DAILY_MAX (300)
+  LLM_DAILY_MAX (300) · REQUESTS_DAILY_MAX (25) → hard cap on accepted requests per UTC day
   KONTAKT_ALLOW_DRY_RUN=1 → accept requests without SMTP (local testing only)
   KONTAKT_STATIC_DIR → dev only: also serve this folder (e.g. dist/) for local testing
 """
@@ -265,13 +265,24 @@ def act_feedback(p: dict) -> dict:
     return {"ok": True, "feedback": out or CURATED[topic], "source": "llm" if out else "curated"}
 
 
+def requests_today(d: dict | None = None) -> int:
+    """Requests accepted since UTC midnight (pending ones live 24 h, so none is missed)."""
+    start = time.time() - (time.time() % 86400)
+    return sum(1 for v in (d if d is not None else _load()).values() if v["created"] >= start)
+
+
+def daily_max() -> int:
+    return int(os.environ.get("REQUESTS_DAILY_MAX", "25"))
+
+
 def ready() -> bool:
-    return mail_configured() or os.environ.get("KONTAKT_ALLOW_DRY_RUN") == "1"
+    can_mail = mail_configured() or os.environ.get("KONTAKT_ALLOW_DRY_RUN") == "1"
+    return can_mail and requests_today() < daily_max()
 
 
 def act_request(p: dict) -> dict:
     if not ready():
-        raise Bad(503, "mail", "Das Formular ist gerade nicht verfügbar. Bitte schreiben Sie an dev@skale.dev.")
+        raise Bad(503, "mail", "Das Formular ist heute nicht mehr verfügbar. Bitte schreiben Sie an dev@skale.dev.")
     if clean(p.get("website"), 50):          # honeypot: pretend success, store nothing
         return {"ok": True}
     topic = topic_of(p)
@@ -291,6 +302,8 @@ def act_request(p: dict) -> dict:
     }
     with _lock:
         d = _prune(_load())
+        if requests_today(d) >= daily_max():   # re-check under the lock: the cap is hard
+            raise Bad(503, "mail", "Das Formular ist heute nicht mehr verfügbar. Bitte schreiben Sie an dev@skale.dev.")
         if sum(1 for v in d.values() if v["email"] == email and not v["confirmed"]) >= 3:
             raise Bad(429, "rate", "Für diese Adresse sind schon Bestätigungen unterwegs. Bitte prüfen Sie Ihr Postfach.")
         d[hashlib.sha256(token.encode()).hexdigest()] = rec
