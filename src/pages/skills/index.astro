@@ -230,22 +230,33 @@ const jsonld = {
         li.textContent = 'Noch keine Einträge.';
         list.appendChild(li); return;
       }
-      entries.sort((a, b) => (b.added || '').localeCompare(a.added || ''));
+      entries.sort((a, b) => String(b.added || '').localeCompare(String(a.added || '')));
+      // Entries are untrusted data: build nodes via textContent/setAttribute only — never innerHTML.
+      const el = (tag, cls, text) => {
+        const n = document.createElement(tag); n.className = cls;
+        if (text != null) n.textContent = String(text);
+        return n;
+      };
       for (const e of entries) {
-        const li = document.createElement('li'); li.className = 'wl-item wl-item--' + (e.status || 'watch');
-        const isUrl = /^https?:\/\//.test(e.source || '');
-        li.innerHTML =
-          '<span class="wl-item__status" title="' + (e.status || 'watch') + '">' + (EMOJI[e.status] || '👀') + '</span>' +
-          '<span class="wl-item__name"></span>' +
-          (isUrl
-            ? '<a class="wl-item__source" href="' + e.source + '" target="_blank" rel="noopener">' + e.source.replace(/^https?:\/\//, '') + '</a>'
-            : '<span class="wl-item__source"></span>') +
-          '<span class="wl-item__why"></span>' +
-          '<span class="wl-item__type">' + (e.type || 'skill') + '</span>' +
-          '<span class="wl-item__added">' + (e.added || '') + '</span>';
-        li.querySelector('.wl-item__name').textContent = e.name || '?';
-        if (!isUrl) li.querySelector('.wl-item__source').textContent = e.source || '';
-        li.querySelector('.wl-item__why').textContent = e.why || '';
+        const status = Object.hasOwn(EMOJI, e.status) ? e.status : 'watch';
+        const li = el('li', 'wl-item wl-item--' + status);
+        const st = el('span', 'wl-item__status', EMOJI[status]); st.title = status;
+        const src = String(e.source || '');
+        let srcNode;
+        try {
+          const u = new URL(src);
+          if (u.protocol !== 'http:' && u.protocol !== 'https:') throw 0;
+          srcNode = el('a', 'wl-item__source', src.replace(/^https?:\/\//, ''));
+          srcNode.href = u.href; srcNode.target = '_blank'; srcNode.rel = 'noopener noreferrer';
+        } catch { srcNode = el('span', 'wl-item__source', src); }
+        li.append(
+          st,
+          el('span', 'wl-item__name', e.name || '?'),
+          srcNode,
+          el('span', 'wl-item__why', e.why || ''),
+          el('span', 'wl-item__type', e.type || 'skill'),
+          el('span', 'wl-item__added', e.added || ''),
+        );
         list.appendChild(li);
       }
     }

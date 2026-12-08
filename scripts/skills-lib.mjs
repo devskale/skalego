@@ -88,6 +88,10 @@ set -euo pipefail
 
   if (skill.type === 'pi-skill' || skill.type === 'pi-skillset' || skill.type === 'pi-or-npx') {
     const names = skill.type === 'pi-skill' ? [skill.title || slug] : skill.type === 'pi-or-npx' ? [skill.name] : skill.names;
+    // Names are interpolated unquoted into bash below — reject anything but slug chars.
+    for (const n of names) {
+      if (!/^[A-Za-z0-9._-]+$/.test(String(n))) throw new Error(`[skills-lib] invalid skill name for ${slug}: ${n}`);
+    }
     const namesJson = JSON.stringify(names);
     // Ensure the pi package is installed, then idempotently add the skill name(s)
     // to that package's `skills` whitelist in settings.json. (pi-native enable;
@@ -118,11 +122,13 @@ PY
 else
   echo "ℹ pi not found — installing via the open skills CLI (npx) instead"
   command -v npx >/dev/null 2>&1 || { echo "✗ neither pi nor npx found — install one: https://pi.dev or https://nodejs.org" >&2; exit 1; }
-  npx -y skills@latest add "https://github.com/\${SOURCE}" --skill ${skill.name} -g -y </dev/null
-  # CLI mitliefern: das visualize-Kommando in den PATH (~/.local/bin), damit
-  # der Skill nicht nur im Agenten lebt, sondern auch im Terminal tippbar ist.
-  SKILL_DIR="\$HOME/.agents/skills/${skill.name}"
-  [ -x "\${SKILL_DIR}/install.sh" ] && "\${SKILL_DIR}/install.sh" || echo "ℹ CLI-Install übersprungen (kein install.sh) — Skill liegt in \${SKILL_DIR}"
+  npx -y skills@latest add "https://github.com/\${SOURCE}" --skill ${names.join(' ')} -g -y </dev/null
+  # CLI mitliefern: skill-eigene Kommandos (z.B. visualize) in den PATH (~/.local/bin),
+  # damit der Skill nicht nur im Agenten lebt, sondern auch im Terminal tippbar ist.
+  for NAME in ${names.join(' ')}; do
+    SKILL_DIR="\$HOME/.agents/skills/\${NAME}"
+    [ -x "\${SKILL_DIR}/install.sh" ] && "\${SKILL_DIR}/install.sh" || echo "ℹ CLI-Install übersprungen (kein install.sh) — Skill liegt in \${SKILL_DIR}"
+  done
 fi
 `;
   }
