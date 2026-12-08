@@ -302,11 +302,16 @@ const steps = ['Thema', 'Einschätzung', 'Rückruf'];
       }
     });
 
-    restore();
-    $('[data-eg-count]').textContent = String(text.value.length);
-    document.querySelector<HTMLElement>('[data-eg-fallback]')?.setAttribute('hidden', '');
-    form.hidden = false;
-    show(0, false);
+    // Only replace the mail fallback when the backend is up AND can really send
+    // the confirmation mail — otherwise visitors would wait for a mail that never comes.
+    fetch(API).then((r) => r.json()).then((h) => {
+      if (!h?.ok || !h.ready) return;
+      restore();
+      $('[data-eg-count]').textContent = String(text.value.length);
+      document.querySelector<HTMLElement>('[data-eg-fallback]')?.setAttribute('hidden', '');
+      form.hidden = false;
+      show(0, false);
+    }).catch(() => { /* backend unreachable: fallback stays */ });
   }
 </script>
 

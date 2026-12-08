@@ -17,6 +17,7 @@ Env (all optional — unconfigured parts degrade, they never crash):
   MAIL_DAILY_MAX (100) / MAIL_PER_MINUTE (10) · NOTIFY_TO (dev@skale.dev)
   LLM_BASE_URL / LLM_MODEL / LLM_API_KEY  → OpenAI-compatible; unset = curated feedback
   LLM_DAILY_MAX (300)
+  KONTAKT_ALLOW_DRY_RUN=1 → accept requests without SMTP (local testing only)
   KONTAKT_STATIC_DIR → dev only: also serve this folder (e.g. dist/) for local testing
 """
 from __future__ import annotations
@@ -264,7 +265,13 @@ def act_feedback(p: dict) -> dict:
     return {"ok": True, "feedback": out or CURATED[topic], "source": "llm" if out else "curated"}
 
 
+def ready() -> bool:
+    return mail_configured() or os.environ.get("KONTAKT_ALLOW_DRY_RUN") == "1"
+
+
 def act_request(p: dict) -> dict:
+    if not ready():
+        raise Bad(503, "mail", "Das Formular ist gerade nicht verfügbar. Bitte schreiben Sie an dev@skale.dev.")
     if clean(p.get("website"), 50):          # honeypot: pretend success, store nothing
         return {"ok": True}
     topic = topic_of(p)
@@ -346,7 +353,7 @@ class Handler(SimpleHTTPRequestHandler if STATIC_DIR else BaseHTTPRequestHandler
     def do_GET(self):
         if self.path.split("?")[0] == "/kontakt/api":
             return self._json(200, {"ok": True, "service": "skale-kontakt",
-                                    "mail": "smtp" if mail_configured() else "dry-run",
+                                    "ready": ready(), "mail": "smtp" if mail_configured() else "dry-run",
                                     "llm": bool(os.environ.get("LLM_BASE_URL") and os.environ.get("LLM_MODEL"))})
         if STATIC_DIR:
             return super().do_GET()

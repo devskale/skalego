@@ -44,7 +44,7 @@ Target/path config lives in `deploy.config` (gitignored): `DEPLOY_HOST`, `DEPLOY
 - systemd `skale-kontakt.service` (user `www-data`, port **8079**, data in `/var/lib/skale-kontakt/requests.json`, mode 600).
 - nginx: `location = /kontakt/api` → `127.0.0.1:8079`, sets `X-Real-IP`, body limit 8k.
 - Secrets live in the drop-in `/etc/systemd/system/skale-kontakt.service.d/secrets.conf` (root, 600), never in the repo: `SMTP_HOST/SMTP_PORT/SMTP_USER/SMTP_PASS/MAIL_FROM`, optional `LLM_BASE_URL/LLM_MODEL/LLM_API_KEY`, `NOTIFY_TO`.
-- Without SMTP the service runs in **dry-run** (mails are written to the journal: `journalctl -u skale-kontakt`). Without LLM it answers with curated texts.
+- Without SMTP the service reports `ready:false` and the homepage keeps its mailto fallback (the form only appears once mail can really be sent). Without LLM it answers with curated texts.
 - Health: `curl -s https://skale.dev/kontakt/api` → `{"ok":true,"mail":"smtp|dry-run","llm":true|false}`.
 
 ## nginx-managed redirects (NOT in this repo)
