@@ -5,11 +5,11 @@
 // /kontakt/api). The request only reaches us after the visitor confirms the
 // address via the mailed link (double opt-in) — see /erstgespraech/bestaetigen/.
 const topics = [
-  { id: 'dokumente', label: 'Dokumente und Rechnungen prüfen', eg: 'z. B. Eingangsrechnungen gegen Bestellungen abgleichen' },
-  { id: 'anfragen', label: 'Anfragen und Vertrieb', eg: 'z. B. Anfragen vorqualifizieren, Angebote entwerfen' },
-  { id: 'lokal', label: 'Lokale KI auf eigener Hardware', eg: 'z. B. ein Modell im Haus, das Verträge liest' },
-  { id: 'skills', label: 'Skills und Agenten für unser Team', eg: 'z. B. ein Skill „Angebot erstellen“' },
-  { id: 'anderes', label: 'Anderes', eg: 'Beschreiben Sie es in ein, zwei Sätzen' },
+  { id: 'dokumente', label: 'Dokumente & Rechnungen', eg: 'z. B. Wir prüfen rund 400 Eingangsrechnungen im Monat händisch gegen Bestellungen.' },
+  { id: 'anfragen', label: 'Anfragen & Vertrieb', eg: 'z. B. Wir beantworten rund 60 Anfragen pro Woche von Hand und schreiben jedes Angebot neu.' },
+  { id: 'lokal', label: 'Lokale KI', eg: 'z. B. Verträge dürfen das Haus nicht verlassen, wir möchten sie trotzdem durchsuchen.' },
+  { id: 'skills', label: 'Skills für unser Team', eg: 'z. B. Unser Team erstellt Angebote immer nach denselben Regeln, das soll ein Agent können.' },
+  { id: 'anderes', label: 'Anderes', eg: 'Beschreiben Sie Ihr Anliegen in ein, zwei Sätzen.' },
 ];
 const steps = ['Thema', 'Einschätzung', 'Rückruf'];
 ---
@@ -49,9 +49,9 @@ const steps = ['Thema', 'Einschätzung', 'Rückruf'];
           <legend tabindex="-1">Worüber möchten Sie sprechen?</legend>
           {topics.map((t, i) => (
             <label class="eg__topic">
-              <input type="radio" name="topic" value={t.id} required />
+              <input type="radio" name="topic" value={t.id} data-example={t.eg} required />
               <kbd aria-hidden="true">{i + 1}</kbd>
-              <span class="eg__topic-text"><strong>{t.label}</strong><small>{t.eg}</small></span>
+              <strong>{t.label}</strong>
             </label>
           ))}
         </fieldset>
@@ -174,6 +174,13 @@ const steps = ['Thema', 'Einschätzung', 'Rückruf'];
       } catch { /* ignore corrupt state */ }
     }
 
+    function syncTopic() {
+      const r = form.querySelector<HTMLInputElement>('input[name=topic]:checked');
+      if (!r) return;
+      $('[data-eg-text-opt]').textContent = r.value === 'anderes' ? '(bitte ausfüllen)' : '(optional)';
+      text.placeholder = r.dataset.example ?? '';
+    }
+
     function show(i: number, focus = true) {
       step = i;
       reached = Math.max(reached, i);
@@ -258,7 +265,7 @@ const steps = ['Thema', 'Einschätzung', 'Rückruf'];
     form.addEventListener('change', (e) => {
       const el = e.target as HTMLInputElement;
       if (el.name === 'topic') {
-        $('[data-eg-text-opt]').textContent = el.value === 'anderes' ? '(bitte ausfüllen)' : '(optional)';
+        syncTopic();
         setError(0, '');
       }
       save();
@@ -307,6 +314,7 @@ const steps = ['Thema', 'Einschätzung', 'Rückruf'];
     fetch(API).then((r) => r.json()).then((h) => {
       if (!h?.ok || !h.ready) return;
       restore();
+      syncTopic();
       $('[data-eg-count]').textContent = String(text.value.length);
       document.querySelector<HTMLElement>('[data-eg-fallback]')?.setAttribute('hidden', '');
       form.hidden = false;
@@ -345,27 +353,26 @@ const steps = ['Thema', 'Einschätzung', 'Rückruf'];
   .eg__steps button[aria-current] { color: var(--text-bright); border-color: var(--red); }
   .eg__steps button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 4px; }
 
-  .eg__topics { border: 0; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; min-width: 0; }
+  .eg__topics { border: 0; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
   .eg__topics legend, .eg__h {
     font-family: var(--display); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em;
-    color: var(--text-bright); margin: 0 0 16px; padding: 0; outline: none;
+    color: var(--text-bright); margin: 0 0 16px; padding: 0; outline: none; width: 100%;
   }
   .eg__topic {
-    display: flex; align-items: center; gap: 14px; padding: 13px 16px; cursor: pointer;
-    border: 1px solid var(--border); border-radius: 14px; background: rgba(255, 255, 255, 0.02);
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; cursor: pointer;
+    border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.02);
     transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
   }
-  .eg__topic:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.05); }
+  .eg__topic:hover { border-color: var(--text-dim); background: rgba(255, 255, 255, 0.05); }
   .eg__topic input { position: absolute; opacity: 0; pointer-events: none; }
   .eg__topic kbd {
-    flex: none; width: 26px; height: 26px; display: grid; place-items: center;
-    font-family: var(--mono); font-size: 0.74rem; color: var(--text-dim);
-    border: 1px solid var(--border-strong); border-radius: 7px;
+    flex: none; width: 20px; height: 20px; display: grid; place-items: center;
+    font-family: var(--mono); font-size: 0.66rem; color: var(--text-dim);
+    border: 1px solid var(--border-strong); border-radius: 50%;
   }
-  .eg__topic-text { display: grid; gap: 2px; min-width: 0; }
-  .eg__topic-text strong { font-size: 0.95rem; font-weight: 600; color: var(--text-bright); }
-  .eg__topic-text small { font-size: 0.8rem; color: var(--text-dim); }
+  .eg__topic strong { font-size: 0.86rem; font-weight: 500; color: var(--text); white-space: nowrap; }
   .eg__topic:has(input:checked) { border-color: var(--red); background: var(--red-soft); }
+  .eg__topic:has(input:checked) strong { color: var(--text-bright); }
   .eg__topic:has(input:checked) kbd { background: var(--red-btn); border-color: var(--red-btn); color: #fff; }
   .eg__topic:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
 
