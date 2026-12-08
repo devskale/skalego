@@ -191,6 +191,7 @@ body {
                 box-shadow 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
     touch-action: manipulation;
 }
+.btn[hidden] { display: none; }
 .btn:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .btn-primary { background: linear-gradient(180deg, #d93a34, var(--red-btn)); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,0.22) inset, 0 10px 32px -8px rgba(229,57,53,0.55); }
 .btn-primary:hover { background: var(--red-btn-hover); transform: translateY(-1px); box-shadow: 0 8px 28px rgba(229,57,53,0.28); }
@@ -845,7 +846,6 @@ body { counter-reset: sec; }
 .agentic-skills-ref a:hover { color: var(--red-bright); text-decoration-color: var(--red); }
 
 /* ---- CONTACT / CTA ---- */
-#contact .container { max-width: 760px; }
 .cta { text-align: center; }
 .cta .section-sub { margin-left: auto; margin-right: auto; }
 .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }

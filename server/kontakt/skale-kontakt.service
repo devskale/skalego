@@ -1,0 +1,25 @@
+# /etc/systemd/system/skale-kontakt.service
+# Secrets (SMTP_*, LLM_API_KEY) do NOT live here: put them in the drop-in
+# /etc/systemd/system/skale-kontakt.service.d/secrets.conf (mode 600, root).
+[Unit]
+Description=skale.dev Erstgespräch form backend (skale-kontakt)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+ExecStart=/usr/bin/python3 /opt/skale-kontakt/server.py
+Restart=always
+RestartSec=3
+Environment=PORT=8079
+Environment=KONTAKT_DATA_DIR=/var/lib/skale-kontakt
+Environment=PUBLIC_BASE=https://skale.dev
+StateDirectory=skale-kontakt
+StateDirectoryMode=0700
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

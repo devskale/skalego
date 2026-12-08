@@ -38,6 +38,15 @@ Target/path config lives in `deploy.config` (gitignored): `DEPLOY_HOST`, `DEPLOY
   (the script aborts if `dist/firmenindex` exists). skale.dev only links to it.
 - `/firmenindex/api` is the one live API: nginx proxy → `127.0.0.1:8099`.
 
+## skale-kontakt (Erstgespräch form backend)
+
+- Source: `server/kontakt/server.py` in this repo → **`/opt/skale-kontakt/server.py`** on amd2 (NOT part of `deploy-skale.sh`; copy by hand: `scp server/kontakt/server.py amd2:/tmp/ && ssh amd2 'sudo install -m 644 /tmp/server.py /opt/skale-kontakt/ && sudo systemctl restart skale-kontakt'`).
+- systemd `skale-kontakt.service` (user `www-data`, port **8079**, data in `/var/lib/skale-kontakt/requests.json`, mode 600).
+- nginx: `location = /kontakt/api` → `127.0.0.1:8079`, sets `X-Real-IP`, body limit 8k.
+- Secrets live in the drop-in `/etc/systemd/system/skale-kontakt.service.d/secrets.conf` (root, 600), never in the repo: `SMTP_HOST/SMTP_PORT/SMTP_USER/SMTP_PASS/MAIL_FROM`, optional `LLM_BASE_URL/LLM_MODEL/LLM_API_KEY`, `NOTIFY_TO`.
+- Without SMTP the service runs in **dry-run** (mails are written to the journal: `journalctl -u skale-kontakt`). Without LLM it answers with curated texts.
+- Health: `curl -s https://skale.dev/kontakt/api` → `{"ok":true,"mail":"smtp|dry-run","llm":true|false}`.
+
 ## nginx-managed redirects (NOT in this repo)
 
 | Path | Target |

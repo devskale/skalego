@@ -1,25 +1,411 @@
 ---
-// Contact — final CTA.
+// Contact — Erstgespräch in drei Schritten: Thema → Kurzfeedback → Rückruf.
+// Progressive enhancement: without JS only the mail fallback shows. With JS the
+// form talks to the skale-kontakt backend (server/kontakt/server.py, proxied at
+// /kontakt/api). The request only reaches us after the visitor confirms the
+// address via the mailed link (double opt-in) — see /erstgespraech/bestaetigen/.
+const topics = [
+  { id: 'dokumente', label: 'Dokumente und Rechnungen prüfen', eg: 'z. B. Eingangsrechnungen gegen Bestellungen abgleichen' },
+  { id: 'anfragen', label: 'Anfragen und Vertrieb', eg: 'z. B. Anfragen vorqualifizieren, Angebote entwerfen' },
+  { id: 'lokal', label: 'Lokale KI auf eigener Hardware', eg: 'z. B. ein Modell im Haus, das Verträge liest' },
+  { id: 'skills', label: 'Skills und Agenten für unser Team', eg: 'z. B. ein Skill „Angebot erstellen“' },
+  { id: 'anderes', label: 'Anderes', eg: 'Beschreiben Sie es in ein, zwei Sätzen' },
+];
+const steps = ['Thema', 'Einschätzung', 'Rückruf'];
 ---
 
 <section id="contact">
-  <div class="container">
-    <div class="cta reveal">
-      <h2 class="section-title center">Reden wir.</h2>
-      <p class="section-sub center">
-        Unverbindliches Erstgespräch, 30 Minuten. Bringen Sie einen
-        konkreten Ablauf mit, etwa Rechnungsprüfung oder Posteingang. Wir
-        sagen Ihnen, ob ein Agent ihn übernehmen kann.
+  <div class="container eg">
+    <div class="eg__intro reveal">
+      <h2 class="section-title">Reden wir über Ihren Ablauf.</h2>
+      <p class="section-sub">
+        Unverbindliches Erstgespräch, 30 Minuten. Sie wählen ein Thema,
+        bekommen sofort eine erste Einschätzung und hinterlassen Ihre
+        Rückrufdaten.
       </p>
-      <div class="cta-row">
-        <a
-          href="mailto:dev@skale.dev?subject=Erstgespr%C3%A4ch%20KI-Projekt"
-          class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a
-        >
-      </div>
-      <p class="cta-mail">
-        oder direkt an <a href="mailto:dev@skale.dev">dev@skale.dev</a>
-      </p>
+      <ul class="eg__facts">
+        <li><strong>3 Schritte</strong>, etwa eine Minute</li>
+        <li><strong>Bestätigung per E-Mail</strong>: Erst nach Ihrem Klick erhalten wir die Anfrage</li>
+        <li><strong>Lieber direkt?</strong> <a href="mailto:dev@skale.dev?subject=Erstgespr%C3%A4ch%20KI-Projekt">dev@skale.dev</a></li>
+      </ul>
     </div>
+
+    <!-- no-JS fallback; hidden once the form boots -->
+    <div class="eg__card eg__fallback reveal" data-eg-fallback>
+      <p>Schreiben Sie uns kurz, worum es geht, wir melden uns für einen Termin.</p>
+      <a href="mailto:dev@skale.dev?subject=Erstgespr%C3%A4ch%20KI-Projekt" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
+    </div>
+
+    <form class="eg__card reveal" data-eg novalidate hidden>
+      <ol class="eg__steps" aria-label="Fortschritt">
+        {steps.map((s, i) => (
+          <li><button type="button" data-eg-goto={i} aria-current={i === 0 ? 'step' : undefined} disabled={i > 0}><span>{i + 1}</span>{s}</button></li>
+        ))}
+      </ol>
+
+      <!-- 1 · Thema -->
+      <div class="eg__pane" data-eg-pane="0">
+        <fieldset class="eg__topics">
+          <legend tabindex="-1">Worüber möchten Sie sprechen?</legend>
+          {topics.map((t, i) => (
+            <label class="eg__topic">
+              <input type="radio" name="topic" value={t.id} required />
+              <kbd aria-hidden="true">{i + 1}</kbd>
+              <span class="eg__topic-text"><strong>{t.label}</strong><small>{t.eg}</small></span>
+            </label>
+          ))}
+        </fieldset>
+        <label class="eg__field">
+          <span class="eg__label">Ihr Ablauf in ein, zwei Sätzen <em data-eg-text-opt>(optional)</em></span>
+          <textarea name="text" rows="3" maxlength="600" placeholder="z. B. Wir prüfen rund 400 Eingangsrechnungen im Monat händisch gegen Bestellungen."></textarea>
+          <span class="eg__hint"><span data-eg-count>0</span>/600 · Je konkreter, desto besser die Einschätzung</span>
+        </label>
+        <p class="eg__error" data-eg-error="0" role="alert" hidden></p>
+        <div class="eg__actions">
+          <button type="button" class="btn btn-primary" data-eg-next="feedback">Einschätzung holen</button>
+        </div>
+      </div>
+
+      <!-- 2 · Einschätzung -->
+      <div class="eg__pane" data-eg-pane="1" hidden>
+        <h3 class="eg__h" tabindex="-1">Erste Einschätzung</h3>
+        <p class="eg__topicline" data-eg-topicline></p>
+        <div class="eg__feedback" aria-live="polite" aria-busy="true" data-eg-feedback>
+          <span class="eg__skel"></span><span class="eg__skel"></span><span class="eg__skel eg__skel--short"></span>
+        </div>
+        <p class="eg__hint" data-eg-source></p>
+        <div class="eg__actions">
+          <button type="button" class="btn btn-outline" data-eg-goto="0">Zurück</button>
+          <button type="button" class="btn btn-primary" data-eg-next="callback">Rückruf vereinbaren</button>
+        </div>
+      </div>
+
+      <!-- 3 · Rückruf -->
+      <div class="eg__pane" data-eg-pane="2" hidden>
+        <h3 class="eg__h" tabindex="-1">Wie erreichen wir Sie?</h3>
+        <div class="eg__grid">
+          <label class="eg__field">
+            <span class="eg__label">Name</span>
+            <input type="text" name="name" autocomplete="name" required minlength="2" maxlength="120" />
+            <span class="eg__ferr" data-eg-ferr="name" hidden></span>
+          </label>
+          <label class="eg__field">
+            <span class="eg__label">E-Mail</span>
+            <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="254" />
+            <span class="eg__hint">Hierhin senden wir den Bestätigungslink</span>
+            <span class="eg__ferr" data-eg-ferr="email" hidden></span>
+          </label>
+          <label class="eg__field">
+            <span class="eg__label">Telefon <em>(optional)</em></span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="40" />
+          </label>
+          <label class="eg__field">
+            <span class="eg__label">Firma <em>(optional)</em></span>
+            <input type="text" name="company" autocomplete="organization" maxlength="120" />
+          </label>
+          <label class="eg__field eg__field--wide">
+            <span class="eg__label">Wann passt ein Rückruf? <em>(optional)</em></span>
+            <input type="text" name="time" maxlength="120" placeholder="z. B. Dienstag oder Donnerstag vormittags" />
+          </label>
+        </div>
+        <!-- honeypot: real visitors never see or fill this -->
+        <label class="eg__hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        <label class="eg__consent">
+          <input type="checkbox" name="consent" required />
+          <span>Ich bin einverstanden, dass skale.dev meine Angaben zur Bearbeitung dieser Anfrage verarbeitet. Details in der <a href="/datenschutz/#kontaktformular" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span>
+        </label>
+        <span class="eg__ferr" data-eg-ferr="consent" hidden></span>
+        <p class="eg__error" data-eg-error="2" role="alert" hidden></p>
+        <div class="eg__actions">
+          <button type="button" class="btn btn-outline" data-eg-goto="1">Zurück</button>
+          <button type="submit" class="btn btn-primary" data-eg-submit>Anfrage senden</button>
+        </div>
+      </div>
+
+      <!-- done -->
+      <div class="eg__pane eg__done" data-eg-pane="3" hidden>
+        <h3 class="eg__h" tabindex="-1">Fast geschafft: Bitte bestätigen Sie Ihre E-Mail.</h3>
+        <p>Wir haben einen Link an <strong data-eg-sentto></strong> gesendet. Erst mit Ihrem Klick darauf erhalten wir die Anfrage und melden uns für den Rückruf.</p>
+        <p class="eg__hint">Nichts angekommen? Sehen Sie im Spam-Ordner nach. Der Link gilt 24 Stunden.</p>
+        <div class="eg__actions">
+          <button type="button" class="btn btn-outline" data-eg-goto="2">Andere Adresse verwenden</button>
+        </div>
+      </div>
+    </form>
   </div>
 </section>
+
+<script>
+  // Page-local enhancement (second exception to "one client script", next to
+  // the /skills watchlist): boots only if the form exists.
+  const formEl = document.querySelector<HTMLFormElement>('[data-eg]');
+  if (formEl) {
+    const form: HTMLFormElement = formEl;
+    const API = '/kontakt/api';
+    const KEY = 'eg-state-v1';
+    const $ = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
+    const panes = [...form.querySelectorAll<HTMLElement>('[data-eg-pane]')];
+    const stepBtns = [...form.querySelectorAll<HTMLButtonElement>('.eg__steps button')];
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const text = field('text') as unknown as HTMLTextAreaElement;
+    let step = 0;
+    let reached = 0;
+    let feedback = { key: '', text: '', source: '' };
+
+    const topic = () => (form.querySelector<HTMLInputElement>('input[name=topic]:checked')?.value ?? '');
+    const topicLabel = () => form.querySelector('input[name=topic]:checked')?.closest('label')?.querySelector('strong')?.textContent ?? '';
+
+    function save() {
+      // once the request is sent, nothing personal stays behind in the browser
+      if (step === 3) { try { sessionStorage.removeItem(KEY); } catch { /* private mode */ } return; }
+      const d: Record<string, unknown> = { topic: topic(), reached: Math.min(reached, 2), feedback };
+      for (const n of ['text', 'name', 'email', 'phone', 'company', 'time']) d[n] = field(n).value;
+      try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch { /* private mode */ }
+    }
+    function restore() {
+      try {
+        const d = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+        if (!d) return;
+        for (const n of ['text', 'name', 'email', 'phone', 'company', 'time']) if (typeof d[n] === 'string') field(n).value = d[n];
+        const r = form.querySelector<HTMLInputElement>(`input[name=topic][value="${CSS.escape(String(d.topic))}"]`);
+        if (r) r.checked = true;
+        if (d.feedback?.text) feedback = d.feedback;
+        reached = Number(d.reached) || 0;
+      } catch { /* ignore corrupt state */ }
+    }
+
+    function show(i: number, focus = true) {
+      step = i;
+      reached = Math.max(reached, i);
+      panes.forEach((p, n) => (p.hidden = n !== i));
+      stepBtns.forEach((b, n) => {
+        b.disabled = i === 3 || n > Math.min(reached, 2);
+        if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        b.classList.toggle('is-done', n < i || i === 3);
+      });
+      if (focus) panes[i].querySelector<HTMLElement>('legend, .eg__h')?.focus({ preventScroll: false });
+      save();
+    }
+
+    function setError(i: number, msg: string) {
+      const el = form.querySelector<HTMLElement>(`[data-eg-error="${i}"]`);
+      if (el) { el.textContent = msg; el.hidden = !msg; }
+    }
+    function fieldError(name: string, msg: string) {
+      const el = form.querySelector<HTMLElement>(`[data-eg-ferr="${name}"]`);
+      if (el) { el.textContent = msg; el.hidden = !msg; }
+      const input = field(name);
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    }
+    const checks: Record<string, () => string> = {
+      name: () => (field('name').value.trim().length < 2 ? 'Bitte geben Sie Ihren Namen an.' : ''),
+      email: () => (/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(field('email').value.trim()) ? '' : 'Bitte prüfen Sie die E-Mail-Adresse, z. B. name@firma.at.'),
+      consent: () => (field('consent').checked ? '' : 'Bitte stimmen Sie der Verarbeitung zu.'),
+    };
+
+    async function call(body: Record<string, unknown>) {
+      const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw Object.assign(new Error(data.error || 'Das hat gerade nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie an dev@skale.dev.'), { code: data.code });
+      return data;
+    }
+
+    function renderFeedback() {
+      const box = $('[data-eg-feedback]');
+      box.setAttribute('aria-busy', 'false');
+      box.textContent = feedback.text;
+      $('[data-eg-source]').textContent = feedback.source === 'llm'
+        ? 'Automatische Einschätzung unseres Sprachmodells. Verbindlich wird es erst im Gespräch.'
+        : 'Erste Orientierung. Im Gespräch gehen wir auf Ihren konkreten Ablauf ein.';
+    }
+    async function loadFeedback() {
+      const key = topic() + '|' + text.value.trim();
+      $('[data-eg-topicline]').textContent = topicLabel();
+      if (feedback.key === key && feedback.text) return renderFeedback();
+      const box = $('[data-eg-feedback]');
+      box.setAttribute('aria-busy', 'true');
+      box.innerHTML = '<span class="eg__skel"></span><span class="eg__skel"></span><span class="eg__skel eg__skel--short"></span>';
+      $('[data-eg-source]').textContent = '';
+      try {
+        const d = await call({ action: 'feedback', topic: topic(), text: text.value });
+        feedback = { key, text: d.feedback, source: d.source };
+        renderFeedback();
+        save();
+      } catch (e) {
+        show(0);
+        setError(0, (e as Error).message);
+      }
+    }
+
+    function toFeedback() {
+      setError(0, '');
+      if (!topic()) return setError(0, 'Bitte wählen Sie ein Thema.');
+      if (topic() === 'anderes' && text.value.trim().length < 10) { text.focus(); return setError(0, 'Bitte beschreiben Sie Ihr Anliegen in ein, zwei Sätzen.'); }
+      show(1);
+      loadFeedback();
+    }
+
+    form.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLElement>('[data-eg-goto],[data-eg-next]');
+      if (!t) return;
+      if (t.dataset.egNext === 'feedback') return toFeedback();
+      if (t.dataset.egNext === 'callback') return show(2);
+      const i = Number(t.dataset.egGoto);
+      if (i === 1) { show(1); loadFeedback(); } else show(i);
+    });
+
+    form.addEventListener('change', (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.name === 'topic') {
+        $('[data-eg-text-opt]').textContent = el.value === 'anderes' ? '(bitte ausfüllen)' : '(optional)';
+        setError(0, '');
+      }
+      save();
+    });
+    form.addEventListener('input', () => { $('[data-eg-count]').textContent = String(text.value.length); });
+    // validate on blur, once the visitor has left a field; re-check while fixing
+    form.addEventListener('focusout', (e) => {
+      const n = (e.target as HTMLInputElement).name;
+      if (checks[n] && (e.target as HTMLInputElement).value) fieldError(n, checks[n]());
+      save();
+    });
+    // 1–5 pick a topic while step one is showing and no text field has focus
+    document.addEventListener('keydown', (e) => {
+      if (step !== 0 || e.metaKey || e.ctrlKey || e.altKey) return;
+      const a = document.activeElement as HTMLElement | null;
+      if (!a || !form.contains(a) || a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && (a as HTMLInputElement).type !== 'radio')) return;
+      const r = form.querySelectorAll<HTMLInputElement>('input[name=topic]')[Number(e.key) - 1];
+      if (r) { r.checked = true; r.focus(); r.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (step !== 2) return step === 0 ? toFeedback() : show(2);
+      setError(2, '');
+      const bad = Object.keys(checks).filter((n) => !fieldError(n, checks[n]()));
+      if (bad.length) return field(bad[0]).focus();
+      const btn = $<HTMLButtonElement>('[data-eg-submit]');
+      btn.disabled = true; btn.textContent = 'Wird gesendet …';
+      try {
+        const body: Record<string, unknown> = { action: 'request', topic: topic(), feedback: feedback.text, consent: true };
+        for (const n of ['text', 'name', 'email', 'phone', 'company', 'time', 'website']) body[n] = field(n).value;
+        await call(body);
+        $('[data-eg-sentto]').textContent = field('email').value.trim();
+        show(3);
+      } catch (err) {
+        const code = (err as { code?: string }).code;
+        if (code && checks[code]) { fieldError(code, (err as Error).message); field(code).focus(); }
+        else setError(2, (err as Error).message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Anfrage senden';
+      }
+    });
+
+    restore();
+    $('[data-eg-count]').textContent = String(text.value.length);
+    document.querySelector<HTMLElement>('[data-eg-fallback]')?.setAttribute('hidden', '');
+    form.hidden = false;
+    show(0, false);
+  }
+</script>
+
+<style>
+  .eg { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
+  .eg__intro .section-title { font-size: clamp(2rem, 4vw, 3.3rem); }
+  .eg__facts { list-style: none; margin: 34px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--border); }
+  .eg__facts li { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; color: var(--text-dim); }
+  .eg__facts strong { color: var(--text-bright); font-weight: 600; }
+  .eg__facts a { color: var(--text-bright); text-underline-offset: 3px; }
+
+  .eg__card {
+    background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 24px;
+    padding: 28px; box-shadow: 0 40px 90px -50px rgba(229, 57, 53, 0.45);
+  }
+  .eg__fallback { display: grid; gap: 20px; justify-items: start; color: var(--text-dim); }
+  .eg__card[hidden], .eg__pane[hidden] { display: none; }
+
+  /* progress: named steps, finished ones stay clickable */
+  .eg__steps { list-style: none; margin: 0 0 26px; padding: 0; display: flex; gap: 6px; }
+  .eg__steps li { flex: 1; }
+  .eg__steps button {
+    width: 100%; display: flex; align-items: center; gap: 8px; padding: 0 0 10px;
+    background: none; border: 0; border-bottom: 2px solid var(--border-strong);
+    font: inherit; font-size: 0.8rem; color: var(--text-faint); text-align: left; cursor: pointer;
+    transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+  }
+  .eg__steps button span { font-family: var(--mono); font-size: 0.7rem; }
+  .eg__steps button:disabled { cursor: default; }
+  .eg__steps button.is-done { color: var(--text-dim); border-color: var(--red-dark); }
+  .eg__steps button[aria-current] { color: var(--text-bright); border-color: var(--red); }
+  .eg__steps button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 4px; }
+
+  .eg__topics { border: 0; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; min-width: 0; }
+  .eg__topics legend, .eg__h {
+    font-family: var(--display); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em;
+    color: var(--text-bright); margin: 0 0 16px; padding: 0; outline: none;
+  }
+  .eg__topic {
+    display: flex; align-items: center; gap: 14px; padding: 13px 16px; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 14px; background: rgba(255, 255, 255, 0.02);
+    transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
+  }
+  .eg__topic:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.05); }
+  .eg__topic input { position: absolute; opacity: 0; pointer-events: none; }
+  .eg__topic kbd {
+    flex: none; width: 26px; height: 26px; display: grid; place-items: center;
+    font-family: var(--mono); font-size: 0.74rem; color: var(--text-dim);
+    border: 1px solid var(--border-strong); border-radius: 7px;
+  }
+  .eg__topic-text { display: grid; gap: 2px; min-width: 0; }
+  .eg__topic-text strong { font-size: 0.95rem; font-weight: 600; color: var(--text-bright); }
+  .eg__topic-text small { font-size: 0.8rem; color: var(--text-dim); }
+  .eg__topic:has(input:checked) { border-color: var(--red); background: var(--red-soft); }
+  .eg__topic:has(input:checked) kbd { background: var(--red-btn); border-color: var(--red-btn); color: #fff; }
+  .eg__topic:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 2px; }
+
+  .eg__field { display: grid; gap: 6px; min-width: 0; }
+  .eg__label { font-size: 0.84rem; font-weight: 500; color: var(--text); }
+  .eg__label em { font-style: normal; color: var(--text-faint); font-weight: 400; }
+  .eg__field input, .eg__field textarea {
+    width: 100%; font: inherit; font-size: 1rem; color: var(--text-bright);
+    background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border-strong); border-radius: 12px;
+    padding: 12px 14px; outline: none; resize: vertical;
+    transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+  }
+  .eg__field input::placeholder, .eg__field textarea::placeholder { color: var(--text-faint); }
+  .eg__field input:focus, .eg__field textarea:focus { border-color: var(--red); box-shadow: 0 0 0 4px var(--red-glow); }
+  .eg__field input[aria-invalid='true'] { border-color: var(--red-bright); }
+  .eg__hint { font-size: 0.78rem; color: var(--text-faint); line-height: 1.5; }
+  .eg__ferr, .eg__error { font-size: 0.82rem; color: var(--red-bright); margin: 0; }
+  .eg__error { margin-top: 14px; }
+  .eg__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .eg__field--wide { grid-column: 1 / -1; }
+  .eg__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .eg__consent { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: 0.84rem; line-height: 1.5; color: var(--text-dim); cursor: pointer; }
+  .eg__consent input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--red); }
+  .eg__consent a { color: var(--text-bright); text-underline-offset: 3px; }
+
+  .eg__topicline { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red-bright); margin: -6px 0 14px; }
+  .eg__feedback {
+    min-height: 6.6em; padding: 18px 20px; border-left: 2px solid var(--red);
+    background: rgba(255, 255, 255, 0.03); border-radius: 0 14px 14px 0;
+    font-size: 1.02rem; line-height: 1.6; color: var(--text-bright); margin-bottom: 10px;
+  }
+  .eg__skel { display: block; height: 0.8em; margin: 0.45em 0; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.14), rgba(255,255,255,0.06)); background-size: 200% 100%; animation: eg-shimmer 1.2s linear infinite; }
+  .eg__skel--short { width: 55%; }
+  @keyframes eg-shimmer { to { background-position: -200% 0; } }
+
+  .eg__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 22px; }
+  .eg__done p { color: var(--text-dim); line-height: 1.6; margin: 0 0 10px; }
+  .eg__done strong { color: var(--text-bright); overflow-wrap: anywhere; }
+
+  @media (max-width: 960px) { .eg { grid-template-columns: 1fr; gap: 40px; } }
+  @media (max-width: 560px) {
+    .eg__card { padding: 20px 16px; border-radius: 20px; }
+    .eg__grid { grid-template-columns: 1fr; }
+    .eg__steps button { font-size: 0.74rem; }
+    .eg__actions .btn { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .eg__skel { animation: none; } }
+</style>

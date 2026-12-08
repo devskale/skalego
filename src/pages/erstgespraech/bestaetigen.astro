@@ -1,0 +1,67 @@
+---
+// Landing page of the confirm link in the Erstgespräch mail. The token sits in
+// the URL fragment (#t=…), so it never reaches server logs or referrers; the
+// page posts it to the skale-kontakt backend. Auto-confirms on load (mail
+// scanners that prefetch links don't run JS), with a button as fallback.
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Erstgespräch bestätigen – skale.dev" description="Bestätigung Ihrer Erstgespräch-Anfrage bei skale.dev." noindex>
+  <section class="cf">
+    <div class="container cf__box" data-cf aria-live="polite">
+      <h1 class="section-title" data-cf-title>Anfrage wird bestätigt …</h1>
+      <p class="section-sub" data-cf-text>Einen Moment bitte.</p>
+      <p class="cf__actions">
+        <button type="button" class="btn btn-primary btn-lg" data-cf-retry hidden>Anfrage bestätigen</button>
+        <a href="/" class="btn btn-outline" data-cf-home hidden>Zur Startseite</a>
+      </p>
+      <noscript><p class="section-sub">Bitte aktivieren Sie JavaScript, um die Anfrage zu bestätigen, oder schreiben Sie an dev@skale.dev.</p></noscript>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const box = document.querySelector('[data-cf]');
+  if (box) {
+    const title = box.querySelector<HTMLElement>('[data-cf-title]')!;
+    const text = box.querySelector<HTMLElement>('[data-cf-text]')!;
+    const retry = box.querySelector<HTMLButtonElement>('[data-cf-retry]')!;
+    const home = box.querySelector<HTMLElement>('[data-cf-home]')!;
+    const token = new URLSearchParams(location.hash.slice(1)).get('t') ?? '';
+
+    async function confirm() {
+      retry.hidden = true;
+      try {
+        const res = await fetch('/kontakt/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'confirm', token }) });
+        const d = await res.json().catch(() => ({}));
+        if (res.ok && d.ok) {
+          title.textContent = 'Angenommen. Danke!';
+          text.textContent = 'Ihre Anfrage ist bei uns. Wir melden uns in der Regel innerhalb eines Werktags für den Rückruf.';
+          history.replaceState(null, '', location.pathname);
+        } else if (res.status === 404) {
+          title.textContent = 'Dieser Link gilt nicht mehr.';
+          text.textContent = 'Er ist abgelaufen oder wurde schon ersetzt. Bitte stellen Sie die Anfrage noch einmal, das dauert eine Minute.';
+        } else throw new Error();
+      } catch {
+        title.textContent = 'Das hat gerade nicht geklappt.';
+        text.textContent = 'Bitte versuchen Sie es noch einmal oder schreiben Sie an dev@skale.dev.';
+        retry.hidden = false;
+      }
+      home.hidden = false;
+    }
+
+    if (token) confirm();
+    else {
+      title.textContent = 'Kein Bestätigungslink gefunden.';
+      text.textContent = 'Bitte öffnen Sie den Link aus unserer E-Mail vollständig.';
+      home.hidden = false;
+    }
+    retry.addEventListener('click', confirm);
+  }
+</script>
+
+<style>
+  .cf { min-height: 70vh; display: flex; align-items: center; padding-top: 180px; }
+  .cf__box { max-width: 720px; }
+  .cf__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+</style>
