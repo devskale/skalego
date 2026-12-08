@@ -2,10 +2,10 @@
 // Services — Leistungen & Ablauf in einer Sektion:
 // Bento (Leistungen) + Stepper (Prozess) unter einem Header.
 const steps = [
-  { n: '1', title: 'Analyse', text: 'Use Cases, Datenlage und Prozesse verstehen. Wir prüfen, ob KI das Problem wirklich löst.' },
-  { n: '2', title: 'Prototyp', text: 'Ein MVP mit Ihren echten Daten. Schnell validierbar, bevor teure Infrastruktur entsteht.' },
-  { n: '3', title: 'Integration', text: 'Anbindung an bestehende Systeme. Produktionssicher, dokumentiert, mit Monitoring.' },
-  { n: '4', title: 'Betrieb & Lern-Loop', text: 'Wartung und Updates inklusive kontinuierlichem Besserwerden: Was im Einsatz auffällt, fließt als Verbesserung zurück. Das System wird mit der Zeit wertvoller, nicht älter.' },
+  { n: '1', title: 'Analyse', text: 'Use Cases, Datenlage und Prozesse verstehen. Beispiel: Wir zählen, wie viele Rechnungen pro Monat händisch geprüft werden und wo es hakt.' },
+  { n: '2', title: 'Prototyp', text: 'Ein MVP mit Ihren echten Daten. Beispiel: 200 Ihrer Rechnungen laufen durch den Agenten, Sie sehen die Trefferquote.' },
+  { n: '3', title: 'Integration', text: 'Anbindung an bestehende Systeme. Beispiel: Der Agent liest aus dem Postfach und schreibt ins ERP, mit Monitoring.' },
+  { n: '4', title: 'Betrieb & Lern-Loop', text: 'Wartung und Updates inklusive kontinuierlichem Besserwerden. Beispiel: Ein neuer Lieferant mit eigenem Rechnungsformat wird zur Regel im Skill.' },
 ];
 ---
 
@@ -14,9 +14,9 @@ const steps = [
     <header class="section-head reveal">
       <h2 class="section-title">Was wir für Sie bauen.</h2>
       <p class="section-sub">
-        KI, die in Ihren Prozessen arbeitet statt daneben: Agenten,
-        Skills und Workflows, sicher betrieben. In vier Schritten vom
-        Use Case bis zum produktiven Betrieb.
+        Zum Beispiel einen Agenten, der Rechnungen prüft. Ein Modell auf
+        Ihrem Server, das eingescannte Akten liest. Einen Skill, der Ihre
+        Angebotsregeln kennt.
       </p>
     </header>
 
@@ -38,8 +38,9 @@ const steps = [
         <p>
           Open-Weight-Modelle auf eigener Hardware, on-premise und
           DSGVO-konform. Daten verlassen Ihr Unternehmen nicht, und was
-          Ihre Systeme lernen, bleibt in Ihren Systemen. Nicht im Modell
-          eines Drittanbieters.
+          Ihre Systeme lernen, bleibt in Ihren Systemen. Beispiel: Ein
+          35B-Modell auf einer Workstation liest eingescannte Akten und
+          liefert strukturierte Daten, ganz ohne Cloud.
         </p>
       </article>
       <article class="bento-cell">
@@ -49,6 +50,8 @@ const steps = [
           Ihr Prozesswissen als Skills: versioniert, geprüft und von
           jedem Agenten nutzbar. Wie Ihr Unternehmen Dinge erledigt, steht
           nicht in einem Prompt, sondern in Bausteinen, die Sie besitzen.
+          Beispiel: ein Skill „Angebot erstellen“, der Preisliste,
+          Rabattgrenzen und Ihre Vorlage kennt.
         </p>
       </article>
       <article class="bento-cell bento-wide">
@@ -56,7 +59,9 @@ const steps = [
         <h3>Produktionsreif, nicht Demo</h3>
         <p>
           Anbindung an Ihre bestehenden Systeme, mit Monitoring, Logging
-          und klaren Zuständigkeiten. Für Entwicklungsteams bringen wir
+          und klaren Zuständigkeiten. Beispiel: Jede Entscheidung eines
+          Agenten steht im Audit-Log, ein Fehler meldet sich bei der
+          zuständigen Person. Für Entwicklungsteams bringen wir
           Coding-Agenten mit passenden Skills in den Alltag, auf Basis
           von skale-skills, unserem offenen Paket.
         </p>

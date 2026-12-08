@@ -52,15 +52,18 @@ const glyph: Record<Kind, string> = { in: '▸', info: '·', ok: '✓', warn: '!
 <section id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-inner">
-    <div class="hero-content">
+    <div class="hero-top">
       <div class="hero-badge reveal">Open Source · Open Weights · On-Premise</div>
       <h1 class="hero-title reveal">
         <span class="accent">KI</span> produktiv.
       </h1>
+    </div>
+    <div class="hero-content">
       <p class="hero-lead reveal">Agenten, optimiert für Ihre Geschäftsprozesse.</p>
       <p class="hero-sub reveal">
-        KI-Agenten, die Ihre Abläufe kennen und Ihre Regeln einhalten.
-        Mit eigenen Skills, lokal betrieben. Ihre Daten bleiben im Haus.
+        Zum Beispiel ein Agent, der Eingangsrechnungen gegen die Bestellung
+        prüft, Abweichungen meldet und den Rest selbst verbucht. Nach Ihren
+        Regeln, auf Ihrer Hardware.
       </p>
       <div class="hero-actions reveal">
         <a href="/#contact" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
@@ -108,17 +111,28 @@ const glyph: Record<Kind, string> = { in: '▸', info: '·', ok: '✓', warn: '!
 </section>
 
 <style>
+  /* Stage layout: the headline runs the full width, copy + agent run sit below it */
+  .hero-top { grid-column: 1 / -1; }
+  .hero-top .hero-title {
+    font-size: clamp(3.3rem, 13.2vw, 10.4rem);
+    line-height: 0.9; letter-spacing: -0.06em; font-weight: 700;
+    margin: 0 0 0 -0.04em; text-wrap: nowrap; hyphens: none;
+  }
+  .hero-top .hero-title .accent { font-weight: 700; padding-right: 0.04em; }
+  .hero-content { align-self: start; padding-top: 6px; }
   .hero-lead {
     font-family: var(--display);
-    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-size: clamp(1.3rem, 2.3vw, 1.85rem);
     font-weight: 600; line-height: 1.3; letter-spacing: -0.015em;
     color: var(--text-bright);
-    margin: -6px 0 16px; text-wrap: balance;
+    margin: 0 0 16px; text-wrap: balance;
   }
   /* global .hero-sub centers itself (margin: auto) — in the left-aligned split hero
      that read as an indent under the lead; align it left until the hero stacks */
-  @media (min-width: 761px) {
-    .hero-sub { margin-left: 0; }
+  .hero-sub { margin-left: 0; }
+  @media (max-width: 760px) {
+    .hero-content { text-align: left; margin: 0; }
+    .hero-actions { margin: 0; max-width: none; }
   }
 
   /* ── Agent run — the hero's right column ─────────────────────────── */
