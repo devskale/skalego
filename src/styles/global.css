@@ -122,6 +122,7 @@ body {
 .js .hero-content .reveal:nth-child(2) { transition-delay: 0.08s; }
 .js .hero-content .reveal:nth-child(3) { transition-delay: 0.16s; }
 .js .hero-content .reveal:nth-child(4) { transition-delay: 0.24s; }
+.js .hero-content .reveal:nth-child(5) { transition-delay: 0.32s; }
 
 /* ---- SCROLL-DRIVEN REVEALS (CSS-only, progressive enhancement) ----
    Wo `animation-timeline: view()` unterstützt ist, übernimmt reines CSS die
@@ -450,7 +451,7 @@ tr:hover .lol-picon { filter: none; opacity: 1; }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ---- HERO (split: copy left, calm matrix right) ---- */
+/* ---- HERO (split: copy left, agent log right — styles in Hero.astro) ---- */
 #hero {
     position: relative; min-height: 78vh;
     display: flex; align-items: center; justify-content: center;
@@ -471,25 +472,6 @@ tr:hover .lol-picon { filter: none; opacity: 1; }
     gap: 48px;
     max-width: 1120px; width: 100%;
     margin: 0 auto;
-}
-/* the serial skale-matrix char: a calm visual anchor on the right */
-.hero-matrix {
-    position: relative;
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0.55;
-    pointer-events: none;
-}
-.hero-matrix svg {
-    width: min(34vh, 100%);
-    height: auto;
-    aspect-ratio: 400 / 320;
-}
-/* soft fade at the edges so the glyph melts into the background */
-.hero-matrix::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: radial-gradient(60% 60% at 50% 50%, transparent 45%, var(--bg) 92%);
-    border-radius: 50%;
 }
 .hero-content {
     position: relative; z-index: 1; text-align: left;

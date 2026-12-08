@@ -11,7 +11,7 @@ import { apps } from '@data/apps.js';
 // mehr (seoguide); Breadcrumb + Service-JSON-LD bleiben wirksam.
 
 const title = 'KI Engineering für Unternehmen – On-Premise & Cloud | Skale';
-const description = 'KI Engineering von Skale: maßgeschneiderte KI-Systeme — LLM-Integration, RAG, Agenten und on-premise-Betrieb. Von der Idee bis zur produktionsreifen Pipeline.';
+const description = 'KI Engineering von Skale: Agenten, optimiert für Ihre Geschäftsprozesse — mit eigenen Skills und Workflows, sicher und lokal betrieben. Von der Idee bis zum produktiven System.';
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -41,7 +41,7 @@ const jsonld = {
 const stack = [
   'Python', 'FastAPI', 'PostgreSQL', 'Open-Weight-LLMs',
   'Llama', 'Qwen', 'DeepSeek', 'GLM', 'RAG / Vektorindizes',
-  'Agentic Workflows', 'Docker', 'Monitoring & Eval',
+  'Agentic Workflows', 'Agent Skills (SKILL.md)', 'Docker', 'Monitoring & Eval',
 ];
 
 const steps = [
@@ -85,6 +85,10 @@ const faqs = [
     a: 'Vorwiegend Open-Weight-Modelle wie Llama, Qwen, DeepSeek und GLM, ergänzt um spezialisierte Vision-Modelle für Dokumente. Die Auswahl hängt von Ihrem Use Case ab — wir sind modellagnostisch.',
   },
   {
+    q: 'Was unterscheidet einen Agenten von einem Chatbot?',
+    a: 'Ein Chatbot beantwortet Fragen. Ein Agent erledigt einen Ablauf: Er liest ein Dokument, prüft es gegen Ihre Regeln, holt Daten aus Ihren Systemen und legt das Ergebnis oder eine offene Entscheidung der richtigen Person vor. Welche Schritte er gehen darf, legen Sie fest.',
+  },
+  {
     q: 'Arbeiten Sie auch mit bestehenden Systemen zusammen?',
     a: 'Ja. Wir bauen um Ihre Prozesse herum, nicht andersherum: Anbindung an ERP, DMS, Intranet oder Ticketsysteme über definierte Schnittstellen — inklusive Zugriffskontrolle und Auditierbarkeit.',
   },
@@ -105,9 +109,9 @@ const faqs = [
           KI-Systeme, die produktiv laufen
         </h1>
         <p class="aie-sub reveal">
-          KI Engineering von Skale: maßgeschneiderte LLM-Systeme für
-          Unternehmen in Österreich — on-premise oder Cloud, DSGVO-konform,
-          produktionsreif statt Demo.
+          Agenten, optimiert für Ihre Geschäftsprozesse: mit eigenen Skills
+          und Workflows, sicher und lokal betrieben, DSGVO-konform.
+          KI Engineering aus Österreich, produktionsreif statt Demo.
         </p>
         <div class="hero-actions reveal">
           <a href="/#contact" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
@@ -136,6 +140,14 @@ const faqs = [
             und Betriebsführung.
           </p>
           <p>
+            Im Zentrum stehen heute Agenten: KI, die einen Geschäftsprozess
+            Schritt für Schritt ausführt, statt nur Fragen zu beantworten.
+            Damit ein Agent zuverlässig arbeitet, braucht er Ihr Prozesswissen
+            in fester Form: als Skills, die Abläufe, Regeln und Werkzeuge
+            beschreiben, und als Workflows, die festlegen, wo ein Mensch
+            entscheidet. Genau das bauen wir, und es gehört danach Ihnen.
+          </p>
+          <p>
             Der Unterschied zur klassischen „KI-Beratung": Wir liefern kein
             Folienkonzept, sondern ein arbeitendes System in Ihren Prozessen.
             Der Unterschied zum Chatbot-Baukasten: Maßgeschneiderte Architektur
@@ -151,33 +163,33 @@ const faqs = [
       <div class="container">
         <header class="section-head reveal">
           <h2 class="section-title">Leistungen</h2>
-          <p class="section-sub">Sechs Bausteine — einzeln oder als Gesamtsystem.</p>
+          <p class="section-sub">Sechs Bausteine — einzeln oder als Gesamtsystem. Die ersten drei sind der Kern.</p>
         </header>
         <div class="bento reveal">
           <article class="bento-cell">
             <span class="bento-kicker">01</span>
-            <h3>LLM-Integration</h3>
-            <p>Sprachmodelle in Ihre Anwendungen und Prozesse — mit Evaluation, Guardrails und Kostenkontrolle ab Tag eins.</p>
+            <h3>Agenten für Geschäftsprozesse</h3>
+            <p>KI-Agenten, optimiert für Ihre Abläufe: Eingangsdokumente prüfen, Anfragen vorqualifizieren, Daten zwischen Systemen abgleichen. Mit Ihren Regeln und Freigaben, jeder Schritt protokolliert, ein Mensch an den entscheidenden Stellen.</p>
           </article>
           <article class="bento-cell">
             <span class="bento-kicker">02</span>
-            <h3>RAG &amp; Dokumenten-Pipelines</h3>
-            <p>Ihr Firmenwissen wird abfragbar: Ingestion, Vektorindizes, Zitierfähigkeit — über Verträge, Handbücher, Tickets.</p>
+            <h3>Eigene Skills &amp; Workflows</h3>
+            <p>Ihr Prozesswissen als versionierte Skills im offenen SKILL.md-Format. Sie besitzen sie, sie laufen mit verschiedenen Agenten und Modellen, und sie werden mit jedem Einsatz besser.</p>
           </article>
           <article class="bento-cell">
             <span class="bento-kicker">03</span>
-            <h3>On-Premise-KI</h3>
-            <p>Open-Weight-Modelle (Llama, Qwen, DeepSeek, GLM) auf Ihrer Hardware. DSGVO-konform, ohne Cloud-Zwang, pro Token nie wieder zahlen.</p>
+            <h3>Sichere, lokale KI</h3>
+            <p>Open-Weight-Modelle (Qwen, DeepSeek, GLM, Llama) auf Ihrer Hardware. DSGVO-konform, ohne Cloud-Zwang, ohne Abrechnung pro Token. Ihre Daten verlassen das Haus nicht.</p>
           </article>
           <article class="bento-cell">
             <span class="bento-kicker">04</span>
-            <h3>Agentic Workflows</h3>
-            <p>KI-Agenten, die mehrstufige Aufgaben erledigen — Recherche, Auswertung, Reporting — mit menschlicher Kontrolle an den entscheidenden Stellen.</p>
+            <h3>Dokumente &amp; Firmenwissen</h3>
+            <p>Extraktion und Klassifizierung mit strukturierter Ausgabe, auch bei Scans und Handschrift. Dazu RAG über Verträge, Handbücher und Tickets, mit Quellenangabe.</p>
           </article>
           <article class="bento-cell">
             <span class="bento-kicker">05</span>
-            <h3>KI-Automatisierung</h3>
-            <p>Dokumentenverarbeitung, Klassifizierung, Extraktion mit strukturierter Ausgabe — direkt in ERP, DMS oder Ticketsystem.</p>
+            <h3>Integration in Ihre Systeme</h3>
+            <p>Anbindung an ERP, DMS, Intranet oder Ticketsystem über definierte Schnittstellen. Mit Zugriffskontrolle, Evaluation und Kostenkontrolle ab Tag eins.</p>
           </article>
           <article class="bento-cell">
             <span class="bento-kicker">06</span>

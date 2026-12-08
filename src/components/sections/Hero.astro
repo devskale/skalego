@@ -1,28 +1,176 @@
 ---
-// Hero — split layout: copy left, calm skale-matrix right.
-// Canvas id drives site.js.
+// Hero — split layout: copy left, agent log right.
+// The log shows the offer instead of describing it: an agent runs a business
+// process (custom skill + company rules), hands the decision to a human, and
+// everything stays local. Pure HTML/CSS — no JS; lines replay on a CSS loop,
+// static (all visible) under prefers-reduced-motion.
+// Illustrative example, labelled as such — no real client or invoice.
+const lines = [
+  { t: '09:14:02', tag: 'eingang', text: 'Rechnung #4711 · Huber GmbH', kind: 'in' },
+  { t: '09:14:02', tag: 'skill', text: 'rechnung-pruefen v1.3 geladen', kind: 'info' },
+  { t: '09:14:04', tag: 'prüfung', text: 'Lieferant bekannt · Bestellung B-2210 gefunden', kind: 'ok' },
+  { t: '09:14:05', tag: 'regel', text: 'Abweichung +3,2 % > Toleranz 2 %', kind: 'warn' },
+  { t: '09:14:05', tag: 'freigabe', text: 'an Buchhaltung · Mensch entscheidet', kind: 'human' },
+  { t: '09:14:06', tag: 'protokoll', text: '5 Schritte · 0 Daten außer Haus', kind: 'done' },
+];
+const glyph = { in: '▸', info: '·', ok: '✓', warn: '!', human: '→', done: '●' };
 ---
 
 <section id="hero">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-content">
-      <div class="hero-badge reveal">KI Engineering</div>
+      <div class="hero-badge reveal">KI für Unternehmen</div>
       <h1 class="hero-title reveal">
         <span class="accent">KI</span> produktiv.
       </h1>
+      <p class="hero-lead reveal">Agenten, optimiert für Ihre Geschäftsprozesse.</p>
       <p class="hero-sub reveal">
-        Maßgeschneiderte KI-Systeme für Unternehmen: LLM-Integration, RAG
-        und autonome Agenten, lokal und on-premise betrieben. Ihre Daten bleiben,
-        wo sie sind. Ihre Agenten arbeiten bei Ihnen.
+        Wir bauen KI-Agenten, die Ihre Abläufe kennen und Ihre Regeln
+        einhalten, mit eigenen Skills und Workflows, sicher und lokal betrieben.
+        Ihre Daten bleiben im Haus. Ihre Agenten arbeiten bei Ihnen.
       </p>
       <div class="hero-actions reveal">
         <a href="/#contact" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
         <a href="/ai-engineering/" class="btn btn-outline">Was ist KI Engineering?</a>
       </div>
     </div>
-    <div class="hero-matrix" aria-hidden="true">
-      <svg id="skale-matrix" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet"></svg>
-    </div>
+
+    <figure class="agent-log" aria-label="Beispielablauf: Ein Agent prüft eine Eingangsrechnung und legt eine Abweichung der Buchhaltung vor">
+      <div class="agent-log__bar">
+        <span class="agent-log__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="agent-log__title">agent · rechnungsprüfung</span>
+        <span class="agent-log__status"><span class="agent-log__pulse" aria-hidden="true"></span>lokal</span>
+      </div>
+      <ol class="agent-log__lines">
+        {lines.map((l, i) => (
+          <li class={`agent-log__line agent-log__line--${l.kind}`} style={`--i:${i}`}>
+            <span class="agent-log__time">{l.t}</span>
+            <span class="agent-log__glyph" aria-hidden="true">{glyph[l.kind as keyof typeof glyph]}</span>
+            <span class="agent-log__tag">{l.tag}</span>
+            <span class="agent-log__text">{l.text}</span>
+          </li>
+        ))}
+      </ol>
+      <figcaption class="agent-log__foot">
+        <span>Open-Weight-Modell · eigene Hardware</span>
+        <span>Beispielablauf</span>
+      </figcaption>
+    </figure>
   </div>
 </section>
+
+<style>
+  .hero-lead {
+    font-family: var(--display);
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 600; line-height: 1.3; letter-spacing: -0.015em;
+    color: var(--text-bright);
+    margin: -6px 0 16px; text-wrap: balance;
+  }
+  /* global .hero-sub centers itself (margin: auto) — in the left-aligned split hero
+     that read as an indent under the lead; align it left until the hero stacks */
+  @media (min-width: 761px) {
+    .hero-sub { margin-left: 0; }
+  }
+
+  /* ── Agent log — the hero's right column ─────────────────────────── */
+  .agent-log {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 80px -40px rgba(229, 57, 53, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    text-align: left;
+  }
+  .agent-log__bar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .agent-log__dots { display: inline-flex; gap: 6px; }
+  .agent-log__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+  .agent-log__title { color: var(--text-dim); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .agent-log__status {
+    display: inline-flex; align-items: center; gap: 7px;
+    color: var(--text-dim); font-size: 0.7rem; letter-spacing: 0.04em;
+    padding: 2px 9px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+  }
+  .agent-log__pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--red-bright); }
+
+  .agent-log__lines { list-style: none; margin: 0; padding: 14px 14px 10px; display: grid; gap: 7px; }
+  .agent-log__line {
+    display: grid;
+    grid-template-columns: auto 1ch 9ch minmax(0, 1fr);
+    column-gap: 10px;
+    align-items: baseline;
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+  .agent-log__time { color: var(--text-faint); font-variant-numeric: tabular-nums; }
+  .agent-log__glyph { color: var(--text-faint); text-align: center; }
+  .agent-log__tag { color: var(--text-dim); }
+  .agent-log__text { color: var(--text); overflow-wrap: anywhere; }
+
+  .agent-log__line--ok .agent-log__glyph { color: var(--text-bright); }
+  /* single accent: the rule hit and the human hand-off are the moments that matter */
+  .agent-log__line--warn .agent-log__glyph,
+  .agent-log__line--warn .agent-log__tag { color: var(--red-bright); }
+  .agent-log__line--human { background: var(--red-soft); box-shadow: inset 2px 0 0 var(--red); }
+  .agent-log__line--human .agent-log__glyph,
+  .agent-log__line--human .agent-log__tag { color: var(--red-bright); }
+  .agent-log__line--human .agent-log__text { color: var(--text-bright); }
+  .agent-log__line--done .agent-log__glyph { color: var(--red-bright); }
+
+  .agent-log__foot {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint); font-size: 0.68rem; letter-spacing: 0.02em;
+  }
+
+  /* ── Motion: lines replay on one shared 13s loop (CSS only).
+     Default (no motion / no support): everything visible, static. ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .agent-log__line { animation: log-line 13s var(--ease, ease) infinite both; }
+    .agent-log__line:nth-child(1) { animation-name: log-1; }
+    .agent-log__line:nth-child(2) { animation-name: log-2; }
+    .agent-log__line:nth-child(3) { animation-name: log-3; }
+    .agent-log__line:nth-child(4) { animation-name: log-4; }
+    .agent-log__line:nth-child(5) { animation-name: log-5; }
+    .agent-log__line:nth-child(6) { animation-name: log-6; }
+    .agent-log__pulse { animation: log-pulse 1.6s ease-in-out infinite; }
+  }
+  /* each line fades in at its own step, all fade out together at 90 % → clean restart */
+  @keyframes log-1 { 0%,4% { opacity: 0; transform: translateY(4px); } 7%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
+  @keyframes log-2 { 0%,12% { opacity: 0; transform: translateY(4px); } 15%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
+  @keyframes log-3 { 0%,22% { opacity: 0; transform: translateY(4px); } 25%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
+  @keyframes log-4 { 0%,32% { opacity: 0; transform: translateY(4px); } 35%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
+  @keyframes log-5 { 0%,43% { opacity: 0; transform: translateY(4px); } 46%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
+  @keyframes log-6 { 0%,55% { opacity: 0; transform: translateY(4px); } 58%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
+  @keyframes log-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+  /* the global reduced-motion rule shortens animations to 0.01ms and would freeze
+     them on their last keyframe (opacity 0) — force the static, visible state */
+  @media (prefers-reduced-motion: reduce) {
+    .agent-log__line, .agent-log__pulse { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+  /* narrow right column (split hero ≤1100px) and phones: drop the timestamp column */
+  @media (max-width: 1100px) {
+    .agent-log__line { grid-template-columns: 1ch 9ch minmax(0, 1fr); column-gap: 8px; }
+    .agent-log__time { display: none; }
+  }
+  /* hero stacks at 760px (global.css) — center the log under the copy */
+  @media (max-width: 760px) {
+    .agent-log { max-width: 560px; width: 100%; margin: 0 auto; }
+  }
+  @media (max-width: 480px) {
+    .agent-log { font-size: 0.72rem; }
+  }
+</style>

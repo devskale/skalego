@@ -6,7 +6,7 @@ export const organization = {
   name: 'skale.dev',
   alternateName: 'skale tech',
   description:
-    'Individuelle KI-Systeme für Unternehmen – KI Engineering, on-premise und DSGVO-konform.',
+    'KI produktiv für Unternehmen: Agenten für Geschäftslogik, eigene Skills und Workflows, sicher und lokal betrieben. On-premise und DSGVO-konform.',
   email: 'dev@skale.dev',
   url: 'https://skale.dev/',
   logo: 'https://skale.dev/logos/skale-logo.png',
@@ -27,7 +27,11 @@ export const organization = {
   sameAs: ['https://github.com/devskale', 'https://at.linkedin.com/in/johannwaldherr'],
   knowsAbout: [
     'KI Engineering',
+    'KI-Agenten',
+    'Workflow-Automatisierung',
+    'Agent Skills',
     'On-Premise KI',
+    'Lokale KI',
     'Large Language Models',
     'Retrieval-Augmented Generation',
     'Dokumentenanalyse',
@@ -42,6 +46,14 @@ export const faqs = [
     a: 'Unverbindlich, etwa 30 Minuten. Wir klären, ob Ihr Use Case KI-tauglich ist und was es für eine Umsetzung braucht. Danach erhalten Sie eine ehrliche Einschätzung.',
   },
   {
+    q: 'Was machen KI-Agenten in meinem Unternehmen konkret?',
+    a: 'Sie führen klar umrissene Abläufe aus: Dokumente prüfen und zuordnen, Anfragen vorqualifizieren, Daten zwischen Systemen abgleichen. Ihre Geschäftsregeln, Freigaben und Ausnahmen sind fest eingebaut, jeder Schritt wird protokolliert. Wo eine Entscheidung einen Menschen braucht, legt der Agent sie einem Menschen vor.',
+  },
+  {
+    q: 'Was sind Skills und Workflows, und warum eigene?',
+    a: 'Ein Skill ist ein Baustein, der einem Agenten beibringt, wie Ihr Unternehmen eine Aufgabe erledigt: Ablauf, Regeln, Werkzeuge. Eigene Skills halten dieses Prozesswissen bei Ihnen, versioniert und überprüfbar, statt verstreut in Prompts oder im Produkt eines Anbieters. Sie funktionieren mit verschiedenen Agenten und Modellen.',
+  },
+  {
     q: 'Bleiben meine Daten bei mir?',
     a: 'Ja. Wir realisieren on-premise oder lokal. Daten verlassen Ihr Unternehmen nur dann, wenn Sie es ausdrücklich wollen.',
   },
@@ -51,7 +63,7 @@ export const faqs = [
   },
   {
     q: 'Welche Modelle setzen Sie ein?',
-    a: 'Vorwiegend Open-Source-Modelle wie Qwen, Llama und spezialisierte Vision-Modelle. Die Auswahl hängt vom Use Case und Ihren Anforderungen ab.',
+    a: 'Vorwiegend Open-Weight-Modelle wie Qwen, DeepSeek und GLM, für Dokumente spezialisierte Vision-Modelle. Wo eine Aufgabe maximale Intelligenz braucht und Sie es wollen, auch Cloud-Modelle. Weil Ihre Skills und Workflows modellunabhängig sind, lässt sich das Modell später tauschen.',
   },
   {
     q: 'Was kostet ein KI-Projekt?',

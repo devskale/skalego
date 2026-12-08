@@ -19,6 +19,17 @@ skale.dev is the marketing surface for an AI-engineering consultancy (DI Johann 
 1. **Positioning** — establish that this is engineering, not AI theater. Concrete case studies, real model data, an honest process, and copy that qualifies *out* the wrong fits. The visitor should leave knowing exactly what skale.dev does and does not do.
 2. **Erstgespräche** — convert the qualified visitor into a 30-minute first conversation. Every section funnels toward the contact CTA.
 
+### What we sell (positioning, 2026-12)
+
+One line: **KI produktiv machen für Unternehmen.** Four pillars, in this order:
+
+1. **Agenten → Geschäftslogik** — agents that execute real business processes (check documents, pre-qualify requests, reconcile data between systems) with the company's rules, approvals and exceptions built in, every step logged, a human where a decision needs one.
+2. **Sichere / lokale KI** — open-weight models on own hardware, on-premise, DSGVO-konform; data and learning stay in-house.
+3. **Custom Skills & Workflows** — the company's process knowledge as versioned, reviewable skills the client owns, portable across agents and models. skale-skills (open package) is the public proof.
+4. **Produktionsreif** — integration into existing systems, monitoring, logging. Coding agents for dev teams are a part of this, not the headline.
+
+Agentic coding for developers is supporting evidence, not the main offer: the primary reader is a company that wants KI to do work, not a developer shopping for tooling.
+
 Success = the right technical people book the call, and the wrong people (chasing a generic chatbot, a cloud-only API wrapper, "AI as magic") self-select out before they waste anyone's time.
 
 ## Brand Personality
