@@ -53,25 +53,23 @@ const glyph: Record<Kind, string> = { in: '▸', info: '·', ok: '✓', warn: '!
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-content">
-      <div class="hero-badge reveal">KI für Unternehmen</div>
+      <div class="hero-badge reveal">Open Source · Open Weights · On-Premise</div>
       <h1 class="hero-title reveal">
         <span class="accent">KI</span> produktiv.
       </h1>
       <p class="hero-lead reveal">Agenten, optimiert für Ihre Geschäftsprozesse.</p>
       <p class="hero-sub reveal">
-        Wir bauen KI-Agenten, die Ihre Abläufe kennen und Ihre Regeln
-        einhalten, mit eigenen Skills und Workflows, sicher und lokal betrieben.
-        Ihre Daten bleiben im Haus. Ihre Agenten arbeiten bei Ihnen.
+        KI-Agenten, die Ihre Abläufe kennen und Ihre Regeln einhalten.
+        Mit eigenen Skills, lokal betrieben. Ihre Daten bleiben im Haus.
       </p>
       <div class="hero-actions reveal">
         <a href="/#contact" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
-        <a href="/ai-engineering/" class="btn btn-outline">Was ist KI Engineering?</a>
+        <a href="/#beispiele" class="btn btn-outline">Beispiele ansehen</a>
       </div>
     </div>
 
     <figure class="agent-log" style={`--steps:${steps}`} aria-label="Beispielablauf: Ein Agent prüft eine Eingangsrechnung, findet eine Abweichung und legt sie der Buchhaltung zur Freigabe vor">
       <div class="agent-log__bar">
-        <span class="agent-log__dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="agent-log__title">agent · rechnungsprüfung</span>
         <span class="agent-log__status">
           <span class="agent-log__pulse" aria-hidden="true"></span>
@@ -131,7 +129,7 @@ const glyph: Record<Kind, string> = { in: '▸', info: '·', ok: '✓', warn: '!
     --elbow: calc(var(--gap) + 3px + 0.75em);   /* gap + row padding + half a line */
     margin: 0;
     font-family: var(--mono);
-    font-size: 0.76rem;
+    font-size: 0.8rem;
     line-height: 1.5;
     background: rgba(255, 255, 255, 0.025);
     border: 1px solid var(--border-strong);
@@ -146,8 +144,6 @@ const glyph: Record<Kind, string> = { in: '▸', info: '·', ok: '✓', warn: '!
     border-bottom: 1px solid var(--border);
     background: rgba(255, 255, 255, 0.02);
   }
-  .agent-log__dots { display: inline-flex; gap: 6px; }
-  .agent-log__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
   .agent-log__title { color: var(--text-dim); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .agent-log__status {
     display: inline-flex; align-items: center; gap: 7px;

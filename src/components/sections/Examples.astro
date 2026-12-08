@@ -1,0 +1,145 @@
+---
+// Beispiele — how agents plug into day-to-day business processes.
+// Illustrative patterns (trigger → agent → rule → human), NOT client
+// projects: PRODUCT.md forbids fabricated client claims, so the section says so.
+interface Example {
+  area: string;
+  title: string;
+  steps: [string, string, string, string]; // Auslöser, Agent, Regel, Mensch
+  systems: string[];
+}
+
+const stepLabels = ['Auslöser', 'Agent', 'Regel', 'Mensch'];
+
+const examples: Example[] = [
+  {
+    area: 'Buchhaltung',
+    title: 'Eingangsrechnungen prüfen',
+    steps: [
+      'Rechnung trifft als PDF im Postfach ein',
+      'liest Positionen aus und gleicht sie mit der Bestellung ab',
+      'Abweichung über 2 % oder neuer Lieferant',
+      'gibt frei oder klärt, alles andere läuft durch',
+    ],
+    systems: ['E-Mail', 'ERP', 'DMS'],
+  },
+  {
+    area: 'Vertrieb',
+    title: 'Anfragen qualifizieren',
+    steps: [
+      'Anfrage kommt über Formular oder E-Mail',
+      'ergänzt Firmendaten und entwirft Antwort samt Angebot',
+      'Rabatt und Sonderkonditionen nur nach Preisliste',
+      'prüft den Entwurf und sendet selbst',
+    ],
+    systems: ['CRM', 'Preisliste', 'Kalender'],
+  },
+  {
+    area: 'Backoffice',
+    title: 'Posteingang sortieren',
+    steps: [
+      'Scan oder E-Mail-Anhang trifft ein',
+      'erkennt Dokumenttyp, benennt, legt ab und setzt Fristen',
+      'Verträge und Behördenpost immer zur Sichtung',
+      'bestätigt die Zuordnung mit einem Klick',
+    ],
+    systems: ['Scanner', 'DMS', 'Aufgabenliste'],
+  },
+  {
+    area: 'Service',
+    title: 'Fragen aus eigenem Wissen beantworten',
+    steps: [
+      'Mitarbeiter oder Kundin stellt eine Frage',
+      'sucht in Handbüchern und Tickets, antwortet mit Quelle',
+      'keine Antwort ohne Beleg aus den eigenen Dokumenten',
+      'übernimmt, sobald der Agent keinen Beleg findet',
+    ],
+    systems: ['Wiki', 'Ticketsystem', 'Dateiablage'],
+  },
+];
+---
+
+<section id="beispiele" class="band">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2 class="section-title">So arbeiten Agenten in Ihrem Betrieb mit.</h2>
+      <p class="section-sub">
+        Ein Agent ersetzt keinen Prozess, er übernimmt Schritte darin. Er
+        startet mit einem Auslöser, folgt Ihren Regeln und übergibt an einen
+        Menschen, wo eine Entscheidung nötig ist.
+      </p>
+    </header>
+
+    <ol class="flows">
+      {examples.map((ex) => (
+        <li class="flow reveal">
+          <div class="flow__head">
+            <span class="flow__area">{ex.area}</span>
+            <h3 class="flow__title">{ex.title}</h3>
+            <ul class="flow__systems" aria-label="Angebundene Systeme">
+              {ex.systems.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+          <ol class="flow__steps">
+            {ex.steps.map((text, i) => (
+              <li class={`flow__step${i === 3 ? ' flow__step--human' : ''}`}>
+                <span class="flow__label">{stepLabels[i]}</span>
+                <span class="flow__text">{text}</span>
+              </li>
+            ))}
+          </ol>
+        </li>
+      ))}
+    </ol>
+
+    <p class="section-more reveal">
+      Beispielabläufe, keine Kundenprojekte. Was davon zu Ihrem Betrieb passt,
+      klären wir im <a href="/#contact"><strong>Erstgespräch</strong></a>.
+      Umgesetzte Projekte: <a href="/#case-study"><strong>Aus der Praxis</strong></a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .flows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .flow {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 32px;
+    padding: 28px 0; border-bottom: 1px solid var(--border);
+  }
+  .flow__head { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .flow__area { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red-bright); }
+  .flow__title { font-family: var(--display); font-size: 1.2rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--text-bright); margin: 0; }
+  .flow__systems { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .flow__systems li {
+    font-family: var(--mono); font-size: 0.68rem; color: var(--text-dim);
+    padding: 2px 8px; border: 1px solid var(--border); border-radius: var(--radius-pill);
+  }
+
+  .flow__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .flow__step {
+    position: relative; display: flex; flex-direction: column; gap: 8px;
+    padding: 2px 22px 2px 22px; border-left: 1px solid var(--border);
+  }
+  /* connector arrow sitting on the divider between two steps */
+  .flow__step + .flow__step::before {
+    content: '→'; position: absolute; left: -0.62em; top: 0;
+    font-family: var(--mono); font-size: 0.8rem; line-height: 1.3;
+    color: var(--text-faint); background: var(--bg-alt); padding: 1px 0;
+  }
+  .flow__label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+  .flow__text { font-size: 0.9rem; line-height: 1.5; color: var(--text); }
+  .flow__step--human .flow__label { color: var(--red-bright); }
+  .flow__step--human .flow__text { color: var(--text-bright); }
+
+  @media (max-width: 960px) {
+    .flow { grid-template-columns: 1fr; gap: 18px; }
+    .flow__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+    .flow__step:nth-child(3)::before { content: none; }
+  }
+  @media (max-width: 560px) {
+    .flow__steps { grid-template-columns: 1fr; row-gap: 0; }
+    .flow__step { padding: 0 0 16px 18px; }
+    .flow__step:last-child { padding-bottom: 0; }
+    .flow__step + .flow__step::before { content: none; }
+  }
+</style>

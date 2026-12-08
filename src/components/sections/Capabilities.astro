@@ -1,0 +1,98 @@
+---
+// Offene Modelle — which building blocks we can run on customer hardware
+// (language, decisions, speech in/out). The "best open model" per category is
+// derived from the same lol.json that feeds the LoL section below, so the two
+// can never contradict each other.
+import lol from '@data/lol';
+
+interface Block { board: string; title: string; use: string; pick?: string; rank?: string; }
+
+const blocks: Block[] = [
+  { board: 'terminal', title: 'Sprachmodelle für Agenten', use: 'Lesen, planen, Werkzeuge bedienen. Das Modell hinter jedem Agenten, betrieben auf Ihrer Hardware.' },
+  { board: 'decisions', title: 'Decision-Modelle', use: 'Kleine, schnelle Modelle für Ja-Nein-Entscheidungen und Weiterleitung: freigeben, eskalieren, zuordnen.', pick: 'Meistgenutztes offenes Modell', rank: 'nach Nutzung' },
+  { board: 'stt', title: 'Speech-to-Text', use: 'Telefonate, Diktate und Besprechungen werden zu Text, ohne dass Aufnahmen das Haus verlassen.' },
+  { board: 'tts', title: 'Text-to-Speech', use: 'Agenten, die sprechen: Telefonassistenz, Ansagen, vorgelesene Dokumente.' },
+];
+
+const items = blocks.flatMap((b) => {
+  const board = lol.boards.find((x) => x.id === b.board);
+  if (!board) return [];
+  const rank = board.top.findIndex((m) => m.open);
+  if (rank < 0) return [];
+  return [{ ...b, board, model: board.top[rank], place: rank + 1 }];
+});
+
+const [y, m, d] = lol.updated.split('-');
+const stand = `${d}.${m}.${y}`;
+---
+
+<section id="offene-modelle">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2 class="section-title">Offene Modelle können mehr als Text.</h2>
+      <p class="section-sub">
+        Open Source und Open Weights heißt: Sie betreiben das Modell selbst,
+        ohne Lizenzbindung und ohne Datenabfluss. Das gilt für Sprache,
+        Entscheidungen und Stimme.
+      </p>
+    </header>
+
+    <ul class="caps">
+      {items.map((it) => (
+        <li class="cap reveal">
+          <h3 class="cap__title">{it.title}</h3>
+          <p class="cap__use">{it.use}</p>
+          <dl class="cap__model">
+            <dt>{it.pick ?? 'Bestes offenes Modell'}</dt>
+            <dd>
+              <span class="cap__name">{it.model.name}</span>
+              <span class="cap__org">{it.model.org}</span>
+            </dd>
+            <dt>{it.board.metric}</dt>
+            <dd class="cap__score">
+              {it.model.score}
+              <span class="cap__rank">Platz {it.place} {it.rank ?? 'gesamt'}</span>
+            </dd>
+          </dl>
+        </li>
+      ))}
+    </ul>
+
+    <p class="section-more reveal">
+      Stand {stand}, Quellen und alle Ränge im <a href="/#lol"><strong>Leaderboard</strong></a> darunter.
+      Welches Modell auf welche Hardware passt: <a href="/blog/on-premise-llm-selbst-hosten/"><strong>LLM selbst hosten</strong></a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .caps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+  .cap { display: flex; flex-direction: column; gap: 12px; padding: 28px 24px; border-left: 1px solid var(--border); }
+  .cap:first-child { border-left: 0; padding-left: 0; }
+  .cap:last-child { padding-right: 0; }
+  .cap__title { font-family: var(--display); font-size: 1.1rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--text-bright); margin: 0; }
+  .cap__use { font-size: 0.88rem; line-height: 1.55; color: var(--text-dim); margin: 0; flex: 1; }
+  .cap__model { margin: 8px 0 0; display: grid; gap: 4px; font-family: var(--mono); }
+  .cap__model dt { font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+  .cap__model dd { margin: 0 0 10px; font-size: 0.85rem; color: var(--text-bright); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .cap__model dd:last-child { margin-bottom: 0; }
+  .cap__org, .cap__rank { font-size: 0.72rem; color: var(--text-dim); }
+  .cap__score { color: var(--red-bright); }
+
+  @media (max-width: 960px) {
+    .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cap { padding: 24px 20px; }
+    .cap:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .cap:nth-child(even) { padding-right: 0; }
+    .cap:nth-child(n+3) { border-top: 1px solid var(--border); }
+  }
+  @media (max-width: 560px) {
+    .caps { grid-template-columns: 1fr; }
+    .cap, .cap:nth-child(even) { border-left: 0; padding: 22px 0; }
+    .cap + .cap { border-top: 1px solid var(--border); }
+  }
+</style>
