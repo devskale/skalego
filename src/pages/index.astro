@@ -7,10 +7,14 @@ import Process from '@components/sections/Process.astro';
 import CaseStudies from '@components/sections/CaseStudies.astro';
 import Apps from '@components/sections/Apps.astro';
 import Agentic from '@components/sections/Agentic.astro';
+import OpenSource from '@components/sections/OpenSource.astro';
 import LoL from '@components/sections/LoL.astro';
 import FAQ from '@components/sections/FAQ.astro';
 import Contact from '@components/sections/Contact.astro';
 import { organization, faqs } from '@data/site.js';
+import { getRepos } from '@data/repos';
+
+const repos = await getRepos();
 
 // Structured data: Organization (ProfessionalService) + WebSite + FAQPage.
 // FAQ answers are sourced from the same array as the visible <details>.
@@ -44,6 +48,25 @@ const jsonld = {
       publisher: { '@id': 'https://skale.dev/#organization' },
     },
     {
+      // Open-source repos — same source as the visible #opensource section
+      '@type': 'ItemList',
+      '@id': 'https://skale.dev/#opensource',
+      name: 'Open-Source-Projekte von skale.dev',
+      itemListElement: repos.map((r, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'SoftwareSourceCode',
+          name: r.name,
+          description: r.desc,
+          url: r.url,
+          codeRepository: r.url,
+          ...(r.language ? { programmingLanguage: r.language } : {}),
+          author: { '@id': 'https://skale.dev/#organization' },
+        },
+      })),
+    },
+    {
       '@type': 'FAQPage',
       '@id': 'https://skale.dev/#faqpage',
       mainEntity: faqs.map((f) => ({
@@ -66,6 +89,7 @@ const jsonld = {
   <Services />
   <CaseStudies />
   <Agentic />
+  <OpenSource />
   <FAQ />
   <LoL />
   <Apps />

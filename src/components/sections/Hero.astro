@@ -1,19 +1,52 @@
 ---
-// Hero — split layout: copy left, agent log right.
-// The log shows the offer instead of describing it: an agent runs a business
+// Hero — split layout: copy left, agent run tree right.
+// The tree shows the offer instead of describing it: an agent runs a business
 // process (custom skill + company rules), hands the decision to a human, and
-// everything stays local. Pure HTML/CSS — no JS; lines replay on a CSS loop,
-// static (all visible) under prefers-reduced-motion.
+// everything stays local. Visual vocabulary after AI SDK "AI Elements":
+// a status pill per step (cf. Tool states, incl. "Awaiting Approval") and
+// chips under a step (cf. Chain of Thought sources) — in the site's
+// dark / single-red-accent register.
+// Pure HTML/CSS, no JS: nodes appear once, in order, and stay; the header
+// status flips from "läuft" to "erledigt". Static (all visible, finished)
+// under prefers-reduced-motion.
 // Illustrative example, labelled as such — no real client or invoice.
-const lines = [
-  { t: '09:14:02', tag: 'eingang', text: 'Rechnung #4711 · Huber GmbH', kind: 'in' },
-  { t: '09:14:02', tag: 'skill', text: 'rechnung-pruefen v1.3 geladen', kind: 'info' },
-  { t: '09:14:04', tag: 'prüfung', text: 'Lieferant bekannt · Bestellung B-2210 gefunden', kind: 'ok' },
-  { t: '09:14:05', tag: 'regel', text: 'Abweichung +3,2 % > Toleranz 2 %', kind: 'warn' },
-  { t: '09:14:05', tag: 'freigabe', text: 'an Buchhaltung · Mensch entscheidet', kind: 'human' },
-  { t: '09:14:06', tag: 'protokoll', text: '5 Schritte · 0 Daten außer Haus', kind: 'done' },
-];
-const glyph = { in: '▸', info: '·', ok: '✓', warn: '!', human: '→', done: '●' };
+type Kind = 'in' | 'info' | 'ok' | 'warn' | 'human' | 'done';
+type Node = { tag: string; text: string; kind: Kind; status: string; chips?: string[]; children?: Node[] };
+const tree: Node = {
+  tag: 'eingang', text: 'Rechnung #4711 · Huber GmbH', kind: 'in', status: 'empfangen',
+  children: [
+    { tag: 'skill', text: 'rechnung-pruefen v1.3', kind: 'info', status: 'geladen' },
+    {
+      tag: 'prüfung', text: 'Lieferant bekannt', kind: 'ok', status: 'ok',
+      children: [{ tag: 'abgleich', text: 'Bestellung B-2210', kind: 'ok', status: 'ok' }],
+    },
+    {
+      tag: 'regel', text: '+3,2 % > Toleranz 2 %', kind: 'warn', status: 'Abweichung',
+      children: [{ tag: 'freigabe', text: 'Buchhaltung', kind: 'human', status: 'wartet auf Freigabe' }],
+    },
+    {
+      tag: 'protokoll', text: '6 Schritte gespeichert', kind: 'done', status: 'lokal',
+      chips: ['audit-log', '0 Daten außer Haus'],
+    },
+  ],
+};
+
+// Flatten depth-first. Each row carries its tree guides: one cell per depth
+// level — 'pipe' (ancestor continues below), 'blank', and for the row's own
+// level 'tee' (more siblings follow) or 'end' (last sibling).
+type Guide = 'pipe' | 'blank' | 'tee' | 'end';
+type Row = Node & { i: number; guides: Guide[] };
+const rows: Row[] = [];
+const walk = (node: Node, trail: boolean[]) => {
+  const guides: Guide[] = trail.map((last, d) =>
+    d === trail.length - 1 ? (last ? 'end' : 'tee') : last ? 'blank' : 'pipe'
+  );
+  rows.push({ ...node, i: rows.length, guides });
+  node.children?.forEach((c, k, arr) => walk(c, [...trail, k === arr.length - 1]));
+};
+walk(tree, []);
+const steps = rows.length;
+const glyph: Record<Kind, string> = { in: '▸', info: '·', ok: '✓', warn: '!', human: '→', done: '●' };
 ---
 
 <section id="hero">
@@ -36,19 +69,35 @@ const glyph = { in: '▸', info: '·', ok: '✓', warn: '!', human: '→', done:
       </div>
     </div>
 
-    <figure class="agent-log" aria-label="Beispielablauf: Ein Agent prüft eine Eingangsrechnung und legt eine Abweichung der Buchhaltung vor">
+    <figure class="agent-log" style={`--steps:${steps}`} aria-label="Beispielablauf: Ein Agent prüft eine Eingangsrechnung, findet eine Abweichung und legt sie der Buchhaltung zur Freigabe vor">
       <div class="agent-log__bar">
         <span class="agent-log__dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="agent-log__title">agent · rechnungsprüfung</span>
-        <span class="agent-log__status"><span class="agent-log__pulse" aria-hidden="true"></span>lokal</span>
+        <span class="agent-log__status">
+          <span class="agent-log__pulse" aria-hidden="true"></span>
+          <span class="agent-log__state"><span class="agent-log__run" aria-hidden="true">läuft</span><span class="agent-log__fin">erledigt</span></span>
+          <span class="agent-log__sep" aria-hidden="true">·</span> lokal
+        </span>
       </div>
-      <ol class="agent-log__lines">
-        {lines.map((l, i) => (
-          <li class={`agent-log__line agent-log__line--${l.kind}`} style={`--i:${i}`}>
-            <span class="agent-log__time">{l.t}</span>
-            <span class="agent-log__glyph" aria-hidden="true">{glyph[l.kind as keyof typeof glyph]}</span>
-            <span class="agent-log__tag">{l.tag}</span>
-            <span class="agent-log__text">{l.text}</span>
+      <ol class="agent-log__tree">
+        {rows.map((r) => (
+          <li class="agent-log__node" style={`--i:${r.i}`}>
+            {r.guides.map((g) => <span class={`agent-log__guide agent-log__guide--${g}`} aria-hidden="true"></span>)}
+            <div class="agent-log__cell">
+              <div class={`agent-log__row agent-log__row--${r.kind}`}>
+                <span class="agent-log__glyph" aria-hidden="true">{glyph[r.kind]}</span>
+                <span class="agent-log__tag">{r.tag}</span>
+                <span class="agent-log__text">
+                  {r.text}
+                  {r.chips && (
+                    <span class="agent-log__chips">
+                      {r.chips.map((c) => <span class="agent-log__chip">{c}</span>)}
+                    </span>
+                  )}
+                </span>
+                <span class={`agent-log__pill agent-log__pill--${r.kind}`}>{r.status}</span>
+              </div>
+            </div>
           </li>
         ))}
       </ol>
@@ -74,8 +123,12 @@ const glyph = { in: '▸', info: '·', ok: '✓', warn: '!', human: '→', done:
     .hero-sub { margin-left: 0; }
   }
 
-  /* ── Agent log — the hero's right column ─────────────────────────── */
+  /* ── Agent run — the hero's right column ─────────────────────────── */
   .agent-log {
+    --tree-line: rgba(255, 255, 255, 0.2);
+    --guide-w: 20px;
+    --gap: 6px;                 /* vertical space between rows (inside the node, so guides span it) */
+    --elbow: calc(var(--gap) + 3px + 0.75em);   /* gap + row padding + half a line */
     margin: 0;
     font-family: var(--mono);
     font-size: 0.76rem;
@@ -102,30 +155,72 @@ const glyph = { in: '▸', info: '·', ok: '✓', warn: '!', human: '→', done:
     padding: 2px 9px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
   }
   .agent-log__pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--red-bright); }
+  .agent-log__sep { color: var(--text-faint); }
+  /* run/fin share one grid cell: the pill keeps its width when the label flips */
+  .agent-log__state { display: inline-grid; }
+  .agent-log__state > span { grid-area: 1 / 1; }
+  .agent-log__run { visibility: hidden; }   /* static default: finished state */
+  .agent-log__fin { color: var(--text-bright); }
 
-  .agent-log__lines { list-style: none; margin: 0; padding: 14px 14px 10px; display: grid; gap: 7px; }
-  .agent-log__line {
+  /* ── tree: flat list, one guide cell per depth level ── */
+  .agent-log__tree { list-style: none; margin: 0; padding: calc(14px - var(--gap)) 14px 12px; }
+  .agent-log__node { display: flex; }
+  .agent-log__cell { flex: 1; min-width: 0; padding-top: var(--gap); }
+  .agent-log__guide { flex: 0 0 var(--guide-w); position: relative; }
+  .agent-log__guide--pipe::before,
+  .agent-log__guide--tee::before,
+  .agent-log__guide--end::before {
+    content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
+    border-left: 1px solid var(--tree-line);
+  }
+  .agent-log__guide--end::before { bottom: auto; height: var(--elbow); }
+  .agent-log__guide--tee::after,
+  .agent-log__guide--end::after {
+    content: ''; position: absolute; left: 7px; right: 2px; top: var(--elbow);
+    border-top: 1px solid var(--tree-line);
+  }
+
+  .agent-log__row {
     display: grid;
-    grid-template-columns: auto 1ch 9ch minmax(0, 1fr);
-    column-gap: 10px;
+    grid-template-columns: 1ch 9.5ch minmax(0, 1fr) auto;
+    column-gap: 8px;
     align-items: baseline;
-    padding: 4px 6px;
+    padding: 3px 6px;
     border-radius: 6px;
   }
-  .agent-log__time { color: var(--text-faint); font-variant-numeric: tabular-nums; }
   .agent-log__glyph { color: var(--text-faint); text-align: center; }
   .agent-log__tag { color: var(--text-dim); }
   .agent-log__text { color: var(--text); overflow-wrap: anywhere; }
 
-  .agent-log__line--ok .agent-log__glyph { color: var(--text-bright); }
+  /* status pill (cf. AI Elements tool states) — neutral steps stay quiet */
+  .agent-log__pill {
+    justify-self: end;
+    font-size: 0.66rem; letter-spacing: 0.02em; white-space: nowrap;
+    color: var(--text-faint);
+    padding: 0 7px; border: 1px solid transparent; border-radius: var(--radius-pill);
+  }
+  .agent-log__pill--warn { color: var(--red-bright); border-color: rgba(229, 57, 53, 0.4); }
+  .agent-log__pill--human { color: var(--text-bright); background: var(--red-btn); border-color: var(--red-btn); }
+  .agent-log__pill--done { color: var(--text-dim); border-color: var(--border-strong); }
+
+  /* chips under a step (cf. AI Elements Chain of Thought sources) */
+  .agent-log__chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .agent-log__chip {
+    font-size: 0.66rem; color: var(--text-dim);
+    padding: 1px 7px; border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+  }
+
+  .agent-log__row--in .agent-log__text { color: var(--text-bright); }
+  .agent-log__row--ok .agent-log__glyph { color: var(--text-bright); }
   /* single accent: the rule hit and the human hand-off are the moments that matter */
-  .agent-log__line--warn .agent-log__glyph,
-  .agent-log__line--warn .agent-log__tag { color: var(--red-bright); }
-  .agent-log__line--human { background: var(--red-soft); box-shadow: inset 2px 0 0 var(--red); }
-  .agent-log__line--human .agent-log__glyph,
-  .agent-log__line--human .agent-log__tag { color: var(--red-bright); }
-  .agent-log__line--human .agent-log__text { color: var(--text-bright); }
-  .agent-log__line--done .agent-log__glyph { color: var(--red-bright); }
+  .agent-log__row--warn .agent-log__glyph,
+  .agent-log__row--warn .agent-log__tag { color: var(--red-bright); }
+  .agent-log__row--human { background: var(--red-soft); box-shadow: inset 2px 0 0 var(--red); }
+  .agent-log__row--human .agent-log__glyph,
+  .agent-log__row--human .agent-log__tag { color: var(--red-bright); }
+  .agent-log__row--human .agent-log__text { color: var(--text-bright); }
+  .agent-log__row--done .agent-log__glyph { color: var(--red-bright); }
 
   .agent-log__foot {
     display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -134,43 +229,44 @@ const glyph = { in: '▸', info: '·', ok: '✓', warn: '!', human: '→', done:
     color: var(--text-faint); font-size: 0.68rem; letter-spacing: 0.02em;
   }
 
-  /* ── Motion: lines replay on one shared 13s loop (CSS only).
-     Default (no motion / no support): everything visible, static. ── */
+  /* ── Motion: runs ONCE. Each node (row + its guides) fades in at its step
+     and stays; the pulse beats while running, then the status reads "erledigt".
+     Default (reduced motion / no support): everything visible, finished. ── */
+  .agent-log { --step: 0.6s; --start: 0.5s; }
   @media (prefers-reduced-motion: no-preference) {
-    .agent-log__line { animation: log-line 13s var(--ease, ease) infinite both; }
-    .agent-log__line:nth-child(1) { animation-name: log-1; }
-    .agent-log__line:nth-child(2) { animation-name: log-2; }
-    .agent-log__line:nth-child(3) { animation-name: log-3; }
-    .agent-log__line:nth-child(4) { animation-name: log-4; }
-    .agent-log__line:nth-child(5) { animation-name: log-5; }
-    .agent-log__line:nth-child(6) { animation-name: log-6; }
-    .agent-log__pulse { animation: log-pulse 1.6s ease-in-out infinite; }
+    .agent-log__node {
+      animation: log-in 0.45s var(--ease, ease) both;
+      animation-delay: calc(var(--start) + var(--i) * var(--step));
+    }
+    .agent-log__row {
+      animation: log-slide 0.45s var(--ease, ease) both;
+      animation-delay: calc(var(--start) + var(--i) * var(--step));
+    }
+    .agent-log__pulse {
+      animation: log-pulse 1s ease-in-out both;
+      animation-iteration-count: calc(var(--steps) * 0.6 + 0.5);
+    }
+    .agent-log__run { visibility: visible; animation: log-out 0.3s ease both; animation-delay: calc(var(--start) + var(--steps) * var(--step)); }
+    .agent-log__fin { animation: log-in 0.3s ease both; animation-delay: calc(var(--start) + var(--steps) * var(--step)); }
   }
-  /* each line fades in at its own step, all fade out together at 90 % → clean restart */
-  @keyframes log-1 { 0%,4% { opacity: 0; transform: translateY(4px); } 7%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
-  @keyframes log-2 { 0%,12% { opacity: 0; transform: translateY(4px); } 15%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
-  @keyframes log-3 { 0%,22% { opacity: 0; transform: translateY(4px); } 25%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
-  @keyframes log-4 { 0%,32% { opacity: 0; transform: translateY(4px); } 35%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
-  @keyframes log-5 { 0%,43% { opacity: 0; transform: translateY(4px); } 46%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
-  @keyframes log-6 { 0%,55% { opacity: 0; transform: translateY(4px); } 58%,88% { opacity: 1; transform: none; } 94%,100% { opacity: 0; } }
-  @keyframes log-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+  @keyframes log-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes log-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes log-slide { from { transform: translateX(-4px); } to { transform: none; } }
+  @keyframes log-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
 
-  /* the global reduced-motion rule shortens animations to 0.01ms and would freeze
-     them on their last keyframe (opacity 0) — force the static, visible state */
+  /* the global reduced-motion rule (0.01ms, 1 iteration) would still play the
+     keyframes — pin the finished state explicitly */
   @media (prefers-reduced-motion: reduce) {
-    .agent-log__line, .agent-log__pulse { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .agent-log__node, .agent-log__row, .agent-log__pulse, .agent-log__fin { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .agent-log__run { animation: none !important; visibility: hidden !important; }
   }
 
-  /* narrow right column (split hero ≤1100px) and phones: drop the timestamp column */
-  @media (max-width: 1100px) {
-    .agent-log__line { grid-template-columns: 1ch 9ch minmax(0, 1fr); column-gap: 8px; }
-    .agent-log__time { display: none; }
-  }
   /* hero stacks at 760px (global.css) — center the log under the copy */
   @media (max-width: 760px) {
     .agent-log { max-width: 560px; width: 100%; margin: 0 auto; }
   }
   @media (max-width: 480px) {
-    .agent-log { font-size: 0.72rem; }
+    .agent-log { font-size: 0.72rem; --guide-w: 16px; }
+    .agent-log__row { grid-template-columns: 1ch 9.5ch minmax(0, 1fr) auto; column-gap: 6px; }
   }
 </style>

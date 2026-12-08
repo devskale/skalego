@@ -1,0 +1,75 @@
+---
+// Open Source — curated devskale repos, linked with descriptive anchors so the
+// repos are discoverable from skale.dev (and via Google). Data + build-time
+// star refresh live in src/data/repos.ts; the homepage emits matching
+// SoftwareSourceCode JSON-LD from the same source.
+import { getRepos, githubProfile } from '@data/repos';
+const repos = await getRepos();
+// Small star counts read as weakness, not proof — only show them once they carry weight.
+const STAR_MIN = 3;
+---
+
+<section id="opensource">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2 class="section-title">Open Source.</h2>
+      <p class="section-sub">
+        Was wir für Kunden bauen, steht auf Werkzeugen, die wir selbst
+        entwickeln und offen legen: Agent-Skills, Agenten-Infrastruktur und
+        Bausteine für lokale KI. Der Code ist einsehbar.
+      </p>
+    </header>
+
+    <ul class="repo-grid">
+      {repos.map((r) => (
+        <li class="reveal">
+          <a class="repo-card" href={r.url} target="_blank" rel="noopener">
+            <span class="repo-card__name"><span class="repo-card__owner">devskale/</span>{r.name}</span>
+            <span class="repo-card__desc">{r.desc}</span>
+            <span class="repo-card__meta">
+              {r.language && <span class="repo-card__lang">{r.language}</span>}
+              {r.stars >= STAR_MIN && <span class="repo-card__stars" aria-label={`${r.stars} Sterne auf GitHub`}>★ {r.stars}</span>}
+              {r.topics.slice(0, 2).map((t) => <span class="repo-card__topic">{t}</span>)}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="section-more reveal">
+      Alle Repositories auf
+      <a href={githubProfile} target="_blank" rel="noopener"><strong>github.com/devskale</strong></a>.
+      Installierbare Skills: <a href="/skills/"><strong>/skills/</strong></a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .repo-grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  }
+  .repo-grid > li { display: flex; }
+  .repo-card {
+    display: flex; flex-direction: column; gap: 10px; width: 100%;
+    padding: 20px 20px 16px;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    text-decoration: none; color: inherit;
+    transition: border-color 0.2s var(--ease, ease), background 0.2s var(--ease, ease), transform 0.2s var(--ease, ease);
+  }
+  .repo-card:hover { border-color: var(--border-strong); background: var(--bg-card-hover); transform: translateY(-2px); }
+  .repo-card:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .repo-card__name { font-family: var(--mono); font-size: 0.95rem; font-weight: 600; color: var(--text-bright); overflow-wrap: anywhere; }
+  .repo-card__owner { color: var(--text-faint); font-weight: 400; }
+  .repo-card:hover .repo-card__name { color: var(--red-bright); }
+  .repo-card:hover .repo-card__owner { color: var(--text-dim); }
+  .repo-card__desc { font-size: 0.86rem; line-height: 1.55; color: var(--text-dim); flex: 1; }
+  .repo-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-family: var(--mono); font-size: 0.68rem; color: var(--text-faint); }
+  .repo-card__lang { color: var(--text-dim); }
+  .repo-card__lang::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 6px; vertical-align: 1px; }
+  .repo-card__stars { color: var(--text-dim); }
+  .repo-card__topic { padding: 1px 7px; border: 1px solid var(--border); border-radius: var(--radius-pill); }
+
+  @media (max-width: 960px) { .repo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .repo-grid { grid-template-columns: 1fr; } }
+</style>
