@@ -13,7 +13,7 @@ Allow: /
 
 # Tool- und API-Routeten nicht crawlen
 Disallow: /api/
-Disallow: /firmenindex/api
+Disallow: /firmenindex/api/
 
 # Throway: Hauptseiten (/, /help, /api, /write_for_agents, /assets) indexierbar,
 # User-Inhalte (Uploads, Bundles, Dirs, Pics) niemals crawlen/indexieren
