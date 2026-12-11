@@ -15,6 +15,16 @@ Allow: /
 Disallow: /api/
 Disallow: /firmenindex/api
 
+# Throway: Hauptseiten (/, /help, /api, /write_for_agents, /assets) indexierbar,
+# User-Inhalte (Uploads, Bundles, Dirs, Pics) niemals crawlen/indexieren
+Allow: /throway/$
+Allow: /throway/help
+Allow: /throway/api$
+Allow: /throway/write_for_agents$
+Allow: /throway/assets/
+Disallow: /throway/
+Disallow: /store/
+
 # Sitemap
 Sitemap: https://skale.dev/sitemap-index.xml
 Sitemap: https://skale.dev/firmenindex/sitemap.xml
