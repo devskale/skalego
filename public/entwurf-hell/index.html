@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://skale.dev/entwurf-hell/">
+<title>Entwurf: skale.dev hell — Startseite im Stil von freefall.run</title>
+<!--
+  DESIGN-ENTWURF, 2026-12-15 — Vorschau unter /entwurf-hell/ (noindex), Startseite unverändert.
+  Schriften und Screenshot kommen aus public/ (fonts/, logos/).
+  Frage: wie sähe skale.dev im Stil von freefall.run aus (hell, Pastell-Hero,
+  große kurze Überschrift, ein Pill-CTA, großes Produktbild im Browserfenster,
+  vier Pastell-Karten)? Inhalte sind unverändert von der liveen Startseite
+  (Hero, Services, Ablauf, Projekte, Modell-Tabelle, FAQ). Schriften selbst
+  gehostet (Inter, Inter Tight, JetBrains Mono — dieselben Dateien wie live).
+  Bewusst NICHT übernommen: Maskottchen, getrackte Großbuchstaben-Labels,
+  Glossy-3D (PRODUCT.md, Anti-Referenzen). Kein JavaScript.
+-->
+<style>
+@font-face { font-family: "Inter"; src: url(/fonts/inter-var.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter Tight"; src: url(/fonts/inter-tight-var.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(/fonts/jetbrains-mono-var.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --ink: #0b1f2e; --ink-2: #1f3448; --muted: #4a5a6b;
+  --bg: #fafafa; --card: #ffffff; --line: #e4e8ee;
+  --red: #e53935; --red-ink: #c62828;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --display: "Inter Tight", "Inter", -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --pill: 999px; --r: 22px; --ease: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -.03em; line-height: 1.06; font-weight: 600; }
+p { margin: 0; }
+.wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 27px; border-radius: var(--pill);
+  font: 600 .95rem/1 var(--font); text-decoration: none; border: 1px solid transparent;
+  transition: transform .18s var(--ease), background .18s, border-color .18s, color .18s; }
+.btn:active { transform: translateY(1px); }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { background: #173248; }
+.btn-ghost { border-color: rgba(11, 31, 46, .2); color: var(--ink); background: rgba(255, 255, 255, .6); }
+.btn-ghost:hover { border-color: var(--ink); }
+
+/* ---- nav ---- */
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(250, 250, 250, .74); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid rgba(11, 31, 46, .06); }
+.nav-in { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+.logo { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 1.12rem; letter-spacing: -.02em; text-decoration: none; }
+.logo b { background: var(--red); color: #fff; padding: 3px 9px; border-radius: 7px; font-weight: 700; }
+.logo span { font-weight: 700; }
+.nav-links { display: flex; gap: 28px; font-size: .95rem; font-weight: 500; }
+.nav-links a { text-decoration: none; color: var(--ink-2); }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta { display: flex; gap: 10px; align-items: center; }
+.nav-cta .btn { padding: 11px 20px; font-size: .9rem; }
+
+/* ---- hero ---- */
+.hero { position: relative; overflow: hidden; padding: 88px 0 0;
+  background: linear-gradient(180deg, #dfe7f3 0%, #ecdcdf 48%, var(--bg) 100%); }
+.hero-in { text-align: center; }
+h1 { font-size: clamp(3.2rem, 8.2vw, 6.4rem); font-weight: 500; letter-spacing: -.045em; line-height: .98; }
+h1 em { font-style: normal; color: var(--red); }
+.lead { font-size: clamp(1.3rem, 2.3vw, 1.75rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.3; margin: 24px auto 0; max-width: 780px; }
+.sub { font-size: 1.05rem; color: var(--muted); max-width: 660px; margin: 14px auto 0; }
+.hero-actions { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 34px; flex-wrap: wrap; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 36px; font: 500 .78rem var(--mono); color: var(--ink); }
+.chips span { border: 1px solid rgba(11, 31, 46, .14); background: rgba(255, 255, 255, .62); border-radius: var(--pill); padding: 7px 15px; }
+
+.window { margin: 70px auto 0; width: min(1120px, 100%); border-radius: 18px 18px 0 0; overflow: hidden;
+  border: 1px solid rgba(11, 31, 46, .16); border-bottom: 0; background: #fff;
+  box-shadow: 0 50px 120px -50px rgba(11, 31, 46, .42); }
+.window-bar { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: #f3f5f8; border-bottom: 1px solid var(--line); }
+.dots { display: inline-flex; gap: 8px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.dots i:nth-child(1) { background: #ff5f57; } .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
+.url { flex: 1; text-align: center; font: 500 .8rem/1.4 var(--mono); color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: var(--pill); padding: 5px 14px; }
+.url b { color: var(--ink); font-weight: 600; }
+.window img { display: block; width: 100%; height: auto; }
+
+/* ---- sections ---- */
+section { padding: 92px 0; }
+section + section { padding-top: 0; }
+.sec-head { max-width: 760px; margin: 0 auto 46px; text-align: center; }
+.sec-head h2 { font-size: clamp(2rem, 4.3vw, 3.2rem); }
+.sec-head p { color: var(--muted); margin: 14px 0 0; font-size: 1.06rem; }
+
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { border-radius: var(--r); padding: 28px 24px 26px; display: flex; flex-direction: column; min-height: 340px; border: 1px solid rgba(11, 31, 46, .09); }
+.card-n { font: 600 .74rem var(--mono); color: var(--ink-2); opacity: .72; }
+.card h3 { font-size: 1.22rem; margin: 14px 0 10px; line-height: 1.2; }
+.card p { color: var(--ink-2); font-size: .96rem; line-height: 1.6; }
+.c1 { background: linear-gradient(165deg, #edf1f8, #f8fafc); }
+.c2 { background: linear-gradient(165deg, #fbeeee, #fdf8f8); }
+.c3 { background: linear-gradient(165deg, #edf3ed, #f7faf7); }
+.c4 { background: linear-gradient(165deg, #f5f1ea, #fbf9f6); }
+.card .ex { margin-top: auto; padding-top: 18px; font: 400 .76rem/1.55 var(--mono); color: var(--ink); border-top: 1px dashed rgba(11, 31, 46, .16); }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); counter-reset: s; }
+.step { padding: 28px 24px 0 0; }
+.step::before { counter-increment: s; content: counter(s, decimal-leading-zero); font: 600 .78rem var(--mono); color: var(--red-ink); }
+.step h3 { font-size: 1.12rem; margin: 10px 0 8px; }
+.step p { color: var(--muted); font-size: .95rem; }
+
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.case { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 32px 30px; }
+.lab { font: 600 .74rem var(--mono); color: var(--red-ink); }
+.case h3 { font-size: 1.5rem; margin: 12px 0 12px; }
+.case p { color: var(--ink-2); margin-bottom: 20px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { font: 500 .74rem var(--mono); color: var(--ink); border: 1px solid var(--line); background: var(--bg); border-radius: var(--pill); padding: 5px 11px; }
+
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font: 600 .72rem var(--mono); color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-family: var(--mono); font-size: .86rem; }
+.state { font: 600 .7rem var(--mono); border-radius: var(--pill); padding: 3px 9px; }
+.state-open { background: #e6f2e6; color: #1e6128; }
+.state-prop { background: #f0f1f3; color: var(--ink-2); }
+
+.faq { max-width: 840px; margin: 0 auto; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 17px 22px; margin-bottom: 10px; }
+summary { font-weight: 600; cursor: pointer; }
+details p { margin: 10px 0 0; color: var(--ink-2); }
+
+.cta { text-align: center; padding: 84px 24px; border-radius: 30px; background: linear-gradient(165deg, #edf1f8, #fbeeee); }
+.cta h2 { font-size: clamp(2rem, 4.5vw, 3.3rem); }
+.cta p { color: var(--muted); max-width: 580px; margin: 14px auto 28px; }
+
+footer { padding: 36px 0 64px; color: var(--muted); font-size: .9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.draft { font: 500 .74rem var(--mono); color: var(--muted); text-align: center; padding: 0 0 28px; }
+
+@media (max-width: 980px) { .cards, .steps { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
+@media (max-width: 640px) { .cards, .steps, .cases { grid-template-columns: 1fr; } section { padding: 64px 0; } .hero { padding-top: 60px; } }
+@media (prefers-reduced-motion: reduce) { .btn, .btn:active { transition: none; transform: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/"><b>skale</b><span>.dev</span></a>
+    <div class="nav-links">
+      <a href="#bauen">Leistungen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#projekte">Projekte</a>
+      <a href="#modelle">Modelle</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="https://github.com/devskale">GitHub</a>
+      <a class="btn btn-ink" href="/#contact">Erstgespräch vereinbaren</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <h1><em>KI</em> produktiv.</h1>
+    <p class="lead">KI, die sicher und automatisch im Hintergrund arbeitet.</p>
+    <p class="sub">Zum Beispiel ein Agent, der über Nacht Eingangsrechnungen gegen die Bestellung prüft
+      und Ihnen morgens nur die Abweichungen vorlegt. Nach Ihren Regeln, auf Ihrer Hardware.</p>
+    <div class="hero-actions">
+      <a class="btn btn-ink" href="/#contact">Erstgespräch vereinbaren</a>
+      <a class="btn btn-ghost" href="#projekte">Beispiele ansehen</a>
+    </div>
+    <div class="chips">
+      <span>Llama</span><span>Qwen</span><span>DeepSeek</span><span>GLM</span>
+      <span>On-Premise</span><span>DSGVO-konform</span><span>Open Weights</span>
+    </div>
+
+    <figure class="window" style="margin-inline:auto">
+      <div class="window-bar" aria-hidden="true">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url">skale.dev<b>/firmenindex</b></span>
+      </div>
+      <img src="/logos/screenshot-firmenindex.png" alt="Firmenindex Österreich: Verflechtungs-Graph einer Firma" width="1280" height="800">
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section id="bauen">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Was wir für Sie bauen.</h2>
+        <p>Zum Beispiel einen Agenten, der Rechnungen prüft. Ein Modell auf Ihrem Server, das eingescannte Akten liest. Einen Skill, der Ihre Angebotsregeln kennt.</p>
+      </div>
+      <div class="cards">
+        <article class="card c1">
+          <span class="card-n">01</span>
+          <h3>Agenten für Ihre Geschäftsprozesse</h3>
+          <p>KI-Agenten, die echte Arbeit erledigen: Dokumente prüfen, Anfragen vorqualifizieren, Daten zwischen Systemen abgleichen. Ihre Regeln, Freigaben und Ausnahmen sind fest eingebaut, jeder Schritt ist nachvollziehbar.</p>
+          <p class="ex">Wo ein Mensch entscheiden muss, entscheidet ein Mensch.</p>
+        </article>
+        <article class="card c2">
+          <span class="card-n">02</span>
+          <h3>Sichere, lokale KI</h3>
+          <p>Open-Weight-Modelle auf eigener Hardware, on-premise und DSGVO-konform. Daten verlassen Ihr Unternehmen nicht, und was Ihre Systeme lernen, bleibt in Ihren Systemen.</p>
+          <p class="ex">Beispiel: ein 35B-Modell auf einer Workstation liest eingescannte Akten und liefert strukturierte Daten, ganz ohne Cloud.</p>
+        </article>
+        <article class="card c3">
+          <span class="card-n">03</span>
+          <h3>Eigene Skills &amp; Workflows</h3>
+          <p>Ihr Prozesswissen als Skills: versioniert, geprüft und von jedem Agenten nutzbar. Wie Ihr Unternehmen Dinge erledigt, steht nicht in einem Prompt, sondern in Bausteinen, die Sie besitzen.</p>
+          <p class="ex">Beispiel: ein Skill „Angebot erstellen", der Preisliste, Rabattgrenzen und Ihre Vorlage kennt.</p>
+        </article>
+        <article class="card c4">
+          <span class="card-n">04</span>
+          <h3>Produktionsreif, nicht Demo</h3>
+          <p>Anbindung an Ihre bestehenden Systeme, mit Monitoring, Logging und klaren Zuständigkeiten. Für Entwicklungsteams bringen wir Coding-Agenten mit passenden Skills in den Alltag.</p>
+          <p class="ex">Jede Entscheidung eines Agenten steht im Audit-Log; ein Fehler meldet sich bei der zuständigen Person.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ablauf">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>So arbeiten wir.</h2>
+        <p>Vier Schritte, jeder mit einem greifbaren Ergebnis.</p>
+      </div>
+      <ol class="steps" style="margin:0;padding:0;list-style:none">
+        <li class="step"><h3>Analyse</h3><p>Use Cases, Datenlage und Prozesse verstehen. Beispiel: Wir zählen, wie viele Rechnungen pro Monat händisch geprüft werden und wo es hakt.</p></li>
+        <li class="step"><h3>Prototyp</h3><p>Ein MVP mit Ihren echten Daten. Beispiel: 200 Ihrer Rechnungen laufen durch den Agenten, Sie sehen die Trefferquote.</p></li>
+        <li class="step"><h3>Integration</h3><p>Anbindung an bestehende Systeme. Beispiel: Der Agent liest aus dem Postfach und schreibt ins ERP, mit Monitoring.</p></li>
+        <li class="step"><h3>Betrieb &amp; Lern-Loop</h3><p>Wartung und Updates inklusive kontinuierlichem Besserwerden. Beispiel: Ein neuer Lieferant mit eigenem Rechnungsformat wird zur Regel im Skill.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projekte">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Projekte aus der Praxis.</h2>
+        <p>Zwei konkrete Implementierungen, mit dem Stack, der dahinter steht.</p>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <span class="lab">Rechnungserkennung</span>
+          <h3>Rechnungen automatisch strukturieren</h3>
+          <p>Mehrseitige Rechnungen werden gescannt, verstanden und in ein standardisiertes Format überführt. Vollständig lokal, ohne dass Daten das Unternehmen verlassen.</p>
+          <div class="tags"><span>Qwen 3.6 35B (lokal)</span><span>Vision-Layout-Erkennung</span><span>Strukturierte JSON-Ausgabe</span><span>On-premise Infrastruktur</span></div>
+        </article>
+        <article class="case">
+          <span class="lab">Schwierige Dokumente</span>
+          <h3>Auch dort, wo OCR versagt</h3>
+          <p>Formulare, handschriftliche Notizen, eingescannte Akten. Die KI erkennt den Inhalt auch bei schlechter Qualität und liefert strukturierte Daten aus Chaos.</p>
+          <div class="tags"><span>Multimodale Dokumentenanalyse</span><span>Handschriftenerkennung (HTR)</span><span>Semantische Extraktion</span><span>Workflow-Integration</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="modelle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Offene Modelle können mehr als Text.</h2>
+        <p>Die Modell-Landschaft, wie wir sie einordnen: Intelligenz-Index und Preis je Million Token. Offen heißt: bei Ihnen im Haus betreibbar.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Modell</th><th>Anbieter</th><th>Index</th><th>Preis / Mio. Token</th><th>Lizenz</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Opus 4.8</td><td>Anthropic</td><td class="num">61.4</td><td class="num">25.00 $</td><td><span class="state state-prop">proprietär</span></td></tr>
+            <tr><td>GPT-5.5 xhigh</td><td>OpenAI</td><td class="num">60.2</td><td class="num">30.00 $</td><td><span class="state state-prop">proprietär</span></td></tr>
+            <tr><td>Kimi K2.5 Reasoning</td><td>Kimi</td><td class="num">46.8</td><td class="num">3.00 $</td><td><span class="state state-open">offen</span></td></tr>
+            <tr><td>DeepSeek V4 Flash</td><td>DeepSeek</td><td class="num">46.5</td><td class="num">0.28 $</td><td><span class="state state-open">offen</span></td></tr>
+            <tr><td>GLM-4.7 Reasoning</td><td>Z AI</td><td class="num">42.1</td><td class="num">2.20 $</td><td><span class="state state-open">offen</span></td></tr>
+            <tr><td>GLM-4.7 Flash</td><td>Z AI</td><td class="num">30.1</td><td class="num">0.40 $</td><td><span class="state state-open">offen</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Fragen, ehrlich beantwortet.</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Wie läuft das erste Gespräch ab?</summary>
+          <p>Unverbindlich, etwa 30 Minuten. Wir klären, ob Ihr Use Case KI-tauglich ist und was es für eine Umsetzung braucht. Danach erhalten Sie eine ehrliche Einschätzung.</p>
+        </details>
+        <details>
+          <summary>Was machen KI-Agenten in meinem Unternehmen konkret?</summary>
+          <p>Sie führen klar umrissene Abläufe aus: Dokumente prüfen und zuordnen, Anfragen vorqualifizieren, Daten zwischen Systemen abgleichen. Ihre Geschäftsregeln, Freigaben und Ausnahmen sind fest eingebaut.</p>
+        </details>
+        <details>
+          <summary>Bleiben meine Daten bei mir?</summary>
+          <p>Ja. Wir realisieren on-premise oder lokal. Daten verlassen Ihr Unternehmen nur dann, wenn Sie es ausdrücklich wollen.</p>
+        </details>
+        <details>
+          <summary>Brauche ich eine Cloud-Infrastruktur?</summary>
+          <p>Nein. Wir betreiben KI auch auf eigener Hardware vor Ort. Cloud ist eine Option, kein Muss.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Reden wir über Ihren Ablauf.</h2>
+        <p>30 Minuten, unverbindlich, mit einer ehrlichen Einschätzung, ob KI für Ihren Fall das richtige Werkzeug ist.</p>
+        <a class="btn btn-ink" href="/#contact">Erstgespräch vereinbaren</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>skale.dev · DI Johann Waldherr · Neusiedl am See, Österreich</span>
+  <span>dev@skale.dev · <a href="https://github.com/devskale">GitHub</a> · <a href="https://at.linkedin.com/in/johannwaldherr">LinkedIn</a></span>
+</footer>
+
+<p class="draft">Entwurf helle Variante · 2026-12-15 · nicht produktiv</p>
+</body>
+</html>
