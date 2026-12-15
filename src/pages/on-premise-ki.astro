@@ -1,0 +1,386 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+// On-Premise-KI-Landingpage (2026-12-15): Keyword-Fokus „LLM on premise“,
+// „LLM selbst hosten“, „LLM-Hosting für Unternehmen“, „LLM-Server“. GSC 90d
+// zeigte rund 900 sichtbare Impressionen auf Platz 10–37, fast alle über den
+// Blogpost (Platz 19). Der Blogpost bleibt die Anleitung (informationale
+// Absicht); diese Seite trägt die Dienstleistungs-Absicht — Beratung, Aufbau,
+// Betrieb — und verlinkt beidseitig. Wie /ai-engineering/: FAQ nur sichtbar,
+// Breadcrumb + Service als JSON-LD (FAQPage bringt keine Rich-Results mehr).
+
+const title = 'LLM on-premise für Unternehmen: selbst gehostete KI | Skale';
+const description =
+  'LLMs on-premise betreiben: Open-Weight-Modelle wie Llama, Qwen und DeepSeek auf Ihrer Hardware — DSGVO-konform, ohne Abrechnung pro Token. Skale plant, baut und betreibt den LLM-Server.';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://skale.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'On-Premise KI', item: 'https://skale.dev/on-premise-ki/' },
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: 'On-Premise KI',
+      serviceType: 'LLM-Hosting & lokale KI',
+      url: 'https://skale.dev/on-premise-ki/',
+      areaServed: [
+        { '@type': 'Country', name: 'Österreich' },
+        { '@type': 'Country', name: 'Deutschland' },
+      ],
+      description,
+      provider: { '@id': 'https://skale.dev/#organization' },
+    },
+  ],
+};
+
+const stack = [
+  'Open-Weight-LLMs', 'Llama', 'Qwen', 'DeepSeek', 'GLM',
+  'vLLM', 'Ollama', 'Open WebUI', 'NVIDIA-GPUs', 'Docker',
+  'RAG / Vektorindizes', 'Monitoring & Eval',
+];
+
+const leistungen = [
+  {
+    n: '01',
+    t: 'Sizing & Modellwahl',
+    d: 'Der Engpass ist VRAM, nicht Rechenleistung. Wir rechnen den Speicherbedarf vor dem Kauf: ein quantisiertes 8B-Modell läuft auf einer 16-GB-GPU, 32B-Modelle brauchen rund 48 GB, 70B mehrere Karten. Dazu die Frage, welches Modell Ihre Aufgabe gut genug erledigt.',
+  },
+  {
+    n: '02',
+    t: 'LLM-Server aufsetzen',
+    d: 'Linux, NVIDIA-Treiber, Docker — und die passende Runtime: Ollama für den einfachen Einstieg, vLLM für hohen Durchsatz mit vielen parallelen Anfragen. Vom blanken Server bis zum ersten Prompt sind das wenige Stunden.',
+  },
+  {
+    n: '03',
+    t: 'Eigene Dokumente (RAG)',
+    d: 'Vektorindex über Verträge, Handbücher und Tickets, damit das Modell Ihre Quellen zitiert statt zu raten. Mit Quellenangabe in jeder Antwort.',
+  },
+  {
+    n: '04',
+    t: 'Anbindung an Ihre Systeme',
+    d: 'OpenAI-kompatible API und Chat-Oberfläche für die Mitarbeiter, angebunden an ERP, DMS, Intranet oder Ticketsystem — mit Zugriffsregelung und Logging ab Tag eins.',
+  },
+  {
+    n: '05',
+    t: 'Sicherheit & Datenschutz',
+    d: 'Prompts, Dokumente und Antworten verlassen Ihr Unternehmen nicht. Dazu kommen Zweckbindung, Löschkonzept, Zugriffsregelung und Dokumentation — DSGVO-konform ist das Gesamtsystem, nicht der Server allein.',
+  },
+  {
+    n: '06',
+    t: 'Betrieb & Modell-Updates',
+    d: 'Monitoring, Backup, Sicherheitspatches und Eval-Regressionen bei jedem Modellwechsel. Ein LLM-Server ist ein System, kein Schrank.',
+  },
+];
+
+const steps = [
+  {
+    n: '01',
+    t: 'Erstgespräch & Anwendungsfall',
+    d: '30 Minuten, unverbindlich. Welche Daten dürfen das Haus nicht verlassen, wie viele Anfragen laufen pro Tag, wer betreibt den Server — und ob on-premise für Sie überhaupt die kluge Wahl ist.',
+  },
+  {
+    n: '02',
+    t: 'Sizing & Pilot',
+    d: 'Wir rechnen den VRAM-Bedarf vor dem Kauf und starten ein quantisiertes 8B-Modell auf einer einzigen GPU an Ihren echten Daten — zum Ausprobieren, nicht als Folien.',
+  },
+  {
+    n: '03',
+    t: 'Produktivserver & Anbindung',
+    d: 'vLLM für Durchsatz, RAG über Ihre Dokumente, API und Chat-Oberfläche, angebunden an Ihre Systeme. Betrieben auf Ihrer Hardware, im Haus oder im Rechenzentrum Ihres Vertrauens.',
+  },
+  {
+    n: '04',
+    t: 'Betrieb & Modell-Updates',
+    d: 'Monitoring, Backup, Sicherheitspatches, Eval-Regressionen bei jedem Modellwechsel. Was Ihre Mitarbeiter dabei lernen, fließt in Ihre Systeme zurück — nicht in ein Fremdmodell.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Was kostet ein LLM-Server für Unternehmen?',
+    a: 'Zur Orientierung: ein Pilotserver mit einer 16-GB-GPU liegt bei rund 2.000–4.000 €, ein Server mit einer 48-GB-GPU bei 10.000–20.000 €, ein Multi-GPU-Server für 70B-Modelle ab etwa 40.000 €. Hinzu kommen Strom, Redundanz und Zeit für Betrieb und Updates. Die passende Größe hängt von Antwortqualität und Durchsatz ab — wir rechnen sie im Erstgespräch durch.',
+  },
+  {
+    q: 'Welche Hardware braucht ein on-premise-LLM?',
+    a: 'Entscheidend ist der VRAM der Grafikkarte: quantisierte 3–8B-Modelle brauchen etwa 6–12 GB, 14–32B-Modelle 16–48 GB, 70B und mehr mehrere Karten mit je 48 GB. Dazu 32 GB Arbeitsspeicher als Untergrenze, schnelle NVMe-Laufwerke und je nach Anwendungsfall ein Vektorindex für RAG.',
+  },
+  {
+    q: 'Reicht eine einzelne GPU für den Einstieg?',
+    a: 'Ja. Ein quantisiertes 8B-Modell läuft auf einer 16-GB-GPU und erledigt Zusammenfassen, Extrahieren und einfache Assistenten-Aufgaben zuverlässig. Erst ab etwa 30B-Parametern wird der Sprung zu Profi-Hardware nötig.',
+  },
+  {
+    q: 'Ollama oder vLLM — was nehmen wir?',
+    a: 'Ollama für den Einstieg: ein Befehl, das Modell läuft. vLLM, wenn viele Nutzer parallel Anfragen stellen und es auf Durchsatz ankommt — es stellt eine OpenAI-kompatible API bereit. Beides läuft unter Docker auf demselben Server.',
+  },
+  {
+    q: 'Welche Modelle eignen sich zum Selbst-Hosten?',
+    a: 'Vorwiegend Open-Weight-Modelle wie Llama, Qwen, DeepSeek und GLM, dazu spezialisierte Vision-Modelle für Dokumente und Screenshots. Die Auswahl hängt vom Anwendungsfall ab — wir sind modellagnostisch und tauschen, wenn ein besseres offenes Modell erscheint.',
+  },
+  {
+    q: 'Ist ein selbst gehostetes LLM DSGVO-konform?',
+    a: 'Die Verarbeitung erfolgt vollständig in Ihrer Umgebung — es gibt keine Datenübermittlung an Dritte, die man vereinbaren müsste. DSGVO-konform ist das Gesamtsystem trotzdem nur mit den üblichen Maßnahmen: Zweckbindung, Löschkonzept, Zugriffsregelung, Dokumentation.',
+  },
+  {
+    q: 'Wann ist eine Cloud-API die bessere Wahl?',
+    a: 'Bei niedrigem oder stark schwankendem Abfragenvolumen, wenn Sie die absoluten Spitzenmodelle brauchen, oder wenn niemand den Server betreiben kann. Bei fünf Anfragen pro Tag ist die Cloud-API die ehrlichere Antwort — das sagen wir Ihnen auch.',
+  },
+  {
+    q: 'Betreiben Sie den LLM-Server auch für uns?',
+    a: 'Ja, als Teil des Projekts: Monitoring, Modell-Updates, Eval-Regressionen und Kostenkontrolle. Die Hardware und die Daten bleiben Ihre — wir halten das System in Schuss.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/on-premise-ki/">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </Fragment>
+
+  <div class="aie-page">
+    <!-- Hero -->
+    <section class="aie-hero">
+      <div class="container">
+        <div class="hero-badge reveal">On-Premise KI</div>
+        <h1 class="reveal">
+          LLMs on-premise betreiben — auf Ihrer Hardware, unter Ihrer Kontrolle
+        </h1>
+        <p class="aie-sub reveal">
+          Open-Weight-Modelle wie Llama, Qwen und DeepSeek auf Ihren Servern:
+          Prompts, Dokumente und Antworten verlassen Ihr Unternehmen nicht.
+          Wir planen die Hardware, setzen den LLM-Server auf und binden ihn an
+          Ihre Prozesse an — für Unternehmen in Österreich und Deutschland.
+        </p>
+        <div class="hero-actions reveal">
+          <a href="/#contact" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
+          <a href="/blog/on-premise-llm-selbst-hosten/" class="btn btn-outline">Zur Anleitung: LLM selbst hosten</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Was heißt on-premise -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Was heißt „LLM on-premise“?</h2>
+          <p class="section-sub">
+            Das Sprachmodell läuft auf Hardware, die Sie kontrollieren.
+          </p>
+        </header>
+        <div class="aie-prose reveal">
+          <p>
+            On-premise bedeutet: Das Modell läuft auf Ihrer eigenen Hardware —
+            im Serverraum, im Rechenzentrum Ihres Vertrauens oder auf einer
+            dedizierten Maschine, die nur Ihnen gehört. Kein API-Anbieter,
+            kein Drittland, kein pro Token bezahlter Meter. Für alles, was mit
+            sensiblen Daten zu tun hat, ist das oft der einzige Weg, der ohne
+            langwierige Ausnahmenfreigaben funktioniert.
+          </p>
+          <p>
+            Die Open-Weight-Modelle sind gut geworden. Bei klassischen
+            Unternehmensaufgaben — Dokumente zusammenfassen und auswerten,
+            Texte entwerfen, interne Fragen beantworten, Tickets
+            vorqualifizieren, Extraktion mit strukturierter Ausgabe — sind sie
+            produktiv einsetzbar. Ein quantisiertes 8B-Modell auf einer
+            einzelnen Grafikkarte erledigt viele Alltagsaufgaben souverän;
+            größere Modelle bringen mehr Weltwissen und besseres Reasoning,
+            brauchen aber entsprechend mehr Hardware.
+          </p>
+          <p>
+            Was on-premise nicht liefert: die absoluten Spitzenmodelle. Die
+            sind proprietär und laufen nur in den Rechenzentren ihrer
+            Betreiber. Wer maximale Intelligenz für sehr komplexes Reasoning
+            braucht, fährt mit einer Mischform — on-premise für das
+            datennahe Tagesgeschäft, Cloud-API mit Auftragsverarbeitung für
+            gelegentliche Spitzenlasten. Wir sagen Ihnen im Erstgespräch, wo
+            Sie stehen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leistungen -->
+    <section class="section" id="leistungen">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Was wir liefern</h2>
+          <p class="section-sub">Sechs Bausteine — vom Server bis zum Betrieb.</p>
+        </header>
+        <div class="bento reveal">
+          {leistungen.map((l) => (
+            <article class="bento-cell">
+              <span class="bento-kicker">{l.n}</span>
+              <h3>{l.t}</h3>
+              <p>{l.d}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Wann es sich lohnt -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Wann sich on-premise lohnt — und wann nicht</h2>
+          <p class="section-sub">Drei Fragen entscheiden. Wir stellen sie im Erstgespräch gemeinsam mit Ihnen.</p>
+        </header>
+        <div class="aie-prose reveal">
+          <p>
+            <strong>Wie sensibel sind die Daten?</strong> Wenn nichts raus
+            darf, ist on-premise kein Optionsthema, sondern die Anforderung.
+            <strong>Wie hoch ist das Abfragevolumen?</strong> Hohe, stabile
+            Mengen sprechen für eigene Hardware; niedrige oder stark
+            schwankende für die Cloud. <strong>Wer betreibt das Ganze?</strong>
+            Ein LLM-Server ist ein System: Updates, Monitoring, Backup,
+            Sicherheit. Ohne jemanden, der das trägt — intern oder als
+            Dienstleistung — wird aus dem schönen Server ein Schrankkandidat.
+          </p>
+        </div>
+        <div class="op-table-wrap reveal">
+          <table class="op-table">
+            <thead>
+              <tr><th>Kriterium</th><th>On-Premise</th><th>Cloud-API</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Datenschutz / DSGVO</td><td>Daten bleiben im Haus</td><td>Auftragsverarbeitung nötig</td></tr>
+              <tr><td>Spitzenqualität</td><td>Sehr gut, aber nicht State of the Art</td><td>Die besten Modelle überhaupt</td></tr>
+              <tr><td>Kosten bei hohem Volumen</td><td>Fix, amortisiert sich</td><td>Linear mit jedem Token</td></tr>
+              <tr><td>Kosten bei niedrigem Volumen</td><td>Unverhältnismäßig</td><td>Günstig</td></tr>
+              <tr><td>Skalierung</td><td>Hardware beschaffen</td><td>Sofort</td></tr>
+              <tr><td>Betriebsaufwand</td><td>Updates, Monitoring, Backup</td><td>liegt beim Anbieter</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="aie-more reveal">
+          Bei fünf Anfragen pro Tag ist die Cloud-API die ehrlichere Antwort.
+          Das sagen wir Ihnen auch — es spart mehr Geld als jede GPU.
+        </p>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Technologie</h2>
+          <p class="section-sub">
+            Bewährte Bausteine, modellagnostisch aufgestellt — Sie werden nicht
+            an einen Anbieter gebunden.
+          </p>
+        </header>
+        <ul class="aie-stack reveal" role="list">
+          {stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Prozess -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">So läuft ein Projekt</h2>
+          <p class="section-sub">Vier Schritte, jeder mit klarem Ergebnis.</p>
+        </header>
+        <div class="bento reveal">
+          {steps.map((s) => (
+            <article class="bento-cell">
+              <span class="bento-kicker">{s.n}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 class="section-title">Häufige Fragen</h2>
+        </header>
+        <div class="faq reveal">
+          {faqs.map((f) => (
+            <details class="faq-item">
+              <summary>
+                {f.q}
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="aie-cta reveal">
+          <h2>Was für Ihr Unternehmen drin ist</h2>
+          <p>
+            30 Minuten, unverbindlich: Wir gehen Ihre Datenlage, Ihr
+            Abfragevolumen und Ihre Hardware durch — und sagen offen, ob
+            on-premise der richtige Weg ist.
+          </p>
+          <div class="hero-actions">
+            <a href="/#contact" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
+            <a href="/blog/on-premise-llm-selbst-hosten/" class="btn btn-outline">Anleitung: LLM selbst hosten</a>
+          </div>
+          <p class="aie-reading">
+            Weiterlesen: <a href="/blog/on-premise-llm-selbst-hosten/">On-Premise-LLM
+            selbst hosten — Hardware, Kosten, Setup</a> · <a href="/ai-engineering/">KI Engineering</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  /* page-scope styles (global classes: section/bento/faq/btn come from global.css);
+     same classes as /ai-engineering/ */
+  .aie-hero { padding: 96px 0 24px; text-align: center; }
+  .aie-hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12;
+    letter-spacing: -0.02em; max-width: 860px; margin: 18px auto 0;
+    color: var(--text-bright);
+  }
+  .aie-sub { max-width: 640px; margin: 20px auto 0; color: var(--text-dim); font-size: 1.08rem; }
+  .aie-hero .hero-actions { justify-content: center; }
+  .aie-prose { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; color: var(--text-dim); }
+  .aie-prose strong, .aie-prose em { color: var(--text-bright); }
+  .aie-stack {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    max-width: 760px; margin: 0 auto; padding: 0; list-style: none;
+  }
+  .aie-stack li {
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 7px 16px; font-size: 0.9rem; color: var(--text-dim);
+    font-family: var(--mono);
+  }
+  .aie-more { text-align: center; color: var(--text-dim); margin-top: 18px; }
+  .aie-cta {
+    text-align: center; border: 1px solid var(--border); border-radius: 16px;
+    padding: 44px 24px; background: var(--bg-card, rgba(255,255,255,0.02));
+  }
+  .aie-cta h2 { color: var(--text-bright); margin-bottom: 10px; }
+  .aie-cta p { color: var(--text-dim); max-width: 560px; margin: 0 auto 8px; }
+  .aie-cta .hero-actions { justify-content: center; }
+  .aie-reading { margin-top: 18px; font-size: 0.92rem; color: var(--text-dim); }
+  .aie-reading a { color: var(--text-dim); text-decoration: underline; text-underline-offset: 3px; }
+  .aie-reading a:hover { color: var(--text-bright); }
+  .op-table-wrap { max-width: 760px; margin: 22px auto 0; overflow-x: auto; }
+  .op-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  .op-table th, .op-table td {
+    text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  .op-table th { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-bright); }
+  .op-table td:first-child { color: var(--text-bright); }
+</style>

@@ -34,7 +34,7 @@ const steps = [
       </article>
       <article class="bento-cell">
         <span class="bento-kicker">02</span>
-        <h3>Sichere, lokale KI</h3>
+        <h3><a href="/on-premise-ki/">Sichere, lokale KI</a></h3>
         <p>
           Open-Weight-Modelle auf eigener Hardware, on-premise und
           DSGVO-konform. Daten verlassen Ihr Unternehmen nicht, und was
@@ -81,7 +81,16 @@ const steps = [
     <p class="section-more reveal">
       Alles im Detail auf der Seite
       <a href="/ai-engineering/"><strong>KI Engineering</strong></a>:
-      Leistungen, Technologie und Projektablauf.
+      Leistungen, Technologie und Projektablauf. On-Premise KI im Detail auf
+      <a href="/on-premise-ki/"><strong>LLMs selbst hosten</strong></a>:
+      Hardware, Aufbau, Betrieb.
     </p>
   </div>
 </section>
+
+<style>
+  /* linked bento heading (services cell 02 → /on-premise-ki/) */
+  .bento-cell h3 a { color: inherit; text-decoration: none; }
+  .bento-cell h3 a:hover { color: var(--red-bright); }
+  .bento-cell h3 a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+</style>

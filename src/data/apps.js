@@ -32,8 +32,8 @@ export const apps = [
     desc: 'PDF-Dokumente direkt im Browser annotieren und bearbeiten. Komplett client-seitig, ohne Server-Upload.',
     page: {
       slug: 'pdf-annotator',
-      title: 'PDF annotieren im Browser, ohne Upload, kostenlos | skale.dev',
-      h1: 'PDF Annotator: PDFs direkt im Browser bearbeiten',
+      title: 'PDF Annotator online – kostenlos, im Browser, ohne Upload | skale.dev',
+      h1: 'PDF Annotator online: PDFs kostenlos im Browser annotieren',
       intro: 'Text, Markierungen und Zeichnungen direkt ins PDF setzen, komplett lokal im Browser. Kein Upload: Ihre Dateien verlassen Ihr Gerät nicht.',
       features: [
         { name: 'Text & Notizen', desc: 'Textfelder und Notizen direkt im Dokument platzieren.' },
@@ -57,8 +57,8 @@ export const apps = [
     desc: 'PDF-Seiten aufteilen, extrahieren und neu anordnen. Kostenlos, werbefrei, ohne Datenerfassung.',
     page: {
       slug: 'chopdok',
-      title: 'PDF-Seiten trennen, zusammenfügen & sortieren, ohne Upload | ChopDok',
-      h1: 'ChopDok: PDF-Seiten aufteilen und neu anordnen',
+      title: 'PDF zusammenfügen, teilen & sortieren – kostenlos im Browser | ChopDok',
+      h1: 'ChopDok: PDFs zusammenfügen, teilen und Seiten neu ordnen',
       intro: 'PDFs und Bilder zusammenfügen, Seiten trennen, neu sortieren und als neues PDF exportieren, alles lokal im Browser. Kostenlos, werbefrei, ohne Datenerfassung.',
       features: [
         { name: 'Seiten trennen', desc: 'Ein PDF in einzelne Seiten oder Bereiche aufsplitten.' },

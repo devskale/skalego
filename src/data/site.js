@@ -24,7 +24,7 @@ export const organization = {
     { '@type': 'Country', name: 'Deutschland' },
   ],
   founder: { '@type': 'Person', name: 'DI Johann Waldherr', jobTitle: 'KI Engineer' },
-  sameAs: ['https://github.com/devskale', 'https://at.linkedin.com/in/johannwaldherr'],
+  sameAs: ['https://github.com/devskale', 'https://at.linkedin.com/in/johannwaldherr', 'https://x.com/woodmastr'],
   knowsAbout: [
     'KI Engineering',
     'KI-Agenten',

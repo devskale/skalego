@@ -2,7 +2,7 @@
 title: "LLM selbst hosten: On-Premise-Guide für Unternehmen — Hardware, Kosten, Tools"
 description: "On-Premise-LLM selbst hosten mit Llama, Qwen & DeepSeek: VRAM-Bedarf und GPU-Kosten im Überblick, Schritt-für-Schritt-Setup mit Ollama & vLLM, Datenschutz-Vorteile und ehrliche Grenzen."
 date: 2026-09-19
-updatedDate: 2026-10-19
+updatedDate: 2026-12-15
 author: johann
 tags: [ki, on-premise, llm, datenschutz, self-hosting]
 draft: false
@@ -13,6 +13,10 @@ Sprachmodell auch bei uns im Haus betreiben?" Die kurze Antwort lautet: Ja,
 aber nicht für jeden Anwendungsfall ist es die kluge Wahl. Die lange Antwort
 steht hier — mit Hardware-Tabelle, Kostenrechnung, Setup-Schritten und den
 ehrlichen Grenzen.
+
+> Wenn Sie für Ihr Unternehmen einen LLM-Server planen und nicht nur selbst
+> experimentieren: [On-Premise KI von Skale](/on-premise-ki/) — Anlauf,
+> Hardware, Betrieb. Diese Anleitung hier bleibt der praktische Teil.
 
 ## Was „on-premise" konkret bedeutet
 
@@ -90,7 +94,7 @@ Zur Orientierung, drei typische Szenarien:
 Hinzu kommen Betriebskosten (Strom, ggf. Redundanz) und vor allem: Zeit für
 Betrieb und Updates. Die reine Hardware ist nie die ganze Rechnung.
 
-## Setup: von null zum ersten Prompt
+## LLM selbst hosten: Setup von null zum ersten Prompt
 
 Wer ein LLM selbst hosten will, braucht keine eigene Inferenz-Infrastruktur
 zu bauen. Die etablierte Kette sieht so aus:
@@ -111,6 +115,23 @@ zu bauen. Die etablierte Kette sieht so aus:
 
 Vom blanken Server bis zum ersten produktiven Prompt sind das erfahrungsgemäß
 wenige Stunden — der Aufwand liegt danach im Betrieb, nicht im Setup.
+
+### vLLM selbst hosten: der Durchsatz-Server
+
+vLLM startet als OpenAI-kompatibler Server. Mit Docker ist das ein Befehl:
+`docker run --gpus all -p 8000:8000 vllm/vllm-openai --model Qwen/Qwen3-8B`.
+Anschließend sprechen Sie ihn unter `http://server:8000/v1/chat/completions`
+an — dieselbe Schnittstelle wie bei Cloud-Anbietern, nur dass die Anfragen
+im Haus bleiben. Für hohe Last mit vielen parallelen Nutzern ist das der
+Standardweg; wer nur gelegentlich testet, bleibt bei Ollama.
+
+### Sicherheit beim Selbst-Hosten
+
+On-premise liefert die Datenhoheit mit, nicht automatisch die Sicherheit.
+Der Server braucht eine Zugriffskontrolle vor dem Endpoint (Netzwerk oder
+Reverse Proxy mit Anmeldung), ein Logging, wer wann gefragt hat, einen festen
+Update-Rhythmus für Runtime und Modelle und ein Backup der Konfiguration.
+Wenn niemand im Haus diese Aufgabe trägt, wird aus dem LLM-Server ein Risiko.
 
 ## Die Rechnung, die jeder anstellen sollte
 
