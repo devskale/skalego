@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import BrowserFrame from '@components/BrowserFrame.astro';
 import { apps } from '@data/apps.js';
 
 const jsonld = {
@@ -63,7 +64,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
       <div class="app-grid">
         {apps.map((a) => (
           <a href={a.page ? `/apps/${a.page.slug}/` : a.href} class="app-card">
-            <div class="app-shot"><img src={a.shot} alt={a.alt} width="1280" height="800" loading="lazy" /></div>
+            <BrowserFrame bare compact src={a.shot} alt={a.alt} url={`https://skale.dev${a.href}`} class="app-shot" />
             <div class="app-body">
               <div class="app-name-row">
                 <span class="app-name">{a.name}</span>
@@ -136,17 +137,13 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
   }
   .app-card:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
-  /* source shots are 1280×800 (16:10), so this shows them undistorted */
+  /* source shots are 1280×800 (16:10) — shown complete, under a browser bar */
   .app-shot {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
     border-bottom: 1px solid var(--border);
     background: #111;
   }
   .app-shot img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: top;
+    width: 100%; height: auto;
     opacity: 0.85;
     transition: opacity 0.2s;
     display: block;

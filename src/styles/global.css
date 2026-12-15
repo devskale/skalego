@@ -661,11 +661,11 @@ body { counter-reset: sec; }
 .app-mini:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 /* source shots are 1280×800 (16:10), so this shows them undistorted */
 .app-mini-shot {
-    display: block; aspect-ratio: 16 / 10; overflow: hidden;
+    display: block;
     border-bottom: 1px solid var(--border); background: #111;
 }
 .app-mini-shot img {
-    width: 100%; height: 100%; object-fit: cover; object-position: top;
+    width: 100%; height: auto;
     display: block; opacity: 0.85; transition: opacity 0.25s var(--ease);
 }
 .app-mini:hover .app-mini-shot img { opacity: 1; }

@@ -3,6 +3,7 @@
 // Tool-URL selbst nur eine dünne JS-App ist. Content kommt aus der SSOT
 // (src/data/apps.js → a.page).
 import BaseLayout from '@layouts/BaseLayout.astro';
+import BrowserFrame from '@components/BrowserFrame.astro';
 import { apps } from '@data/apps.js';
 
 export function getStaticPaths() {
@@ -69,9 +70,7 @@ const jsonld = {
         <a href={toolUrl} class="btn btn-primary app-page-cta">{app.name} öffnen →</a>
       </header>
 
-      <div class="app-page-shot">
-        <img src={app.shot} alt={app.alt} width="1280" height="800" />
-      </div>
+        <BrowserFrame src={app.shot} alt={app.alt} url={toolUrl} loading="eager" class="app-page-shot" />
 
       <section class="app-page-features">
         <h2>Was es kann</h2>
@@ -127,10 +126,10 @@ const jsonld = {
   }
   .app-page-head h1 {
     font-family: var(--display);
-    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
     font-weight: 700;
     letter-spacing: -0.03em;
-    line-height: 1.12;
+    line-height: 1.06;
     color: var(--text-bright);
     margin: 10px 0 14px;
     text-wrap: balance;
@@ -143,13 +142,7 @@ const jsonld = {
   }
   .app-page-cta { margin-bottom: 4px; }
 
-  .app-page-shot {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: 8px;
-  }
-  .app-page-shot img { width: 100%; height: auto; }
+  .app-page-shot { margin-bottom: 8px; }
 
   .app-page-features { padding: 44px 0 8px; }
   .app-page-features h2,

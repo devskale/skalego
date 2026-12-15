@@ -1,0 +1,94 @@
+---
+// BrowserFrame — packs a product screenshot into a browser window (address bar
+// with traffic lights and the app's real URL), so every shot reads as "this is
+// the app at this address". Pure CSS, no JS.
+//   default   framed window with shadow (app landing pages)
+//   bare      bar + image only, for use inside cards (no border, no shadow)
+//   compact   smaller bar (mini cards)
+interface Props {
+  src: string;
+  alt: string;
+  url: string;
+  width?: number;
+  height?: number;
+  bare?: boolean;
+  compact?: boolean;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  url,
+  width = 1280,
+  height = 800,
+  bare = false,
+  compact = false,
+  loading = 'lazy',
+  class: className = '',
+} = Astro.props;
+
+const label = url.replace(/^https?:\/\//, '');
+---
+
+<figure
+  class:list={['browser-frame', { 'browser-frame--bare': bare, 'browser-frame--compact': compact }, className]}
+>
+  <div class="browser-frame__bar" aria-hidden="true">
+    <span class="browser-frame__dots"><i></i><i></i><i></i></span>
+    <span class="browser-frame__url">{label}</span>
+  </div>
+  <img src={src} alt={alt} width={width} height={height} loading={loading} />
+</figure>
+
+<style>
+  .browser-frame {
+    margin: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0c0c0f;
+    box-shadow: 0 30px 70px -35px rgba(0, 0, 0, 0.9);
+  }
+  .browser-frame--bare { border: 0; border-radius: 0; box-shadow: none; background: none; }
+
+  .browser-frame__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--border);
+  }
+  .browser-frame__dots { display: inline-flex; gap: 7px; flex-shrink: 0; }
+  .browser-frame__dots i { width: 10px; height: 10px; border-radius: 50%; opacity: 0.85; }
+  .browser-frame__dots i:nth-child(1) { background: #ff5f57; }
+  .browser-frame__dots i:nth-child(2) { background: #febc2e; }
+  .browser-frame__dots i:nth-child(3) { background: #28c840; }
+
+  .browser-frame__url {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--mono);
+    font-variant-ligatures: none;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: var(--text-dim);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 12px;
+  }
+
+  .browser-frame--compact .browser-frame__bar { padding: 6px 10px; gap: 8px; }
+  .browser-frame--compact .browser-frame__dots { gap: 5px; }
+  .browser-frame--compact .browser-frame__dots i { width: 7px; height: 7px; }
+  .browser-frame--compact .browser-frame__url { font-size: 0.62rem; padding: 2px 9px; }
+
+  .browser-frame img { display: block; width: 100%; height: auto; }
+</style>
