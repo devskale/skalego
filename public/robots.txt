@@ -13,6 +13,10 @@ Allow: /
 
 # Tool- und API-Routeten nicht crawlen
 Disallow: /api/
+# Präfix-Regel „/firmenindex/api“ sperrt auch /firmenindex/api-docs (steht in der
+# firmenindex-sitemap) — deshalb nur die echten API-Varianten sperren:
+Disallow: /firmenindex/api$
+Disallow: /firmenindex/api?
 Disallow: /firmenindex/api/
 
 # Throway: Hauptseiten (/, /help, /api, /write_for_agents, /assets) indexierbar,
