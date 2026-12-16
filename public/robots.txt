@@ -13,8 +13,8 @@ Allow: /
 
 # Tool- und API-Routeten nicht crawlen
 Disallow: /api/
-# Präfix-Regel „/firmenindex/api“ sperrt auch /firmenindex/api-docs (steht in der
-# firmenindex-sitemap) — deshalb nur die echten API-Varianten sperren:
+# API exakt sperren (Pfad-Ende $, Query ?, Subpfad /): eine Präfix-Regel träfe
+# auch die api-docs-Seite, die in der firmenindex-sitemap steht und crawlabar bleiben muss.
 Disallow: /firmenindex/api$
 Disallow: /firmenindex/api?
 Disallow: /firmenindex/api/
