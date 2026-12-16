@@ -143,6 +143,7 @@ footer { padding: 36px 0 64px; color: var(--muted); font-size: .9rem; display: f
 .tile-sm { width: 38px; height: 38px; border-radius: 11px; margin-bottom: 12px; }
 .tile-sm .ico { width: 19px; height: 19px; }
 .btn .ico { width: 17px; height: 17px; stroke-width: 2; }
+.ico-h { width: .82em; height: .82em; stroke-width: 1.9; vertical-align: -.06em; margin-right: .22em; color: var(--red-ink); stroke: var(--red-ink); }
 .card h3 { margin-top: 0; }
 .step::before { display: none; }
 .cases .lab { display: inline-block; margin: 14px 0 0; }
@@ -161,6 +162,29 @@ footer { padding: 36px 0 64px; color: var(--muted); font-size: .9rem; display: f
 .app p { color: var(--muted); font-size: .92rem; margin-top: 4px; }
 .app .go { font: 600 .78rem var(--mono); color: var(--red-ink); white-space: nowrap; }
 @media (max-width: 760px) { .apps { grid-template-columns: 1fr; } }
+/* decision-modelle section */
+.dec { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.dec-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.dec-points li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; }
+.dec-points .tile { margin: 0; }
+.dec-points h3 { font-size: 1.08rem; margin-bottom: 4px; }
+.dec-points p { color: var(--muted); font-size: .95rem; }
+.status { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font: 500 .76rem var(--mono); color: #7a4a00; background: #fff4dc; border: 1px solid #f3d9a4; border-radius: var(--pill); padding: 6px 12px; }
+.status { padding: 8px 14px; line-height: 1.4; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: #e0a100; display: block; }
+.demo { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 24px; box-shadow: 0 30px 60px -46px rgba(11, 31, 46, .5); }
+.demo-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.demo-top span { font: 500 .74rem var(--mono); color: var(--muted); }
+.demo h3 { font-size: 1.05rem; margin-bottom: 16px; }
+.demo-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); font-size: .9rem; color: var(--ink-2); }
+.demo-row b { font: 600 .8rem var(--mono); color: var(--ink); }
+.bar { height: 6px; border-radius: 3px; background: #eef1f5; overflow: hidden; margin-top: 6px; }
+.bar i { display: block; height: 100%; background: var(--ink); border-radius: 3px; }
+.demo-out { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: #eaf4ea; border: 1px solid #cfe6cf; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.demo-out strong { font: 600 .95rem var(--mono); color: #1e6128; }
+.demo-out span { font: 500 .8rem var(--mono); color: var(--muted); }
+.demo-out-note { margin: 14px 0 0; font: 400 .76rem/1.5 var(--mono); color: var(--muted); }
+@media (max-width: 860px) { .dec { grid-template-columns: 1fr; } }
 @media (max-width: 980px) { .cards, .steps { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
 @media (max-width: 640px) { .cards, .steps, .cases { grid-template-columns: 1fr; } section { padding: 64px 0; } .hero { padding-top: 60px; } }
 @media (prefers-reduced-motion: reduce) { .btn, .btn:active { transition: none; transform: none; } }
@@ -314,8 +338,8 @@ footer { padding: 36px 0 64px; color: var(--muted); font-size: .9rem; display: f
   <section id="modelle">
     <div class="wrap">
       <div class="sec-head">
-        <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg> Offene Modelle können mehr als Text.</h2>
-        <p>Die Modell-Landschaft, wie wir sie einordnen: Intelligenz-Index und Preis je Million Token. Offen heißt: bei Ihnen im Haus betreibbar.</p>
+        <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>Offene Modelle, angepasst für Firmen-Workflows.</h2>
+        <p>Open-Weight-Modelle laufen auf Ihrer Hardware und werden an Ihre Abläufe angepasst: über eigene Skills, Workflows und Ihr Wissen (RAG). Die Modell-Landschaft, wie wir sie einordnen: Intelligenz-Index und Preis je Million Token.</p>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -329,6 +353,38 @@ footer { padding: 36px 0 64px; color: var(--muted); font-size: .9rem; display: f
             <tr><td>GLM-4.7 Flash</td><td>Z AI</td><td class="num">30.1</td><td class="num">0.40 $</td><td><span class="state state-open">offen</span></td></tr>
           </tbody>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="entscheidungen">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Decision-Modelle für schnelle Entscheidungen.</h2>
+        <p>Nicht jede Entscheidung braucht ein großes Sprachmodell. Ein kleines Decision-Modell bekommt Zustand und typisierte Fragen und liefert eine typisierte Entscheidung mit Wahrscheinlichkeit: Wahl, Bewertung, Ja/Nein.</p>
+      </div>
+      <div class="dec">
+        <div>
+          <ul class="dec-points">
+            <li><span class="tile tile-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <div><h3>Millisekunden statt Minuten</h3><p>Kleine Modelle entscheiden klar umrissene Fälle am Edge, ohne Warteschlange und ohne Abrechnung pro Token.</p></div></li>
+            <li><span class="tile tile-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span>
+              <div><h3>Kein generierter Text</h3><p>Das Modell wählt aus festen Optionen und nennt eine kalibrierte Wahrscheinlichkeit. Nichts wird erfunden, nichts muss geparst werden.</p></div></li>
+            <li><span class="tile tile-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>
+              <div><h3>Zweifelsfälle eskalieren</h3><p>Was nicht sicher ist, geht ans Reasoning-Modell oder an einen Menschen. Die Schnellen entscheiden, die Klären klären.</p></div></li>
+          </ul>
+          <span class="status"><i></i>Status: im Aufbau — Konzept und Modellwahl stehen, Training und Messung laufen</span>
+        </div>
+        <aside class="demo" aria-label="Illustration">
+          <div class="demo-top"><span>illustration</span><span>decision · choice</span></div>
+          <h3>Eingangsrechnung prüfen</h3>
+          <div class="demo-row"><span>Bestellung vorhanden</span><b>40 %</b><span class="bar" style="grid-column:1/-1"><i style="width:100%"></i></span></div>
+          <div class="demo-row"><span>Betrag passt zur Bestellung</span><b>30 %</b><span class="bar" style="grid-column:1/-1"><i style="width:100%"></i></span></div>
+          <div class="demo-row"><span>Lieferant freigegeben</span><b>20 %</b><span class="bar" style="grid-column:1/-1"><i style="width:100%"></i></span></div>
+          <div class="demo-row"><span>Format vollständig</span><b>10 %</b><span class="bar" style="grid-column:1/-1"><i style="width:80%"></i></span></div>
+          <div class="demo-out"><strong>freigeben</strong><span>p = 0.93</span></div>
+          <p class="demo-out-note demo-note">Unter der Schwelle (z. B. p &lt; 0.80) würde der Fall ans Reasoning-Modell gehen — mit derselben Frage, derselben Kriterien.</p>
+        </aside>
       </div>
     </div>
   </section>
