@@ -43,11 +43,11 @@ export const organization = {
 export const faqs = [
   {
     q: 'Wie läuft das erste Gespräch ab?',
-    a: 'Unverbindlich, etwa 30 Minuten. Wir klären, ob Ihr Use Case KI-tauglich ist und was es für eine Umsetzung braucht. Danach erhalten Sie eine ehrliche Einschätzung.',
+    a: 'Unverbindlich, etwa 30 Minuten. Wir klären, ob der Anwendungsfall KI-tauglich ist und was er für eine Umsetzung braucht. Danach erhalten Sie eine ehrliche Einschätzung.',
   },
   {
-    q: 'Was machen KI-Agenten in meinem Unternehmen konkret?',
-    a: 'Sie führen klar umrissene Abläufe aus: Dokumente prüfen und zuordnen, Anfragen vorqualifizieren, Daten zwischen Systemen abgleichen. Ihre Geschäftsregeln, Freigaben und Ausnahmen sind fest eingebaut, jeder Schritt wird protokolliert. Wo eine Entscheidung einen Menschen braucht, legt der Agent sie einem Menschen vor.',
+    q: 'Was ist ein KI Workflow?',
+    a: 'Ein Geschäftsablauf, in den KI fest eingebunden ist: Ein Auslöser startet ihn, ein Agent erledigt die wiederkehrenden Schritte nach den Regeln des Unternehmens, und wo eine Entscheidung nötig ist, liegt der Fall bei einem Menschen. Jeder Lauf wird protokolliert und gemessen — sichtbar wird, wie viel durchläuft und wo es hakt.',
   },
   {
     q: 'Was sind Skills und Workflows, und warum eigene?',
@@ -55,7 +55,7 @@ export const faqs = [
   },
   {
     q: 'Bleiben meine Daten bei mir?',
-    a: 'Ja. Wir realisieren on-premise oder lokal. Daten verlassen Ihr Unternehmen nur dann, wenn Sie es ausdrücklich wollen.',
+    a: 'Ja. Wir realisieren on-premise oder lokal. Daten verlassen das Unternehmen nur auf ausdrücklichen Wunsch.',
   },
   {
     q: 'Brauche ich eine Cloud-Infrastruktur?',
@@ -68,6 +68,10 @@ export const faqs = [
   {
     q: 'Was kostet ein KI-Projekt?',
     a: 'Das hängt vom Umfang ab. Nach dem Erstgespräch erhalten Sie eine klare Einschätzung von Aufwand und Kosten, bevor Sie sich entscheiden.',
+  },
+  {
+    q: 'Woher wissen wir, ob der Workflow etwas bringt?',
+    a: 'Wir messen es ab dem ersten Prototyp an echten Daten: Durchlaufzeit, manuelle Eingriffe, Fehlerquote. Nach diesen Zahlen entscheidet das Unternehmen, ob sich der Betrieb lohnt — und an welcher Stelle der Ablauf noch besser wird.',
   },
   {
     q: 'On-premise oder Cloud: was passt zu uns?',

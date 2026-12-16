@@ -42,7 +42,7 @@ Straight-talking, engineering-credible, sovereignty-minded. Three words: **preci
 - **Honest** — says openly when KI is *not* the right tool, when a simpler solution is smarter, when cloud beats on-premise. The honesty is the sales pitch.
 - **Sovereign** — your data stays in-house, your learning stays in-house, your infrastructure stays yours. On-premise is a stance, not a tier.
 
-Voice: confident but quiet. German content, English code. An engineer talking to an engineer, not a vendor talking to a lead.
+Voice: confident but quiet. German content, English code. An engineer talking to an engineer, not a vendor talking to a lead. **No personal address** (user rule 2026-12-16: „keine persönliche Anrede") — the copy does not address the reader as „Sie“, it describes the company, its processes and the work in impersonal wording („das Unternehmen", „eigene Hardware", „die Abläufe").
 
 ## Anti-references
 

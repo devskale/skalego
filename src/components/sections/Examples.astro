@@ -14,12 +14,12 @@ const stepLabels = ['Auslöser', 'Agent', 'Regel', 'Mensch'];
 const examples: Example[] = [
   {
     area: 'Buchhaltung',
-    title: 'Eingangsrechnungen prüfen',
+    title: 'Rechnungen sortieren',
     steps: [
       'Rechnung trifft als PDF im Postfach ein',
-      'liest Positionen aus und gleicht sie mit der Bestellung ab',
-      'Abweichung über 2 % oder neuer Lieferant',
-      'gibt frei oder klärt, alles andere läuft durch',
+      'erkennt Beleg, Lieferant, Betrag und Frist, legt ab und ordnet den Vorgang ein',
+      'ohne Bestellung oder mit Abweichung über 2 % in den Prüfstock',
+      'sieht nur die Zweifelsfälle, alles andere ist schon sortiert',
     ],
     systems: ['E-Mail', 'ERP', 'DMS'],
   },
@@ -62,11 +62,13 @@ const examples: Example[] = [
 <section id="beispiele" class="band">
   <div class="container">
     <header class="section-head reveal">
-      <h2 class="section-title">So arbeiten Agenten in Ihrem Betrieb mit.</h2>
+      <h2 class="section-title">Best-Practice-Beispiele.</h2>
       <p class="section-sub">
-        Ein Agent ersetzt keinen Prozess, er übernimmt Schritte darin. Er
-        startet mit einem Auslöser, folgt Ihren Regeln und übergibt an einen
-        Menschen, wo eine Entscheidung nötig ist.
+        KI-Integration in Arbeitsabläufen, um mehr zu schaffen: Ein Workflow
+        ersetzt keinen Prozess, er trägt Schritte darin. Er startet mit einem
+        Auslöser, ein Agent folgt den Regeln des Unternehmens und übergibt an
+        einen Menschen, wo eine Entscheidung nötig ist. Am Ende steht die
+        Messung — wie viel lief durch, wo hing es.
       </p>
     </header>
 
@@ -93,7 +95,7 @@ const examples: Example[] = [
     </ol>
 
     <p class="section-more reveal">
-      Beispielabläufe, keine Kundenprojekte. Was davon zu Ihrem Betrieb passt,
+      Beispielabläufe, keine Kundenprojekte. Was davon zum Betrieb passt,
       klären wir im <a href="/#contact"><strong>Erstgespräch</strong></a>.
       Umgesetzte Projekte: <a href="/#case-study"><strong>Aus der Praxis</strong></a>.
     </p>

@@ -2,8 +2,8 @@
 // Services — Leistungen & Ablauf in einer Sektion:
 // Bento (Leistungen) + Stepper (Prozess) unter einem Header.
 const steps = [
-  { n: '1', title: 'Arbeitsprozesse verstehen', text: 'Wir sehen uns an, wie Ihre Abläufe heute laufen: welche Schritte, welche Systeme, wo Zeit verloren geht. Beispiel: Wir zählen, wie viele Rechnungen pro Monat händisch geprüft werden und wo es hakt.' },
-  { n: '2', title: 'KI-optimierte Prozesse', text: 'Aus dem Prozess wird ein Workflow mit KI: Agenten übernehmen die wiederkehrenden Schritte, nach Ihren Regeln und mit Freigaben, wo ein Mensch entscheiden soll. Beispiel: 200 Ihrer Rechnungen laufen durch den Agenten, Sie sehen die Trefferquote.' },
+  { n: '1', title: 'Arbeitsprozesse verstehen', text: 'Wir sehen uns an, wie die Abläufe heute laufen: welche Schritte, welche Systeme, wo Zeit verloren geht. Beispiel: Wir zählen, wie viele Rechnungen pro Monat händisch geprüft werden und wo es hakt.' },
+  { n: '2', title: 'KI-optimierte Prozesse', text: 'Aus dem Prozess wird ein Workflow mit KI: Agenten übernehmen die wiederkehrenden Schritte, nach den Regeln des Unternehmens und mit Freigaben, wo ein Mensch entscheiden soll. Beispiel: 200 echte Rechnungen laufen durch den Agenten — die Trefferquote steht danach schwarz auf weiß.' },
   { n: '3', title: 'Messen und optimieren', text: 'Jeder Lauf wird gemessen: Trefferquote, Durchlaufzeit, Ausnahmen. Daraus wird der Workflow besser. Beispiel: Ein neuer Lieferant mit eigenem Rechnungsformat wird zur Regel im Skill.' },
 ];
 ---
@@ -11,23 +11,24 @@ const steps = [
 <section id="services">
   <div class="container">
     <header class="section-head reveal">
-      <h2 class="section-title">Was wir für Sie bauen.</h2>
+      <h2 class="section-title">Was wir bauen.</h2>
       <p class="section-sub">
-        Zum Beispiel einen Agenten, der Rechnungen prüft. Ein Modell auf
-        Ihrem Server, das eingescannte Akten liest. Einen Skill, der Ihre
-        Angebotsregeln kennt.
+        Zum Beispiel ein Workflow, der Rechnungen prüft. Ein Modell auf
+        dem eigenen Server, das eingescannte Akten liest. Ein Skill, der
+        die Angebotsregeln kennt.
       </p>
     </header>
 
     <div class="bento reveal">
       <article class="bento-cell bento-wide">
         <span class="bento-kicker">01</span>
-        <h3>Agenten, optimiert für Ihre Geschäftsprozesse</h3>
+        <h3>KI Workflows für Geschäftsprozesse</h3>
         <p>
-          KI-Agenten, die echte Arbeit erledigen: Dokumente prüfen,
+          KI, fest in die Abläufe integriert: Ein Workflow startet mit
+          einem Auslöser, ein Agent erledigt die Schritte — Dokumente prüfen,
           Anfragen vorqualifizieren, Daten zwischen Systemen abgleichen.
-          Ihre Regeln, Freigaben und Ausnahmen sind fest eingebaut, jeder
-          Schritt ist nachvollziehbar. Wo ein Mensch entscheiden muss,
+          Regeln, Freigaben und Ausnahmen des Unternehmens sind fest
+          eingebaut, jeder Schritt ist nachvollziehbar. Wo ein Mensch entscheiden muss,
           entscheidet ein Mensch.
         </p>
       </article>
@@ -36,8 +37,8 @@ const steps = [
         <h3><a href="/on-premise-ki/">Sichere, lokale KI</a></h3>
         <p>
           Open-Weight-Modelle auf eigener Hardware, on-premise und
-          DSGVO-konform. Daten verlassen Ihr Unternehmen nicht, und was
-          Ihre Systeme lernen, bleibt in Ihren Systemen. Beispiel: Ein
+          DSGVO-konform. Daten verlassen das Unternehmen nicht, und was
+          die Systeme lernen, bleibt in den Systemen. Beispiel: Ein
           35B-Modell auf einer Workstation liest eingescannte Akten und
           liefert strukturierte Daten, ganz ohne Cloud.
         </p>
@@ -46,21 +47,21 @@ const steps = [
         <span class="bento-kicker">03</span>
         <h3>Eigene Skills &amp; Workflows</h3>
         <p>
-          Ihr Prozesswissen als Skills: versioniert, geprüft und von
-          jedem Agenten nutzbar. Wie Ihr Unternehmen Dinge erledigt, steht
-          nicht in einem Prompt, sondern in Bausteinen, die Sie besitzen.
+          Prozesswissen als Skills: versioniert, geprüft und von jedem
+          Agenten nutzbar. Wie ein Unternehmen Dinge erledigt, steht nicht
+          in einem Prompt, sondern in Bausteinen, die dem Unternehmen gehören.
           Beispiel: ein Skill „Angebot erstellen“, der Preisliste,
-          Rabattgrenzen und Ihre Vorlage kennt.
+          Rabattgrenzen und die Vorlage des Unternehmens kennt.
         </p>
       </article>
       <article class="bento-cell bento-wide">
         <span class="bento-kicker">04</span>
         <h3>Produktionsreif, nicht Demo</h3>
         <p>
-          Anbindung an Ihre bestehenden Systeme, mit Monitoring, Logging
+          Anbindung an die bestehenden Systeme, mit Monitoring, Messung
           und klaren Zuständigkeiten. Beispiel: Jede Entscheidung eines
           Agenten steht im Audit-Log, ein Fehler meldet sich bei der
-          zuständigen Person. Für Entwicklungsteams bringen wir
+          zuständigen Person, und es ist laufend sichtbar, wie viel durchläuft. Für Entwicklungsteams bringen wir
           Coding-Agenten mit passenden Skills in den Alltag, auf Basis
           von skale-skills, unserem offenen Paket.
         </p>
