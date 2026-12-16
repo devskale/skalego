@@ -55,15 +55,17 @@ const glyph: Record<Kind, string> = { in: '▸', info: '·', ok: '✓', warn: '!
     <div class="hero-top">
       <div class="hero-badge reveal">Open Source · Open Weights · On-Premise</div>
       <h1 class="hero-title reveal">
-        <span class="accent">KI</span> produktiv.
+        Mehr <span class="accent">schaffen.</span>
       </h1>
     </div>
     <div class="hero-content">
-      <p class="hero-lead reveal">KI, die sicher und automatisch im Hintergrund arbeitet.</p>
+      <p class="hero-lead reveal">Mit KI Workflows.</p>
+      <p class="hero-benefit reveal">KI integriert in Unternehmensprozesse.</p>
       <p class="hero-sub reveal">
-        Zum Beispiel ein Agent, der über Nacht Eingangsrechnungen gegen die
-        Bestellung prüft und Ihnen morgens nur die Abweichungen vorlegt. Nach
-        Ihren Regeln, auf Ihrer Hardware.
+        Arbeitsabläufe, hocheffizient gestaltet: Zum Beispiel ein Agent, der
+        über Nacht Eingangsrechnungen gegen die Bestellung prüft und Ihnen
+        morgens nur die Abweichungen vorlegt. Nach Ihren Regeln, auf Ihrer
+        Hardware.
       </p>
       <div class="hero-actions reveal">
         <a href="/#contact" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
@@ -113,10 +115,13 @@ const glyph: Record<Kind, string> = { in: '▸', info: '·', ok: '✓', warn: '!
 <style>
   /* Stage layout: the headline runs the full width, copy + agent run sit below it */
   .hero-top { grid-column: 1 / -1; }
+  /* Headline „Mehr schaffen." (Nutzer 2026-12-15) ist länger als „KI produktiv." —
+     deshalb zwei Zeilen (balance) statt nowrap und etwas kleiner, sonst läuft
+     der Titel ins Agent-Log-Panel rechts. */
   .hero-top .hero-title {
-    font-size: clamp(3.3rem, 13.2vw, 10.4rem);
-    line-height: 0.9; letter-spacing: -0.06em; font-weight: 700;
-    margin: 0 0 0 -0.04em; text-wrap: nowrap; hyphens: none;
+    font-size: clamp(3.3rem, 10.5vw, 8rem);
+    line-height: 0.92; letter-spacing: -0.06em; font-weight: 700;
+    margin: 0 0 0 -0.04em; text-wrap: balance; hyphens: none;
   }
   .hero-top .hero-title .accent { font-weight: 700; padding-right: 0.04em; }
   .hero-content { align-self: start; padding-top: 6px; }
@@ -126,6 +131,14 @@ const glyph: Record<Kind, string> = { in: '▸', info: '·', ok: '✓', warn: '!
     font-weight: 600; line-height: 1.3; letter-spacing: -0.015em;
     color: var(--text-bright);
     margin: 0 0 16px; text-wrap: balance;
+  }
+  /* Nutzen-Zeile (Nutzer 2026-12-15: „Mehr Erledigen / Mehr Schaffen“) */
+  .hero-benefit {
+    font-family: var(--display);
+    font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+    font-weight: 600; line-height: 1.3; letter-spacing: -0.01em;
+    color: var(--red-bright);
+    margin: 0 0 18px; text-wrap: balance;
   }
   /* global .hero-sub centers itself (margin: auto) — in the left-aligned split hero
      that read as an indent under the lead; align it left until the hero stacks */

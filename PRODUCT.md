@@ -21,7 +21,9 @@ skale.dev is the marketing surface for an AI-engineering consultancy (DI Johann 
 
 ### What we sell (positioning, 2026-12)
 
-One line: **KI produktiv machen für Unternehmen.** Four pillars, in this order:
+One line (user, 2026-12-15 evening, iterated): **Mehr schaffen mit KI Workflows —
+KI integriert in Unternehmensprozesse, Arbeitsabläufe hocheffizient gestaltet.** Before that: „KI produktiv machen für Unternehmen“.
+Four pillars, in this order:
 
 1. **Agenten → Geschäftslogik** — agents that execute real business processes (check documents, pre-qualify requests, reconcile data between systems) with the company's rules, approvals and exceptions built in, every step logged, a human where a decision needs one.
 2. **Sichere / lokale KI** — open-weight models on own hardware, on-premise, DSGVO-konform; data and learning stay in-house.

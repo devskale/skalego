@@ -6,7 +6,7 @@ export const organization = {
   name: 'skale.dev',
   alternateName: 'skale tech',
   description:
-    'KI produktiv für Unternehmen: Agenten für Geschäftslogik, eigene Skills und Workflows, sicher und lokal betrieben. On-premise und DSGVO-konform.',
+    'Mehr schaffen mit KI Workflows: KI integriert in Unternehmensprozesse, Arbeitsabläufe hocheffizient gestaltet — Agenten für Geschäftslogik, eigene Skills und Workflows, sicher und lokal betrieben. On-premise und DSGVO-konform.',
   email: 'dev@skale.dev',
   url: 'https://skale.dev/',
   logo: 'https://skale.dev/logos/skale-logo.png',

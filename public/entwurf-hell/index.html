@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://skale.dev/entwurf-hell/">
-<title>Entwurf: skale.dev hell — Startseite im Stil von freefall.run</title>
+<title>Entwurf: skale.dev hell — Mehr schaffen mit KI Workflows</title>
 <!--
-  DESIGN-ENTWURF, 2026-12-15 — Vorschau unter /entwurf-hell/ (noindex), Startseite unverändert.
+  DESIGN-ENTWURF, 2026-12-15 — Vorschau unter /entwurf-hell/ (noindex).
   Schriften und Screenshots kommen aus public/ (fonts/, logos/).
   Frage: wie sähe skale.dev im Stil von freefall.run aus (hell, Pastell-Hero,
   große kurze Überschrift, ein Pill-CTA, großes Produktbild im Browserfenster,
@@ -65,6 +65,7 @@ p { margin: 0; }
 h1 { font-size: clamp(3.2rem, 8.2vw, 6.4rem); font-weight: 500; letter-spacing: -.045em; line-height: .98; }
 h1 em { font-style: normal; color: var(--red); }
 .lead { font-size: clamp(1.3rem, 2.3vw, 1.75rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.3; margin: 24px auto 0; max-width: 780px; }
+.benefit { font-family: var(--display); font-size: clamp(1.05rem, 1.7vw, 1.35rem); font-weight: 700; letter-spacing: -.01em; color: var(--red-ink); margin: 12px auto 0; }
 .sub { font-size: 1.05rem; color: var(--muted); max-width: 660px; margin: 14px auto 0; }
 .hero-actions { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 34px; flex-wrap: wrap; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 36px; font: 500 .78rem var(--mono); color: var(--ink); }
@@ -99,7 +100,7 @@ section + section { padding-top: 0; }
 .c4 { background: linear-gradient(165deg, #f5f1ea, #fbf9f6); }
 .card .ex { margin-top: auto; padding-top: 18px; font: 400 .76rem/1.55 var(--mono); color: var(--ink); border-top: 1px dashed rgba(11, 31, 46, .16); }
 
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); counter-reset: s; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
 .step { padding: 28px 24px 0 0; }
 .step::before { counter-increment: s; content: counter(s, decimal-leading-zero); font: 600 .78rem var(--mono); color: var(--red-ink); }
 .step h3 { font-size: 1.12rem; margin: 10px 0 8px; }
@@ -211,10 +212,12 @@ footer { padding: 36px 0 64px; color: var(--muted); font-size: .9rem; display: f
 
 <header class="hero">
   <div class="wrap hero-in">
-    <h1><em>KI</em> produktiv.</h1>
-    <p class="lead">KI, die sicher und automatisch im Hintergrund arbeitet.</p>
-    <p class="sub">Zum Beispiel ein Agent, der über Nacht Eingangsrechnungen gegen die Bestellung prüft
-      und Ihnen morgens nur die Abweichungen vorlegt. Nach Ihren Regeln, auf Ihrer Hardware.</p>
+    <h1>Mehr <em>schaffen</em>.</h1>
+    <p class="lead">Mit KI Workflows.</p>
+    <p class="benefit">KI integriert in Unternehmensprozesse.</p>
+    <p class="sub">Arbeitsabläufe, hocheffizient gestaltet: Zum Beispiel ein Agent, der über Nacht
+      Eingangsrechnungen gegen die Bestellung prüft und Ihnen morgens nur die Abweichungen vorlegt
+      — nach Ihren Regeln, auf Ihrer Hardware. </p>
     <div class="hero-actions">
       <a class="btn btn-ink" href="/#contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Erstgespräch vereinbaren</a>
       <a class="btn btn-ghost" href="#projekte">Beispiele ansehen</a>
@@ -274,13 +277,12 @@ footer { padding: 36px 0 64px; color: var(--muted); font-size: .9rem; display: f
     <div class="wrap">
       <div class="sec-head">
         <h2>So arbeiten wir.</h2>
-        <p>Vier Schritte, jeder mit einem greifbaren Ergebnis.</p>
+        <p>Drei Schritte, jeder mit einem greifbaren Ergebnis.</p>
       </div>
       <ol class="steps" style="margin:0;padding:0;list-style:none">
-        <li class="step"><span class="tile tile-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><h3>Analyse</h3><p>Use Cases, Datenlage und Prozesse verstehen. Beispiel: Wir zählen, wie viele Rechnungen pro Monat händisch geprüft werden und wo es hakt.</p></li>
-        <li class="step"><span class="tile tile-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span><h3>Prototyp</h3><p>Ein MVP mit Ihren echten Daten. Beispiel: 200 Ihrer Rechnungen laufen durch den Agenten, Sie sehen die Trefferquote.</p></li>
-        <li class="step"><span class="tile tile-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><h3>Integration</h3><p>Anbindung an bestehende Systeme. Beispiel: Der Agent liest aus dem Postfach und schreibt ins ERP, mit Monitoring.</p></li>
-        <li class="step"><span class="tile tile-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><h3>Betrieb &amp; Lern-Loop</h3><p>Wartung und Updates inklusive kontinuierlichem Besserwerden. Beispiel: Ein neuer Lieferant mit eigenem Rechnungsformat wird zur Regel im Skill.</p></li>
+        <li class="step"><span class="tile tile-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><h3>Arbeitsprozesse verstehen</h3><p>Wir sehen uns an, wie Ihre Abläufe heute laufen: welche Schritte, welche Systeme, wo Zeit verloren geht. Beispiel: Wir zählen, wie viele Rechnungen pro Monat händisch geprüft werden und wo es hakt.</p></li>
+        <li class="step"><span class="tile tile-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg></span><h3>KI-optimierte Prozesse</h3><p>Aus dem Prozess wird ein Workflow mit KI: Agenten übernehmen die wiederkehrenden Schritte, nach Ihren Regeln und mit Freigaben, wo ein Mensch entscheiden soll. Beispiel: 200 Ihrer Rechnungen laufen durch den Agenten, Sie sehen die Trefferquote.</p></li>
+        <li class="step"><span class="tile tile-sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><h3>Messen und optimieren</h3><p>Jeder Lauf wird gemessen: Trefferquote, Durchlaufzeit, Ausnahmen. Daraus wird der Workflow besser. Beispiel: Ein neuer Lieferant mit eigenem Rechnungsformat wird zur Regel im Skill.</p></li>
       </ol>
     </div>
   </section>

@@ -1,0 +1,132 @@
+---
+// Decision-Modelle — dritter Baustein neben Agenten und offenen Modellen
+// (Nutzer 2026-12-15: „Decision Modelle für schnelle entscheidungen").
+// Status ehrlich: das Modell ist im Aufbau (Repo decision: Gerüst, kein
+// Training, keine Messung) — der Abschnitt beschreibt den Ansatz, kein fertiges
+// Produkt; die Rechnung rechts ist ausdrücklich eine Illustration.
+const punkte = [
+  {
+    n: '01',
+    t: 'Millisekunden statt Minuten',
+    d: 'Kleine Modelle entscheiden klar umrissene Fälle am Edge — ohne Warteschlange und ohne Abrechnung pro Token.',
+  },
+  {
+    n: '02',
+    t: 'Kein generierter Text',
+    d: 'Das Modell wählt aus festen Optionen und nennt eine kalibrierte Wahrscheinlichkeit. Nichts wird erfunden, nichts muss geparst werden.',
+  },
+  {
+    n: '03',
+    t: 'Zweifelsfälle eskalieren',
+    d: 'Was nicht sicher ist, geht ans Reasoning-Modell oder an einen Menschen. Die Schnellen entscheiden, die Klären klären.',
+  },
+];
+
+const kriterien = [
+  { k: 'Bestellung vorhanden', w: '40 %', b: 100 },
+  { k: 'Betrag passt zur Bestellung', w: '30 %', b: 100 },
+  { k: 'Lieferant freigegeben', w: '20 %', b: 100 },
+  { k: 'Format vollständig', w: '10 %', b: 80 },
+];
+---
+
+<section id="entscheidungen">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2 class="section-title">Decision-Modelle für schnelle Entscheidungen.</h2>
+      <p class="section-sub">
+        Nicht jede Entscheidung braucht ein großes Sprachmodell. Ein kleines
+        Decision-Modell bekommt Zustand und typisierte Fragen und liefert eine
+        typisierte Entscheidung mit Wahrscheinlichkeit: Wahl, Bewertung, Ja/Nein.
+      </p>
+    </header>
+
+    <div class="decision">
+      <div class="bento reveal">
+        {punkte.map((p) => (
+          <article class="bento-cell" class:list={{ 'bento-wide': p.n === '03' }}>
+            <span class="bento-kicker">{p.n}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </article>
+        ))}
+      </div>
+
+      <figure class="decision-demo reveal" aria-label="Illustration: eine Eingangsrechnung wird gegen vier gewichtete Kriterien geprüft und mit „freigeben“ entschieden">
+        <figcaption>Illustration · decision / choice</figcaption>
+        <h3>Eingangsrechnung prüfen</h3>
+        <dl class="decision-rows">
+          {kriterien.map((c) => (
+            <div class="decision-row">
+              <dt>{c.k}</dt>
+              <dd>{c.w}</dd>
+              <span class="decision-bar" aria-hidden="true"><i style={`width:${c.b}%`}></i></span>
+            </div>
+          ))}
+        </dl>
+        <p class="decision-out"><strong>freigeben</strong><span>p = 0.93</span></p>
+        <p class="decision-note">
+          Unter der Schwelle (z.&nbsp;B. p&nbsp;&lt;&nbsp;0.80) geht der Fall ans
+          Reasoning-Modell — dieselbe Frage, dieselben Kriterien.
+        </p>
+      </figure>
+    </div>
+
+    <p class="decision-status reveal">
+      <span class="decision-dot" aria-hidden="true"></span>
+      Status: im Aufbau — Konzept und Modellwahl stehen, Training und Messung laufen.
+    </p>
+  </div>
+</section>
+
+<style is:global>
+  /* page-scope styles for the decision block; tokens from global.css */
+  .decision {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 28px; align-items: start;
+  }
+  .decision .bento { grid-template-columns: 1fr; }
+  .decision .bento-cell { padding: 26px 28px; }
+  .decision .bento-kicker { margin-bottom: 10px; }
+  .decision .bento-cell h3 { margin-bottom: 6px; }
+
+  .decision-demo {
+    margin: 0; border: 1px solid var(--border-strong); border-radius: var(--radius);
+    background: var(--bg-card); padding: 22px 24px; min-width: 0;
+  }
+  .decision-demo figcaption {
+    font-family: var(--mono); font-size: 0.72rem; color: var(--text-faint);
+    letter-spacing: 0.04em; margin-bottom: 12px;
+  }
+  .decision-demo h3 { font-size: 1.05rem; color: var(--text-bright); margin-bottom: 10px; }
+  .decision-rows { margin: 0; }
+  .decision-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center;
+    padding: 9px 0; border-top: 1px solid var(--border);
+    font-size: 0.9rem; color: var(--text);
+  }
+  .decision-row dd {
+    margin: 0; font-family: var(--mono); font-size: 0.78rem; color: var(--text-bright);
+  }
+  .decision-bar { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; }
+  .decision-bar i { display: block; height: 100%; background: var(--red-bright); border-radius: 3px; }
+  .decision-out {
+    margin: 16px 0 0; padding: 12px 16px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong); background: var(--red-soft);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .decision-out strong { font-family: var(--mono); font-size: 0.95rem; color: var(--text-bright); }
+  .decision-out span { font-family: var(--mono); font-size: 0.8rem; color: var(--text-dim); }
+  .decision-note { margin: 12px 0 0; font-family: var(--mono); font-size: 0.74rem; line-height: 1.55; color: var(--text-dim); }
+
+  .decision-status {
+    display: inline-flex; align-items: center; gap: 9px; margin: 22px 0 0;
+    padding: 7px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+    font-family: var(--mono); font-size: 0.76rem; line-height: 1.4; color: var(--text-dim);
+  }
+  .decision-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red-bright); display: block; }
+
+  @media (max-width: 900px) {
+    .decision { grid-template-columns: 1fr; }
+  }
+</style>

@@ -10,6 +10,7 @@ import Agentic from '@components/sections/Agentic.astro';
 import Firmenindex from '@components/sections/Firmenindex.astro';
 import Examples from '@components/sections/Examples.astro';
 import Capabilities from '@components/sections/Capabilities.astro';
+import Decision from '@components/sections/Decision.astro';
 import OpenSource from '@components/sections/OpenSource.astro';
 import LoL from '@components/sections/LoL.astro';
 import FAQ from '@components/sections/FAQ.astro';
@@ -82,7 +83,7 @@ const jsonld = {
 };
 ---
 
-<BaseLayout title="Skale – KI für Unternehmen: Agenten, Workflows & lokale KI">
+<BaseLayout title="Skale – Mehr schaffen mit KI Workflows: KI integriert in Unternehmensprozesse">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
   </Fragment>
@@ -96,6 +97,7 @@ const jsonld = {
   <Agentic />
   <OpenSource />
   <Capabilities />
+  <Decision />
   <LoL />
   <Apps />
   <FAQ />

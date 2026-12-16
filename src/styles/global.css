@@ -606,6 +606,11 @@ body { counter-reset: sec; }
     content: ""; position: absolute; top: 17px; left: 12.5%; right: 12.5%;
     height: 1px; background: var(--border-strong);
 }
+/* three-step variant (2026-12-15): connector spans the first and last marker centre */
+.stepper--3 { grid-template-columns: repeat(3, 1fr); }
+/* markers sit left in their column (20px padding + 18px radius): run the line from the
+   centre of marker 1 to the centre of marker 3 (column width minus the same offset) */
+.stepper--3::before { left: 38px; right: calc(33.333% - 38px); }
 .step { padding: 0 20px; position: relative; }
 .step-marker {
     width: 36px; height: 36px; border-radius: var(--radius-pill);

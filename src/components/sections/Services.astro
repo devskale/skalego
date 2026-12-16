@@ -2,10 +2,9 @@
 // Services — Leistungen & Ablauf in einer Sektion:
 // Bento (Leistungen) + Stepper (Prozess) unter einem Header.
 const steps = [
-  { n: '1', title: 'Analyse', text: 'Use Cases, Datenlage und Prozesse verstehen. Beispiel: Wir zählen, wie viele Rechnungen pro Monat händisch geprüft werden und wo es hakt.' },
-  { n: '2', title: 'Prototyp', text: 'Ein MVP mit Ihren echten Daten. Beispiel: 200 Ihrer Rechnungen laufen durch den Agenten, Sie sehen die Trefferquote.' },
-  { n: '3', title: 'Integration', text: 'Anbindung an bestehende Systeme. Beispiel: Der Agent liest aus dem Postfach und schreibt ins ERP, mit Monitoring.' },
-  { n: '4', title: 'Betrieb & Lern-Loop', text: 'Wartung und Updates inklusive kontinuierlichem Besserwerden. Beispiel: Ein neuer Lieferant mit eigenem Rechnungsformat wird zur Regel im Skill.' },
+  { n: '1', title: 'Arbeitsprozesse verstehen', text: 'Wir sehen uns an, wie Ihre Abläufe heute laufen: welche Schritte, welche Systeme, wo Zeit verloren geht. Beispiel: Wir zählen, wie viele Rechnungen pro Monat händisch geprüft werden und wo es hakt.' },
+  { n: '2', title: 'KI-optimierte Prozesse', text: 'Aus dem Prozess wird ein Workflow mit KI: Agenten übernehmen die wiederkehrenden Schritte, nach Ihren Regeln und mit Freigaben, wo ein Mensch entscheiden soll. Beispiel: 200 Ihrer Rechnungen laufen durch den Agenten, Sie sehen die Trefferquote.' },
+  { n: '3', title: 'Messen und optimieren', text: 'Jeder Lauf wird gemessen: Trefferquote, Durchlaufzeit, Ausnahmen. Daraus wird der Workflow besser. Beispiel: Ein neuer Lieferant mit eigenem Rechnungsformat wird zur Regel im Skill.' },
 ];
 ---
 
@@ -68,7 +67,7 @@ const steps = [
       </article>
     </div>
 
-    <ol class="stepper reveal">
+    <ol class="stepper reveal" class:list={{ 'stepper--3': steps.length === 3 }}>
       {steps.map((s) => (
         <li class="step">
           <div class="step-marker"><span>{s.n}</span></div>
