@@ -34,7 +34,7 @@ export const apps = [
       slug: 'pdf-annotator',
       title: 'PDF Annotator online – kostenlos, im Browser, ohne Upload | skale.dev',
       h1: 'PDF Annotator online: PDFs kostenlos im Browser annotieren',
-      intro: 'Text, Markierungen und Zeichnungen direkt ins PDF setzen, komplett lokal im Browser. Kein Upload: Ihre Dateien verlassen Ihr Gerät nicht.',
+      intro: 'Text, Markierungen und Zeichnungen direkt ins PDF setzen, komplett lokal im Browser. Kein Upload: Dateien verlassen das Gerät nicht.',
       features: [
         { name: 'Text & Notizen', desc: 'Textfelder und Notizen direkt im Dokument platzieren.' },
         { name: 'Markieren', desc: 'Passagen hervorheben und Durchstreichungen setzen.' },
@@ -44,7 +44,7 @@ export const apps = [
       faqs: [
         { q: 'Werden meine PDF-Dateien hochgeladen?', a: 'Nein. Der PDF Annotator verarbeitet alles direkt im Browser (client-seitig). Die Datei wird nicht an einen Server übertragen und nach dem Schließen des Tabs nicht gespeichert.' },
         { q: 'Ist der PDF Annotator kostenlos?', a: 'Ja, kostenlos, ohne Anmeldung und werbefrei. Ein Projekt von skale.dev.' },
-        { q: 'Warum ist "ohne Upload" wichtig?', a: 'Vertrauliche Dokumente (Verträge, Befunde, Rechnungen) verlassen Ihr Gerät nicht. Das macht das Tool DSGVO-freundlich für sensible Unterlagen.' },
+        { q: 'Warum ist "ohne Upload" wichtig?', a: 'Vertrauliche Dokumente (Verträge, Befunde, Rechnungen) verlassen das Gerät nicht. Das macht das Tool DSGVO-freundlich für sensible Unterlagen.' },
       ],
     },
   },
@@ -67,7 +67,7 @@ export const apps = [
         { name: 'Export als PDF', desc: 'Ergebnis direkt als neue PDF-Datei speichern.' },
       ],
       faqs: [
-        { q: 'Werden meine Dokumente auf einem Server gespeichert?', a: 'Nein. ChopDok läuft vollständig im Browser. Es gibt keinen Upload und keine Datenerfassung, die Dokumente bleiben auf Ihrem Gerät.' },
+        { q: 'Werden Dokumente auf einem Server gespeichert?', a: 'Nein. ChopDok läuft vollständig im Browser. Es gibt keinen Upload und keine Datenerfassung, die Dokumente bleiben auf dem Gerät.' },
         { q: 'Kann ich Bilder in ein PDF umwandeln?', a: 'Ja. JPG- und PNG-Dateien lassen sich zusammen mit PDF-Seiten mischen und als ein PDF exportieren.' },
         { q: 'Ist ChopDok kostenlos?', a: 'Ja, kostenlos, ohne Anmeldung, werbefrei. Ein Projekt von skale.dev.' },
       ],

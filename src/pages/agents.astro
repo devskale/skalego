@@ -4,10 +4,34 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 const title = 'skale.dev API für KI-Agenten – ohne Login: Upload, Firmendaten, Skills';
 const description = 'Sofort nutzbare Endpoints für KI-Agenten: Dateien per curl hochladen (throway), 300k+ Firmen-Daten abfragen, API-Keys verwalten, Skills installieren — ohne Anmeldung, mit Copy-Paste-Beispielen.';
 
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://skale.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'API für KI-Agenten', item: 'https://skale.dev/agents/' },
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      name: title,
+      url: 'https://skale.dev/agents/',
+      description,
+      inLanguage: 'de-AT',
+      publisher: { '@id': 'https://skale.dev/#organization' },
+    },
+  ],
+};
+
 const clipIcon = '<svg class="icon-clip" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="icon-check" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 ---
 
 <BaseLayout title={title} description={description} path="/agents/">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </Fragment>
   <section class="ag-page">
     <div class="container">
       <a href="/" class="apps-back">← Zurück zur Startseite</a>

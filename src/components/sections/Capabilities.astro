@@ -8,7 +8,7 @@ import lol from '@data/lol';
 interface Block { board: string; title: string; use: string; pick?: string; rank?: string; }
 
 const blocks: Block[] = [
-  { board: 'terminal', title: 'Sprachmodelle für Agenten', use: 'Lesen, planen, Werkzeuge bedienen. Das Modell hinter jedem Agenten, betrieben auf Ihrer Hardware.' },
+  { board: 'terminal', title: 'Sprachmodelle für Agenten', use: 'Lesen, planen, Werkzeuge bedienen. Das Modell hinter jedem Agenten, betrieben auf eigener Hardware.' },
   { board: 'decisions', title: 'Decision-Modelle', use: 'Kleine, schnelle Modelle für Ja-Nein-Entscheidungen und Weiterleitung: freigeben, eskalieren, zuordnen.', pick: 'Meistgenutztes offenes Modell', rank: 'nach Nutzung' },
   { board: 'stt', title: 'Speech-to-Text', use: 'Telefonate, Diktate und Besprechungen werden zu Text, ohne dass Aufnahmen das Haus verlassen.' },
   { board: 'tts', title: 'Text-to-Speech', use: 'Agenten, die sprechen: Telefonassistenz, Ansagen, vorgelesene Dokumente.' },
@@ -31,9 +31,9 @@ const stand = `${d}.${m}.${y}`;
     <header class="section-head reveal">
       <h2 class="section-title">Offene Modelle, angepasst für Firmen-Workflows.</h2>
       <p class="section-sub">
-        Open-Weight-Modelle laufen auf Ihrer Hardware und werden an Ihre Abläufe
-        angepasst: über eigene Skills, Workflows und Ihr Wissen. Open Source und
-        Open Weights heißt: Sie betreiben das Modell selbst, ohne Lizenzbindung
+        Open-Weight-Modelle laufen auf eigener Hardware und werden an die Abläufe
+        angepasst: über eigene Skills, Workflows und internes Wissen. Open Source und
+        Open Weights heißt: selbst betrieben, ohne Lizenzbindung
         und ohne Datenabfluss. Das gilt für Sprache, Entscheidungen und Stimme.
       </p>
     </header>

@@ -11,7 +11,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 
 const title = 'LLM on-premise für Unternehmen: selbst gehostete KI | Skale';
 const description =
-  'LLMs on-premise betreiben: Open-Weight-Modelle wie Llama, Qwen und DeepSeek auf Ihrer Hardware — DSGVO-konform, ohne Abrechnung pro Token. Skale plant, baut und betreibt den LLM-Server.';
+  'LLMs on-premise betreiben: Open-Weight-Modelle wie Llama, Qwen und DeepSeek auf eigener Hardware — DSGVO-konform, ohne Abrechnung pro Token. Skale plant, baut und betreibt den LLM-Server.';
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -48,7 +48,7 @@ const leistungen = [
   {
     n: '01',
     t: 'Sizing & Modellwahl',
-    d: 'Der Engpass ist VRAM, nicht Rechenleistung. Wir rechnen den Speicherbedarf vor dem Kauf: ein quantisiertes 8B-Modell läuft auf einer 16-GB-GPU, 32B-Modelle brauchen rund 48 GB, 70B mehrere Karten. Dazu die Frage, welches Modell Ihre Aufgabe gut genug erledigt.',
+    d: 'Der Engpass ist VRAM, nicht Rechenleistung. Der Speicherbedarf wird vor dem Kauf gerechnet: ein quantisiertes 8B-Modell läuft auf einer 16-GB-GPU, 32B-Modelle brauchen rund 48 GB, 70B mehrere Karten. Dazu die Frage, welches Modell die Aufgabe gut genug erledigt.',
   },
   {
     n: '02',
@@ -58,17 +58,17 @@ const leistungen = [
   {
     n: '03',
     t: 'Eigene Dokumente (RAG)',
-    d: 'Vektorindex über Verträge, Handbücher und Tickets, damit das Modell Ihre Quellen zitiert statt zu raten. Mit Quellenangabe in jeder Antwort.',
+    d: 'Vektorindex über Verträge, Handbücher und Tickets, damit das Modell die eigenen Quellen zitiert statt zu raten. Mit Quellenangabe in jeder Antwort.',
   },
   {
     n: '04',
-    t: 'Anbindung an Ihre Systeme',
+    t: 'Anbindung an bestehende Systeme',
     d: 'OpenAI-kompatible API und Chat-Oberfläche für die Mitarbeiter, angebunden an ERP, DMS, Intranet oder Ticketsystem — mit Zugriffsregelung und Logging ab Tag eins.',
   },
   {
     n: '05',
     t: 'Sicherheit & Datenschutz',
-    d: 'Prompts, Dokumente und Antworten verlassen Ihr Unternehmen nicht. Dazu kommen Zweckbindung, Löschkonzept, Zugriffsregelung und Dokumentation — DSGVO-konform ist das Gesamtsystem, nicht der Server allein.',
+    d: 'Prompts, Dokumente und Antworten verlassen das Unternehmen nicht. Dazu kommen Zweckbindung, Löschkonzept, Zugriffsregelung und Dokumentation — DSGVO-konform ist das Gesamtsystem, nicht der Server allein.',
   },
   {
     n: '06',
@@ -81,22 +81,22 @@ const steps = [
   {
     n: '01',
     t: 'Erstgespräch & Anwendungsfall',
-    d: '30 Minuten, unverbindlich. Welche Daten dürfen das Haus nicht verlassen, wie viele Anfragen laufen pro Tag, wer betreibt den Server — und ob on-premise für Sie überhaupt die kluge Wahl ist.',
+    d: '30 Minuten, unverbindlich. Welche Daten dürfen das Haus nicht verlassen, wie viele Anfragen laufen pro Tag, wer betreibt den Server — und ob on-premise überhaupt die kluge Wahl ist.',
   },
   {
     n: '02',
     t: 'Sizing & Pilot',
-    d: 'Wir rechnen den VRAM-Bedarf vor dem Kauf und starten ein quantisiertes 8B-Modell auf einer einzigen GPU an Ihren echten Daten — zum Ausprobieren, nicht als Folien.',
+    d: 'Der VRAM-Bedarf wird vor dem Kauf gerechnet, und ein quantisiertes 8B-Modell startet auf einer einzigen GPU an echten Daten — zum Ausprobieren, nicht als Folien.',
   },
   {
     n: '03',
     t: 'Produktivserver & Anbindung',
-    d: 'vLLM für Durchsatz, RAG über Ihre Dokumente, API und Chat-Oberfläche, angebunden an Ihre Systeme. Betrieben auf Ihrer Hardware, im Haus oder im Rechenzentrum Ihres Vertrauens.',
+    d: 'vLLM für Durchsatz, RAG über eigene Dokumente, API und Chat-Oberfläche, angebunden an bestehende Systeme. Betrieben auf eigener Hardware, im Haus oder im Rechenzentrum der Wahl.',
   },
   {
     n: '04',
     t: 'Betrieb & Modell-Updates',
-    d: 'Monitoring, Backup, Sicherheitspatches, Eval-Regressionen bei jedem Modellwechsel. Was Ihre Mitarbeiter dabei lernen, fließt in Ihre Systeme zurück — nicht in ein Fremdmodell.',
+    d: 'Monitoring, Backup, Sicherheitspatches, Eval-Regressionen bei jedem Modellwechsel. Was im Betrieb gelernt wird, fließt in die eigenen Systeme zurück — nicht in ein Fremdmodell.',
   },
 ];
 
@@ -123,15 +123,15 @@ const faqs = [
   },
   {
     q: 'Ist ein selbst gehostetes LLM DSGVO-konform?',
-    a: 'Die Verarbeitung erfolgt vollständig in Ihrer Umgebung — es gibt keine Datenübermittlung an Dritte, die man vereinbaren müsste. DSGVO-konform ist das Gesamtsystem trotzdem nur mit den üblichen Maßnahmen: Zweckbindung, Löschkonzept, Zugriffsregelung, Dokumentation.',
+    a: 'Die Verarbeitung erfolgt vollständig in der eigenen Umgebung — es gibt keine Datenübermittlung an Dritte, die man vereinbaren müsste. DSGVO-konform ist das Gesamtsystem trotzdem nur mit den üblichen Maßnahmen: Zweckbindung, Löschkonzept, Zugriffsregelung, Dokumentation.',
   },
   {
     q: 'Wann ist eine Cloud-API die bessere Wahl?',
-    a: 'Bei niedrigem oder stark schwankendem Abfragenvolumen, wenn Sie die absoluten Spitzenmodelle brauchen, oder wenn niemand den Server betreiben kann. Bei fünf Anfragen pro Tag ist die Cloud-API die ehrlichere Antwort — das sagen wir Ihnen auch.',
+    a: 'Bei niedrigem oder stark schwankendem Abfragenvolumen, wenn die absoluten Spitzenmodelle nötig sind oder wenn niemand den Server betreiben kann. Bei fünf Anfragen pro Tag ist die Cloud-API die ehrlichere Antwort — das wird auch offen gesagt.',
   },
   {
-    q: 'Betreiben Sie den LLM-Server auch für uns?',
-    a: 'Ja, als Teil des Projekts: Monitoring, Modell-Updates, Eval-Regressionen und Kostenkontrolle. Die Hardware und die Daten bleiben Ihre — wir halten das System in Schuss.',
+    q: 'Wird der LLM-Server im Projekt auch betrieben?',
+    a: 'Ja, als Teil des Projekts: Monitoring, Modell-Updates, Eval-Regressionen und Kostenkontrolle. Hardware und Daten bleiben im Unternehmen — skale.dev hält das System in Schuss.',
   },
 ];
 ---
@@ -147,13 +147,13 @@ const faqs = [
       <div class="container">
         <div class="hero-badge reveal">On-Premise KI</div>
         <h1 class="reveal">
-          LLMs on-premise betreiben — auf Ihrer Hardware, unter Ihrer Kontrolle
+          LLMs on-premise betreiben — auf eigener Hardware, unter voller Kontrolle
         </h1>
         <p class="aie-sub reveal">
-          Open-Weight-Modelle wie Llama, Qwen und DeepSeek auf Ihren Servern:
-          Prompts, Dokumente und Antworten verlassen Ihr Unternehmen nicht.
+          Open-Weight-Modelle wie Llama, Qwen und DeepSeek auf eigenen Servern:
+          Prompts, Dokumente und Antworten verlassen das Unternehmen nicht.
           Wir planen die Hardware, setzen den LLM-Server auf und binden ihn an
-          Ihre Prozesse an — für Unternehmen in Österreich und Deutschland.
+          bestehende Prozesse an — für Unternehmen in Österreich und Deutschland.
         </p>
         <div class="hero-actions reveal">
           <a href="/#contact" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
@@ -168,14 +168,14 @@ const faqs = [
         <header class="section-head reveal">
           <h2 class="section-title">Was heißt „LLM on-premise“?</h2>
           <p class="section-sub">
-            Das Sprachmodell läuft auf Hardware, die Sie kontrollieren.
+            Das Sprachmodell läuft auf Hardware unter eigener Kontrolle.
           </p>
         </header>
         <div class="aie-prose reveal">
           <p>
-            On-premise bedeutet: Das Modell läuft auf Ihrer eigenen Hardware —
+            On-premise bedeutet: Das Modell läuft auf eigener Hardware —
             im Serverraum, im Rechenzentrum Ihres Vertrauens oder auf einer
-            dedizierten Maschine, die nur Ihnen gehört. Kein API-Anbieter,
+            dedizierten Maschine im eigenen Haus. Kein API-Anbieter,
             kein Drittland, kein pro Token bezahlter Meter. Für alles, was mit
             sensiblen Daten zu tun hat, ist das oft der einzige Weg, der ohne
             langwierige Ausnahmenfreigaben funktioniert.
@@ -196,8 +196,8 @@ const faqs = [
             Betreiber. Wer maximale Intelligenz für sehr komplexes Reasoning
             braucht, fährt mit einer Mischform — on-premise für das
             datennahe Tagesgeschäft, Cloud-API mit Auftragsverarbeitung für
-            gelegentliche Spitzenlasten. Wir sagen Ihnen im Erstgespräch, wo
-            Sie stehen.
+            gelegentliche Spitzenlasten. Im Erstgespräch wird klar, wo
+            das Unternehmen steht.
           </p>
         </div>
       </div>
@@ -227,7 +227,7 @@ const faqs = [
       <div class="container">
         <header class="section-head reveal">
           <h2 class="section-title">Wann sich on-premise lohnt — und wann nicht</h2>
-          <p class="section-sub">Drei Fragen entscheiden. Wir stellen sie im Erstgespräch gemeinsam mit Ihnen.</p>
+          <p class="section-sub">Drei Fragen entscheiden. Im Erstgespräch werden sie gemeinsam geklärt.</p>
         </header>
         <div class="aie-prose reveal">
           <p>
@@ -258,7 +258,7 @@ const faqs = [
         </div>
         <p class="aie-more reveal">
           Bei fünf Anfragen pro Tag ist die Cloud-API die ehrlichere Antwort.
-          Das sagen wir Ihnen auch — es spart mehr Geld als jede GPU.
+          Das sagen wir offen — es spart mehr Geld als jede GPU.
         </p>
       </div>
     </section>
@@ -269,7 +269,7 @@ const faqs = [
         <header class="section-head reveal">
           <h2 class="section-title">Technologie</h2>
           <p class="section-sub">
-            Bewährte Bausteine, modellagnostisch aufgestellt — Sie werden nicht
+            Bewährte Bausteine, modellagnostisch aufgestellt — ohne Bindung
             an einen Anbieter gebunden.
           </p>
         </header>
@@ -322,10 +322,10 @@ const faqs = [
     <section class="section">
       <div class="container">
         <div class="aie-cta reveal">
-          <h2>Was für Ihr Unternehmen drin ist</h2>
+          <h2>Was für das Unternehmen drin ist</h2>
           <p>
-            30 Minuten, unverbindlich: Wir gehen Ihre Datenlage, Ihr
-            Abfragevolumen und Ihre Hardware durch — und sagen offen, ob
+            30 Minuten, unverbindlich: Datenlage,
+            Abfragevolumen und Hardware werden gemeinsam durchgegangen — mit offener Einschätzung, ob
             on-premise der richtige Weg ist.
           </p>
           <div class="hero-actions">

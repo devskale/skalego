@@ -43,7 +43,7 @@ export const organization = {
 export const faqs = [
   {
     q: 'Wie läuft das erste Gespräch ab?',
-    a: 'Unverbindlich, etwa 30 Minuten. Wir klären, ob der Anwendungsfall KI-tauglich ist und was er für eine Umsetzung braucht. Danach erhalten Sie eine ehrliche Einschätzung.',
+    a: 'Unverbindlich, etwa 30 Minuten. Geklärt wird, ob der Anwendungsfall KI-tauglich ist und was eine Umsetzung braucht. Danach gibt es eine ehrliche Einschätzung.',
   },
   {
     q: 'Was ist ein KI Workflow?',
@@ -51,7 +51,7 @@ export const faqs = [
   },
   {
     q: 'Was sind Skills und Workflows, und warum eigene?',
-    a: 'Ein Skill ist ein Baustein, der einem Agenten beibringt, wie Ihr Unternehmen eine Aufgabe erledigt: Ablauf, Regeln, Werkzeuge. Eigene Skills halten dieses Prozesswissen bei Ihnen, versioniert und überprüfbar, statt verstreut in Prompts oder im Produkt eines Anbieters. Sie funktionieren mit verschiedenen Agenten und Modellen.',
+    a: 'Ein Skill ist ein Baustein, der einem Agenten beibringt, wie ein Unternehmen eine Aufgabe erledigt: Ablauf, Regeln, Werkzeuge. Eigene Skills halten dieses Prozesswissen im Haus, versioniert und überprüfbar, statt verstreut in Prompts oder im Produkt eines Anbieters. Sie funktionieren mit verschiedenen Agenten und Modellen.',
   },
   {
     q: 'Bleiben meine Daten bei mir?',
@@ -62,12 +62,12 @@ export const faqs = [
     a: 'Nein. Wir betreiben KI auch auf eigener Hardware vor Ort. Cloud ist eine Option, kein Muss.',
   },
   {
-    q: 'Welche Modelle setzen Sie ein?',
-    a: 'Vorwiegend Open-Weight-Modelle wie Qwen, DeepSeek und GLM, für Dokumente spezialisierte Vision-Modelle. Wo eine Aufgabe maximale Intelligenz braucht und Sie es wollen, auch Cloud-Modelle. Weil Ihre Skills und Workflows modellunabhängig sind, lässt sich das Modell später tauschen.',
+    q: 'Welche Modelle kommen zum Einsatz?',
+    a: 'Vorwiegend Open-Weight-Modelle wie Qwen, DeepSeek und GLM, für Dokumente spezialisierte Vision-Modelle. Wo eine Aufgabe maximale Intelligenz braucht und es gewünscht ist, auch Cloud-Modelle. Weil Skills und Workflows modellunabhängig sind, lässt sich das Modell später tauschen.',
   },
   {
     q: 'Was kostet ein KI-Projekt?',
-    a: 'Das hängt vom Umfang ab. Nach dem Erstgespräch erhalten Sie eine klare Einschätzung von Aufwand und Kosten, bevor Sie sich entscheiden.',
+    a: 'Das hängt vom Umfang ab. Nach dem Erstgespräch gibt es eine klare Einschätzung von Aufwand und Kosten, vor jeder Entscheidung.',
   },
   {
     q: 'Woher wissen wir, ob der Workflow etwas bringt?',
@@ -75,14 +75,14 @@ export const faqs = [
   },
   {
     q: 'On-premise oder Cloud: was passt zu uns?',
-    a: 'Bei sensiblen Daten, regulatorischen Anforderungen oder hohen Abfragemengen lohnt sich on-premise: Die KI läuft auf eigener Hardware, Daten verlassen das Unternehmen nicht. Für maximale Intelligenz oder seltene Abfragen ist die Cloud die einfachere Wahl. Wir beraten ehrlich, was für Ihren Fall besser ist.',
+    a: 'Bei sensiblen Daten, regulatorischen Anforderungen oder hohen Abfragemengen lohnt sich on-premise: Die KI läuft auf eigener Hardware, Daten verlassen das Unternehmen nicht. Für maximale Intelligenz oder seltene Abfragen ist die Cloud die einfachere Wahl. Die Empfehlung richtet sich ehrlich nach dem konkreten Fall.',
   },
   {
     q: 'Lohnt sich KI für mein Unternehmen überhaupt?',
-    a: 'Nicht für jedes Problem. Im Erstgespräch prüfen wir, ob Ihr Use Case tatsächlich von KI profitiert, oder ob eine einfachere Lösung schlauer ist. Wenn KI nicht das richtige Werkzeug ist, sagen wir das offen.',
+    a: 'Nicht für jedes Problem. Im Erstgespräch zeigt sich, ob der Use Case tatsächlich von KI profitiert oder ob eine einfachere Lösung schlauer ist. Wenn KI nicht das richtige Werkzeug ist, sagen wir das offen.',
   },
   {
-    q: 'Können Sie Open-Source-Modelle wie Llama oder Qwen selbst hosten?',
+    q: 'Lassen sich Open-Source-Modelle wie Llama oder Qwen selbst hosten?',
     a: 'Ja. Wir hosten Open-Weight-Modelle wie Llama, Qwen, DeepSeek und GLM auf eigener Hardware, ohne Cloud-Abhängigkeit und ohne pro Token zu zahlen. Die Hardwarekosten stehen fest, die Abrechnung wird berechenbar.',
   },
 ];

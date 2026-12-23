@@ -48,49 +48,49 @@ const steps = [
   {
     n: '01',
     t: 'Erstgespräch & Use-Case-Check',
-    d: '30 Minuten, unverbindlich. Wir prüfen, ob Ihr Vorhaben KI-tauglich ist — und sagen es offen, wenn eine einfachere Lösung schlauer wäre.',
+    d: '30 Minuten, unverbindlich. Geprüft wird, ob das Vorhaben KI-tauglich ist — und offen gesagt, wenn eine einfachere Lösung schlauer wäre.',
   },
   {
     n: '02',
     t: 'Prototyp an echten Daten',
-    d: 'In wenigen Wochen ein arbeitsfähiger Prototyp auf Ihren Dokumenten und Prozessen — keine Folien, sondern etwas zum Ausprobieren.',
+    d: 'In wenigen Wochen ein arbeitsfähiger Prototyp auf echten Dokumenten und Prozessen — keine Folien, sondern etwas zum Ausprobieren.',
   },
   {
     n: '03',
     t: 'Produktion & Integration',
-    d: 'Hardening, Evaluation, Schnittstellen in Ihre Systeme. Betrieben wird auf Ihrer Infrastruktur oder on-premise bei Ihnen im Haus.',
+    d: 'Hardening, Evaluation, Schnittstellen in bestehende Systeme. Betrieben wird auf eigener Infrastruktur oder on-premise im Haus.',
   },
   {
     n: '04',
     t: 'Betrieb & Weiterentwicklung',
-    d: 'Monitoring, Modell-Updates, Kostenkontrolle. Was Ihre Mitarbeiter dabei lernen, fließt in Ihre Systeme zurück — nicht in ein Fremdmodell.',
+    d: 'Monitoring, Modell-Updates, Kostenkontrolle. Was im Betrieb gelernt wird, fließt in die eigenen Systeme zurück — nicht in ein Fremdmodell.',
   },
 ];
 
 const faqs = [
   {
     q: 'Was kostet ein KI-Engineering-Projekt?',
-    a: 'Das hängt vom Umfang ab: Ein Prototyp auf Ihren Daten ist meist nach wenigen Wochen standing. Nach dem Erstgespräch erhalten Sie eine klare Aufwands- und Kosteneinschätzung, bevor Sie sich entscheiden.',
+    a: 'Das hängt vom Umfang ab: Ein Prototyp auf echten Daten ist meist nach wenigen Wochen einsatzbereit. Nach dem Erstgespräch gibt es eine klare Aufwands- und Kosteneinschätzung, vor jeder Entscheidung.',
   },
   {
     q: 'Läuft die KI auch ohne Cloud bei uns im Haus?',
-    a: 'Ja. Wir betreiben Open-Weight-Modelle (Llama, Qwen, DeepSeek, GLM) auf eigener Hardware — on-premise und DSGVO-konform. Ihre Daten verlassen das Unternehmen nicht.',
+    a: 'Ja. Open-Weight-Modelle (Llama, Qwen, DeepSeek, GLM) laufen auf eigener Hardware — on-premise und DSGVO-konform. Die Daten verlassen das Unternehmen nicht.',
   },
   {
     q: 'Unterscheidet sich KI Engineering von „KI-Beratung"?',
-    a: 'Beratung endet typischerweise mit einer Empfehlung. KI Engineering liefert das arbeitsende System: Pipeline, Integration in Ihre Prozesse, Betrieb und Weiterentwicklung — produktionsreif, nicht als Folienkonzept.',
+    a: 'Beratung endet typischerweise mit einer Empfehlung. KI Engineering liefert das arbeitende System: Pipeline, Integration in die Prozesse, Betrieb und Weiterentwicklung — produktionsreif, nicht als Folienkonzept.',
   },
   {
-    q: 'Welche Modelle setzen Sie ein?',
-    a: 'Vorwiegend Open-Weight-Modelle wie Llama, Qwen, DeepSeek und GLM, ergänzt um spezialisierte Vision-Modelle für Dokumente. Die Auswahl hängt von Ihrem Use Case ab — wir sind modellagnostisch.',
+    q: 'Welche Modelle kommen zum Einsatz?',
+    a: 'Vorwiegend Open-Weight-Modelle wie Llama, Qwen, DeepSeek und GLM, ergänzt um spezialisierte Vision-Modelle für Dokumente. Die Auswahl richtet sich nach dem Use Case — modellagnostisch.',
   },
   {
     q: 'Was unterscheidet einen Agenten von einem Chatbot?',
-    a: 'Ein Chatbot beantwortet Fragen. Ein Agent erledigt einen Ablauf: Er liest ein Dokument, prüft es gegen Ihre Regeln, holt Daten aus Ihren Systemen und legt das Ergebnis oder eine offene Entscheidung der richtigen Person vor. Welche Schritte er gehen darf, legen Sie fest.',
+    a: 'Ein Chatbot beantwortet Fragen. Ein Agent erledigt einen Ablauf: Er liest ein Dokument, prüft es gegen feste Regeln, holt Daten aus den Systemen und legt das Ergebnis oder eine offene Entscheidung der richtigen Person vor. Welche Schritte erlaubt sind, wird vorher festgelegt.',
   },
   {
-    q: 'Arbeiten Sie auch mit bestehenden Systemen zusammen?',
-    a: 'Ja. Wir bauen um Ihre Prozesse herum, nicht andersherum: Anbindung an ERP, DMS, Intranet oder Ticketsysteme über definierte Schnittstellen — inklusive Zugriffskontrolle und Auditierbarkeit.',
+    q: 'Funktioniert das auch mit bestehenden Systemen?',
+    a: 'Ja. Gebaut wird um die bestehenden Prozesse herum, nicht andersherum: Anbindung an ERP, DMS, Intranet oder Ticketsysteme über definierte Schnittstellen — inklusive Zugriffskontrolle und Auditierbarkeit.',
   },
 ];
 ---
@@ -109,7 +109,7 @@ const faqs = [
           KI-Systeme, die produktiv laufen
         </h1>
         <p class="aie-sub reveal">
-          Agenten, optimiert für Ihre Geschäftsprozesse: mit eigenen Skills
+          Agenten, optimiert für Geschäftsprozesse: mit eigenen Skills
           und Workflows, sicher und lokal betrieben, DSGVO-konform.
           KI Engineering aus Österreich, produktionsreif statt Demo.
         </p>
@@ -135,21 +135,21 @@ const faqs = [
             KI-Anwendungen: Sie verbindet Maschinenlernen, Software-Architektur
             und Prozesswissen zu Systemen, die im Tagesgeschäft bestehen —
             nicht nur im Demo-Video. Dazu gehören Modellauswahl und Evaluation,
-            Retrieval-Pipelines über Ihre eigenen Dokumente (RAG), Integration
+            Retrieval-Pipelines über interne Dokumente (RAG), Integration
             in Bestandssysteme, Sicherheit und Zugriffskontrolle, Monitoring
             und Betriebsführung.
           </p>
           <p>
             Im Zentrum stehen heute Agenten: KI, die einen Geschäftsprozess
             Schritt für Schritt ausführt, statt nur Fragen zu beantworten.
-            Damit ein Agent zuverlässig arbeitet, braucht er Ihr Prozesswissen
+            Damit ein Agent zuverlässig arbeitet, braucht er das Prozesswissen
             in fester Form: als Skills, die Abläufe, Regeln und Werkzeuge
             beschreiben, und als Workflows, die festlegen, wo ein Mensch
-            entscheidet. Genau das bauen wir, und es gehört danach Ihnen.
+            entscheidet. Genau das bauen wir, und es bleibt im Unternehmen.
           </p>
           <p>
             Der Unterschied zur klassischen „KI-Beratung": Wir liefern kein
-            Folienkonzept, sondern ein arbeitendes System in Ihren Prozessen.
+            Folienkonzept, sondern ein arbeitendes System in den Prozessen.
             Der Unterschied zum Chatbot-Baukasten: Maßgeschneiderte Architektur
             statt Generik — mit klaren Grenzen, gemessener Qualität und
             beherrschbaren Kosten.
@@ -169,17 +169,17 @@ const faqs = [
           <article class="bento-cell">
             <span class="bento-kicker">01</span>
             <h3>Agenten für Geschäftsprozesse</h3>
-            <p>KI-Agenten, optimiert für Ihre Abläufe: Eingangsdokumente prüfen, Anfragen vorqualifizieren, Daten zwischen Systemen abgleichen. Mit Ihren Regeln und Freigaben, jeder Schritt protokolliert, ein Mensch an den entscheidenden Stellen.</p>
+            <p>KI-Agenten, optimiert für reale Abläufe: Eingangsdokumente prüfen, Anfragen vorqualifizieren, Daten zwischen Systemen abgleichen. Mit festen Regeln und Freigaben, jeder Schritt protokolliert, ein Mensch an den entscheidenden Stellen.</p>
           </article>
           <article class="bento-cell">
             <span class="bento-kicker">02</span>
             <h3>Eigene Skills &amp; Workflows</h3>
-            <p>Ihr Prozesswissen als versionierte Skills im offenen SKILL.md-Format. Sie besitzen sie, sie laufen mit verschiedenen Agenten und Modellen, und sie werden mit jedem Einsatz besser.</p>
+            <p>Prozesswissen als versionierte Skills im offenen SKILL.md-Format. Sie bleiben im Unternehmen, laufen mit verschiedenen Agenten und Modellen und werden mit jedem Einsatz besser.</p>
           </article>
           <article class="bento-cell">
             <span class="bento-kicker">03</span>
             <h3><a href="/on-premise-ki/">Sichere, lokale KI</a></h3>
-            <p>Open-Weight-Modelle (Qwen, DeepSeek, GLM, Llama) auf Ihrer Hardware. DSGVO-konform, ohne Cloud-Zwang, ohne Abrechnung pro Token. Ihre Daten verlassen das Haus nicht.</p>
+            <p>Open-Weight-Modelle (Qwen, DeepSeek, GLM, Llama) auf eigener Hardware. DSGVO-konform, ohne Cloud-Zwang, ohne Abrechnung pro Token. Die Daten verlassen das Haus nicht.</p>
           </article>
           <article class="bento-cell">
             <span class="bento-kicker">04</span>
@@ -188,7 +188,7 @@ const faqs = [
           </article>
           <article class="bento-cell">
             <span class="bento-kicker">05</span>
-            <h3>Integration in Ihre Systeme</h3>
+            <h3>Integration in bestehende Systeme</h3>
             <p>Anbindung an ERP, DMS, Intranet oder Ticketsystem über definierte Schnittstellen. Mit Zugriffskontrolle, Evaluation und Kostenkontrolle ab Tag eins.</p>
           </article>
           <article class="bento-cell">
@@ -206,7 +206,7 @@ const faqs = [
         <header class="section-head reveal">
           <h2 class="section-title">Technologie</h2>
           <p class="section-sub">
-            Bewährte Bausteine, modellagnostisch aufgestellt — Sie werden nicht
+            Bewährte Bausteine, modellagnostisch aufgestellt — ohne Bindung
             an einen Anbieter gebunden.
           </p>
         </header>
@@ -234,7 +234,7 @@ const faqs = [
         </div>
         <p class="aie-more reveal">
           Offen ist auch, was <em>nicht</em> passt: Wenn KI nicht das richtige
-          Werkzeug für Ihr Problem ist, sagen wir das im Erstgespräch.
+          Werkzeug für das Problem ist, sagen wir das im Erstgespräch.
         </p>
       </div>
     </section>
@@ -294,7 +294,7 @@ const faqs = [
           <h2>Bereit für ein Erstgespräch?</h2>
           <p>
             30 Minuten, unverbindlich, mit ehrlicher Einschätzung —
-            ob KI Engineering für Ihren Fall das richtige Werkzeug ist.
+            ob KI Engineering für den konkreten Fall das richtige Werkzeug ist.
           </p>
           <div class="hero-actions">
             <a href="/#contact" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
