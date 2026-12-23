@@ -1,12 +1,84 @@
 ---
-// LoL — Leaderboard der Leaderboards. Data from src/data/lol.json,
-// kept fresh by the daily lol-update agent run.
-import lol from '@data/lol';
+// Benchmarks — Kuratierte Übersicht der relevanten Agentic-AI-Benchmarks
+// statt statischer Modell-Listings. Jede Zeile verlinkt direkt auf das
+// offizielle Live-Leaderboard (keine veralteten Einzel-Scores im Repo).
+interface Benchmark {
+  name: string;
+  category: string;
+  measures: string;
+  why: string;
+  source: string;
+  url: string;
+}
 
-const [main, ...rest] = lol.boards;
+const benchmarks: Benchmark[] = [
+  {
+    name: 'SWE-bench Verified',
+    category: 'Coding-Agenten',
+    measures: 'Echte GitHub-Issues in Python-Repositories lösen und Tests bestehen.',
+    why: 'Praxisnah für Software-Wartung, Bugfixes und Refactoring.',
+    source: 'swebench.com',
+    url: 'https://www.swebench.com/',
+  },
+  {
+    name: 'Terminal-Bench',
+    category: 'CLI & DevOps',
+    measures: 'Mehrstufige Aufgaben in isolierten Linux-Terminals (Admin, Build, Debugging).',
+    why: 'Zeigt, wie robust ein Agent mit echten Werkzeugen umgeht.',
+    source: 'tbench.ai',
+    url: 'https://www.tbench.ai/',
+  },
+  {
+    name: 'τ²-bench',
+    category: 'Tool-Use & Regeln',
+    measures: 'Mehrstufige Geschäftsabläufe mit API-Aufrufen und strikter Policy-Treue.',
+    why: 'Direkt übertragbar auf Support-, Buchungs- und Freigabe-Workflows.',
+    source: 'taubench.com',
+    url: 'https://taubench.com/',
+  },
+  {
+    name: 'OSWorld',
+    category: 'Computer Use (GUI)',
+    measures: 'Offene Desktop-Aufgaben in Browser, Office, VS Code und Systemprogrammen.',
+    why: 'Relevant, wo keine API existiert und der Agent Oberflächen bedient.',
+    source: 'os-world.github.io',
+    url: 'https://os-world.github.io/',
+  },
+  {
+    name: 'MTEB',
+    category: 'RAG & Embeddings',
+    measures: 'Retrieval-, Ranking- und Klassifikationsqualität über Texte und Sprachen.',
+    why: 'Entscheidet, ob interne Dokumente zuverlässig gefunden werden.',
+    source: 'MTEB Leaderboard',
+    url: 'https://huggingface.co/spaces/mteb/leaderboard',
+  },
+  {
+    name: 'AA Intelligence Index',
+    category: 'Modellleistung & Kosten',
+    measures: 'Kombinierter Vergleich aus Intelligenz, Ausgabepreis und Tempo.',
+    why: 'Schnelle Vorselektion zwischen Cloud- und Open-Weight-Modellen.',
+    source: 'artificialanalysis.ai',
+    url: 'https://artificialanalysis.ai/',
+  },
+  {
+    name: 'Speech-to-Text (WER)',
+    category: 'Transkription',
+    measures: 'Wortfehlerrate für Telefonate, Diktate und Besprechungen.',
+    why: 'Wichtig für lokale Voice-Workflows ohne Cloud-Upload.',
+    source: 'artificialanalysis.ai',
+    url: 'https://artificialanalysis.ai/speech-to-text',
+  },
+  {
+    name: 'Text-to-Speech (Arena)',
+    category: 'Sprachausgabe',
+    measures: 'Natürlichkeit und Verständlichkeit im Blindvergleich (Elo).',
+    why: 'Grundlage für Telefonassistenz und gesprochene Agenten-Antworten.',
+    source: 'artificialanalysis.ai',
+    url: 'https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice',
+  },
+];
 
-// Diagonal "open" arrow (same glyph as /apps/)
-const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5L11.5 4.5"/><path d="M5.5 4.5h6v6"/></svg>';
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5"/><path d="M5.5 4.5h6v6"/></svg>';
 ---
 
 <section id="lol">
@@ -23,88 +95,91 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
             <path d="M8 4v3.5a4 4 0 0 0 8 0V4"/>
           </svg>
         </span>
-        Das Leaderboard der Leaderboards.
+        Welche Benchmarks wirklich zählen.
       </h2>
       <p class="section-sub">
-        Modelle sind austauschbar. Was zählt, ist zu wissen,
-        welches Board die Wahrheit misst.
+        Einzelne Modell-Rankings altern in Tagen. Entscheidend ist,
+        welcher Benchmark die reale Aufgabe im Workflow misst.
       </p>
       <p class="section-sub-note">
-        Die Top-Modelle jeder Kategorie (Intelligenz, Terminal-Agents,
-        Decision-Modelle, Speech-to-Text) aus den Boards, die wir selbst
-        für Modellwahl und Architekturempfehlungen heranziehen.
+        Statt statischer Modelllisten verlinkt diese Übersicht direkt auf die
+        offiziellen Live-Leaderboards für Agentic AI, Tool-Use, RAG und Sprache.
       </p>
     </header>
 
     <div class="table-scroll reveal">
       <div class="table-scroll-inner">
-        <table class="models-table">
+        <table class="models-table bench-table">
           <thead>
             <tr>
-              <th scope="col" class="num">#</th>
-              <th scope="col">Modell</th>
-              <th scope="col" class="num">
-                <span class="th-label">{main.label}</span>
-                <span class="th-unit">{main.metric}</span>
-              </th>
+              <th scope="col">Benchmark</th>
+              <th scope="col">Bereich</th>
+              <th scope="col">Was gemessen wird</th>
+              <th scope="col">Live-Board</th>
             </tr>
           </thead>
           <tbody>
-            {main.top.map((m, i) => (
+            {benchmarks.map((b) => (
               <tr>
-                <td class="num lol-rank">{i + 1}</td>
                 <td>
-                  {m.icon && <img class="lol-picon" src={`/logos/providers/${m.icon}.svg`} alt="" width="14" height="14" loading="lazy" />}
-                  <span class="model-name">{m.name}</span><span class="model-creator">{m.org}</span>
-                  {m.open === true && <span class="lol-open-tag" title="Open Weights">open</span>}
+                  <span class="model-name">{b.name}</span>
+                  <span class="bench-why">{b.why}</span>
                 </td>
-                <td class="num idx">{m.score}</td>
+                <td><span class="bench-cat">{b.category}</span></td>
+                <td class="bench-desc">{b.measures}</td>
+                <td>
+                  <a class="lol-board-link bench-link" href={b.url} target="_blank" rel="noopener" aria-label={`${b.name}: ${b.source} öffnen`}>
+                    <span class="lol-board-src-name">{b.source}</span>
+                    <span class="lol-board-arrow" set:html={arrow} />
+                  </a>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
     </div>
-    <p class="lol-main-src reveal">
-      Quelle: <a href={main.sourceUrl} target="_blank" rel="noopener">{main.source}</a>
-    </p>
 
-    <div class="lol-grid">
-      {rest.map((b) => (
-        <article class="lol-board reveal">
-          <header class="lol-board-head">
-            <div>
-              <h3 class="lol-board-title">{b.label}</h3>
-              <p class="lol-board-metric">{b.metric}</p>
-            </div>
-            <a class="lol-board-link" href={b.sourceUrl} target="_blank" rel="noopener" aria-label={`${b.label}: ${b.source} öffnen`}>
-              <span class="lol-board-src-name">{b.source}</span>
-              <span class="lol-board-arrow" set:html={arrow} />
-            </a>
-          </header>
-          <table class="lol-table">
-            <tbody>
-              {b.top.map((m, i) => (
-                <tr>
-                  <td class="num lol-rank">{i + 1}</td>
-                  <td>
-                    {m.icon && <img class="lol-picon" src={`/logos/providers/${m.icon}.svg`} alt="" width="14" height="14" loading="lazy" />}
-                    <span class="model-name">{m.name}</span>
-                    <span class="model-creator">{m.org}</span>
-                    {m.open === true && <span class="lol-open-tag" title="Open Weights">open</span>}
-                    {m.note && <span class="lol-note">{m.note}</span>}
-                  </td>
-                  <td class="num lol-score">{m.score}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </article>
-      ))}
-    </div>
-
-    <p class="table-source reveal">
-      Stand: {lol.updated} · Täglich aktualisiert · <a href="/lol/">Alle Boards im Detail →</a>
+    <p class="bench-takeaway reveal">
+      <strong>Praxis-Regel:</strong> Öffentliche Benchmarks sortieren die
+      Kandidaten vor. Über den Produktiveinsatz entscheidet ein eigener Eval an
+      echten Dokumenten und Prozessen des Unternehmens — gemessen an
+      Fehlerrate, Latenz und Kosten pro Aufgabe.
     </p>
   </div>
 </section>
+
+<style>
+  .bench-table td { vertical-align: top; }
+  .bench-why {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+  .bench-cat {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--red-bright);
+    white-space: nowrap;
+  }
+  .bench-desc {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text);
+    max-width: 42ch;
+  }
+  .bench-link { white-space: nowrap; }
+  .bench-takeaway {
+    margin: 22px 0 0;
+    padding: 16px 20px;
+    border-left: 2px solid var(--red);
+    background: var(--surface);
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .bench-takeaway strong { color: var(--text-bright); }
+</style>
