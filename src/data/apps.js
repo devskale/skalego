@@ -4,7 +4,10 @@
 // Order = display order: the two most mature tools first.
 //
 // `page` (optional) = eigene Landing-Page unter /apps/<slug>/ —
-// SEO-Content für Apps, deren Tool-URL selbst nur eine dünne JS-App ist.
+// SEO-Content für Apps, deren Tool-URL selbst nur eine dünne JS-App ist
+// oder (throway) keine deutsche Beschreibung hat.
+// `page.kicker`, `page.ctaNote`, `page.links` sind optional; die Defaults im
+// Template gelten für Apps ohne Server-Upload.
 
 export const apps = [
   {
@@ -22,6 +25,34 @@ export const apps = [
     alt: 'Screenshot: throway',
     short: 'Datei hochladen, kurze URL, läuft automatisch ab',
     desc: 'Wegwerf-Dateispeicher für Agenten und Programme. Datei hochladen, kurze URL bekommen, alles läuft nach 4 Stunden automatisch ab.',
+    page: {
+      slug: 'throway',
+      title: 'Datei hochladen ohne Anmeldung, Link teilen | throway',
+      h1: 'throway: Datei hochladen, Link teilen, läuft automatisch ab',
+      intro: 'Dateien ohne Anmeldung hochladen und als kurze URL teilen, im Browser oder per curl. Standardmäßig wird jede Datei nach 4 Stunden automatisch gelöscht.',
+      kicker: 'App · Kostenlos · Ohne Anmeldung',
+      ctaNote: 'Kein Konto nötig. Datei hochladen, Link kopieren, fertig.',
+      features: [
+        { name: 'Kurze URL', desc: 'Eine Datei hochladen und sofort einen Link zum Teilen erhalten.' },
+        { name: 'Läuft automatisch ab', desc: 'Dateien verschwinden nach 4 Stunden, Ordner 7 Tage nach der letzten Änderung.' },
+        { name: 'Mehrere Dateien', desc: 'Mehrere Dateien als Bundle unter einem Link oder als Ordner zum Weiterbearbeiten.' },
+        { name: 'Für Skripte & KI-Agenten', desc: 'Upload mit einem curl-Aufruf, ohne API-Key. Antworten als JSON.' },
+      ],
+      links: [
+        { href: '/throway/help/files', label: 'Dateien hochladen' },
+        { href: '/throway/help/bundles', label: 'Bundles' },
+        { href: '/throway/help/dirs', label: 'Ordner' },
+        { href: '/throway/help/markdown', label: 'Markdown-Seiten' },
+        { href: '/throway/help/limits', label: 'Limits & Laufzeiten' },
+        { href: '/throway/write_for_agents', label: 'Guide für KI-Agenten' },
+      ],
+      faqs: [
+        { q: 'Wie lange bleibt eine Datei gespeichert?', a: 'Standardmäßig 4 Stunden, danach wird sie automatisch gelöscht. Ist der Speicher voll, werden die ältesten Dateien früher entfernt. Mit einem kostenlosen Konto sind bis zu 14 Tage möglich.' },
+        { q: 'Wie groß darf eine Datei sein?', a: 'Bis zu 5 MB pro Datei. Für einzelne Audiodateien gilt eine Grenze von 64 MB.' },
+        { q: 'Wer kann die Dateien sehen?', a: 'Jeder, der den Link kennt. Uploads sind standardmäßig nicht gelistet, können über den Link aber auch bearbeitet oder gelöscht werden. Für vertrauliche Daten ist throway nicht geeignet.' },
+        { q: 'Ist throway kostenlos?', a: 'Ja, kostenlos und ohne Anmeldung nutzbar. Ein Projekt von skale.dev.' },
+      ],
+    },
   },
   {
     name: 'PDF Annotator',

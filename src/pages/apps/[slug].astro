@@ -64,7 +64,7 @@ const jsonld = {
       <a href="/apps/" class="apps-back">← Apps &amp; Tools</a>
 
       <header class="app-page-head">
-        <span class="app-page-kicker">App · Kostenlos · Ohne Upload</span>
+        <span class="app-page-kicker">{page.kicker ?? 'App · Kostenlos · Ohne Upload'}</span>
         <h1>{page.h1}</h1>
         <p class="app-page-intro">{page.intro}</p>
         <a href={toolUrl} class="btn btn-primary app-page-cta">{app.name} öffnen →</a>
@@ -84,6 +84,15 @@ const jsonld = {
         </div>
       </section>
 
+      {page.links && (
+        <section class="app-page-links">
+          <h2>Dokumentation (englisch)</h2>
+          <ul>
+            {page.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </section>
+      )}
+
       <section class="app-page-faq">
         <h2>Häufige Fragen</h2>
         {page.faqs.map((f) => (
@@ -96,7 +105,7 @@ const jsonld = {
 
       <section class="app-page-cta-final">
         <h2>{app.name} verwenden</h2>
-        <p>Kein Konto, kein Upload, keine Warteschleife.</p>
+        <p>{page.ctaNote ?? 'Kein Konto, kein Upload, keine Warteschleife.'}</p>
         <a href={toolUrl} class="btn btn-primary btn-lg">{app.name} öffnen →</a>
       </section>
     </div>
@@ -145,7 +154,14 @@ const jsonld = {
   .app-page-shot { margin-bottom: 8px; }
 
   .app-page-features { padding: 44px 0 8px; }
+  .app-page-links { padding: 36px 0 8px; }
+  .app-page-links ul {
+    display: flex; flex-wrap: wrap; gap: 10px 24px;
+    list-style: none; margin: 0; padding: 0;
+  }
+  .app-page-links a { color: var(--red-bright); }
   .app-page-features h2,
+  .app-page-links h2,
   .app-page-faq h2 {
     font-family: var(--display);
     font-size: 1.5rem;
