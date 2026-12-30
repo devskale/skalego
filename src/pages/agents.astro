@@ -90,7 +90,7 @@ get_api_key("openai")</code></pre>
               <button class="copy-btn" type="button" aria-label="Code in Zwischenablage kopieren"><Fragment set:html={clipIcon} /></button>
             </div>
             <pre><code><span class="c"># Upload, Antwort ist die Kurz-URL</span>
-curl -sT file.pdf "https://skale.dev/throway/?name=file.pdf"
+curl -s --data-binary @file.pdf "https://skale.dev/throway/?name=file.pdf"
 
 <span class="c"># Vollständige Doku als Text direkt am Endpoint</span>
 curl -s https://skale.dev/throway/</code></pre>
