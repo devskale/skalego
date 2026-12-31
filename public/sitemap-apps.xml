@@ -3,4 +3,26 @@
   <url><loc>https://skale.dev/pdf-editor/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://skale.dev/chopdok</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://skale.dev/throway/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://skale.dev/throway/help</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://skale.dev/throway/help/overview</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/files</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/bundles</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/dirs</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/markdown</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/view</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/edit</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/delete</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/limits</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/account</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/contract</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/errors</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/pics</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/videos</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/audio</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/retention</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/comments</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/rendering</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/safebrowsing</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/help/moderation</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://skale.dev/throway/write_for_agents</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
