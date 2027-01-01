@@ -1,6 +1,6 @@
 ---
-title: "LLM selbst hosten: On-Premise-Guide für Unternehmen — Hardware, Kosten, Tools"
-description: "On-Premise-LLM selbst hosten mit Llama, Qwen & DeepSeek: VRAM-Bedarf und GPU-Kosten im Überblick, Schritt-für-Schritt-Setup mit Ollama & vLLM, Datenschutz-Vorteile und ehrliche Grenzen."
+title: "LLM selbst hosten: Hardware, Kosten und Tools"
+description: "LLM selbst hosten mit Llama, Qwen und DeepSeek: VRAM-Bedarf, GPU-Kosten, Setup mit Ollama und vLLM, Datenschutz und ehrliche Grenzen."
 date: 2026-09-19
 updatedDate: 2026-12-15
 author: johann

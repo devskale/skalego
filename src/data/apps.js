@@ -101,7 +101,7 @@ export const apps = [
     desc: 'PDF-Seiten aufteilen, extrahieren und neu anordnen. Kostenlos, werbefrei, ohne Datenerfassung.',
     page: {
       slug: 'chopdok',
-      title: 'PDF zusammenfügen, teilen & sortieren – kostenlos im Browser | ChopDok',
+      title: 'PDF zusammenfügen, teilen, sortieren: kostenlos | ChopDok',
       h1: 'ChopDok: PDFs zusammenfügen, teilen und Seiten neu ordnen',
       intro: 'PDFs und Bilder zusammenfügen, Seiten trennen, neu sortieren und als neues PDF exportieren, alles lokal im Browser. Kostenlos, werbefrei, ohne Datenerfassung.',
       features: [

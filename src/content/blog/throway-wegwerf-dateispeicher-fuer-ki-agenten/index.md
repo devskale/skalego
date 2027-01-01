@@ -1,6 +1,6 @@
 ---
-title: "throway: Warum ich einen Wegwerf-Dateispeicher für KI-Agenten gebaut habe"
-description: "Datei hochladen, kurze URL bekommen, nach 4 Stunden wieder weg. Wie throway ohne Datenbank und ohne Framework auf Python-stdlib gewachsen ist — mit 629 Tests, ETag-Schutz und einer API, die sich selbst erklärt."
+title: "throway: Wegwerf-Dateispeicher für KI-Agenten"
+description: "Datei hochladen, kurze URL bekommen, nach 4 Stunden weg. Wie throway ohne Datenbank und Framework entstand, mit 629 Tests und ETag-Schutz."
 date: 2026-12-31
 author: johann
 tags: [throway, ki-agenten, python, self-hosting, open-source]
