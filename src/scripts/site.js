@@ -111,6 +111,7 @@ function initScrollSpy() {
     (entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) setActive(e.target.id);
+        else if (e.target.id === current) setActive(''); // left it: most sections have no nav link
       });
     },
     { rootMargin: '-50% 0px -50% 0px', threshold: 0 }

@@ -506,7 +506,7 @@ section.band { background: var(--bg-alt); }
 /* keep anchored sections clear of the fixed nav when jumping via #hash */
 section[id] { scroll-margin-top: 16px; }
 #hero { scroll-margin-top: 0; }
-section#clients { padding: 56px 0 64px; }
+section#clients { padding: 36px 0 48px; }
 
 /* numbered, split section heads: big statement left, explanation right */
 body { counter-reset: sec; }

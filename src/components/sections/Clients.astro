@@ -38,8 +38,8 @@ const logos = [
   .logos a { display: block; line-height: 0; }
   .logos a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 2px; }
   .logos .belt-logo { height: 42px; opacity: 0.85; }
+  @media (max-width: 1000px) { .logos { justify-content: center; } }
   @media (max-width: 760px) {
-    .logos { justify-content: center; }
     .logos .belt-logo { height: 32px; }
   }
 </style>

@@ -1,13 +1,13 @@
 ---
-// Apps — the other self-serve tools (throway has its own section).
+// Apps — the other self-serve tools (throway and Firmenindex have their own spots).
 // Data (names, links, shots, copy) comes from src/data/apps.js,
 // shared with /apps/ and its JSON-LD.
 import { apps, appUrl } from '@data/apps.js';
 import BrowserFrame from '@components/BrowserFrame.astro';
-const shown = apps.filter((a) => a.name !== 'throway');
+const shown = apps.filter((a) => !['throway', 'Firmenindex Österreich'].includes(a.name));
 ---
 
-<section id="apps" class="band">
+<section id="apps">
   <div class="container">
     <h2 class="section-title reveal">Apps zum Ausprobieren.</h2>
 
@@ -26,6 +26,6 @@ const shown = apps.filter((a) => a.name !== 'throway');
 </section>
 
 <style>
-  .apps-grid { margin-top: 48px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .apps-grid { margin-top: 48px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 860px) { .apps-grid { grid-template-columns: 1fr; } }
 </style>

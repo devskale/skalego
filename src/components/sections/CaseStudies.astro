@@ -1,37 +1,50 @@
 ---
-// Case studies: two concrete implementation examples.
+// Use cases: real products in production, each with a live link and a real screenshot.
+import BrowserFrame from '@components/BrowserFrame.astro';
 const cases = [
   {
-    title: 'Rechnungen werden zu Daten',
-    body: 'Mehrseitige Scans rein, strukturierte Daten raus. Kein Beleg verlässt das Haus.',
-    tech: 'Qwen 3.6 35B, lokal betrieben',
+    name: 'Firmenindex',
+    text: 'Über 330.000 Firmen in Echtzeit. Auch für Agenten.',
+    href: '/firmenindex/', url: 'https://skale.dev/firmenindex/', cta: 'Firma suchen',
+    shot: '/logos/screenshot-firmenindex.png', alt: 'Firmenindex: Beteiligungen einer Firma als Graph',
   },
   {
-    title: 'Lesen, wo OCR versagt',
-    body: 'Formulare, Handschrift und alte Akten, auch in schlechter Qualität.',
-    tech: 'Multimodale Analyse mit Handschrifterkennung',
+    name: 'klark.one',
+    text: 'KI-gestütztes Vergabeaudit. Sicher auf eigener Hardware.',
+    href: 'https://klark.one/', url: 'https://klark.one/', cta: 'klark.one ansehen',
+    shot: '/logos/screenshot-klark.png', alt: 'klark.one: KI-Empfehlung zu einem Prüfkriterium mit Begründung und Beleg',
   },
 ];
 ---
 
-<section id="case-study" class="refs">
+<section id="beispiele">
   <div class="container">
-    <h2 class="section-title reveal">Umgesetzt.</h2>
-    <div class="case-grid">
-      {cases.map((c) => (
-        <article class="case-card reveal">
-          <h3>{c.title}</h3>
-          <p>{c.body}</p>
-          <p class="case-model">{c.tech}</p>
-        </article>
-      ))}
+    <h2 class="section-title reveal">Use Cases.</h2>
+    <div class="cases">
+      {cases.map((c) => {
+        const ext = c.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
+        return (
+          <article class="case reveal">
+            <a href={c.href} {...ext} class="case__shot" tabindex="-1" aria-hidden="true">
+              <BrowserFrame src={c.shot} alt={c.alt} url={c.url} />
+            </a>
+            <h3>{c.name}</h3>
+            <p>{c.text}</p>
+            <a href={c.href} {...ext} class="btn btn-outline">{c.cta}</a>
+          </article>
+        );
+      })}
     </div>
   </div>
 </section>
 
 <style>
-  .case-grid { margin-top: 48px; }
-  .case-card h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
-  .case-card p { font-size: 1rem; }
-  .case-card .case-model { margin-bottom: 0; font-family: var(--mono); font-size: 0.8rem; color: var(--text-dim); }
+  .cases { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; }
+  .case__shot { display: block; text-decoration: none; }
+  .case h3 {
+    margin-top: 28px; font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: var(--text-bright);
+  }
+  .case p { margin: 8px 0 20px; font-size: 1.05rem; line-height: 1.6; color: var(--text-dim); max-width: 44ch; }
+  @media (max-width: 760px) { .cases { grid-template-columns: minmax(0, 1fr); } }
 </style>

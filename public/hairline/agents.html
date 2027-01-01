@@ -48,6 +48,12 @@
   #error { margin: 12px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
   /* skale.dev brand: the bright edge and the active dot carry the signal red */
   :root { --hairline-hi: #ff5a4d; }
+  /* ?bare=1: the figure alone, for embedding as a hero visual */
+  :root[data-bare] { color-scheme: dark; --ground: transparent; } /* same scheme as the host page, or the frame turns opaque */
+  [data-bare] body { padding: 0; min-height: 0; overflow: hidden; }
+  [data-bare] main { max-width: none; }
+  [data-bare] .plate { border: 0; border-radius: 0; }
+  [data-bare] :is(.tag, .controls, #means, #rules) { display: none; }
 </style>
 </head>
 <body>
@@ -666,6 +672,7 @@ var HL = (() => {
   /* ?theme=light or ?theme=dark wins over the system's, as pressing the switch does */
   if (["light", "dark"].includes(params.get("theme"))) root.dataset.theme = params.get("theme");
   label();
+  if (params.get("bare") === "1") root.dataset.bare = "";
 
   /* ?intensity=0 sets the slider before the figure mounts, for a look at either end */
   const i = (params.get("intensity") || "").trim();
@@ -723,6 +730,23 @@ var HL = (() => {
         pointerType: "mouse", pointerId: 1, bubbles: true,
         clientX: r.left + (p[0] / 400) * r.width, clientY: r.top + (p[1] / 320) * r.height,
       }));
+    }
+
+    /* bare: agents take turns until a real pointer arrives; still under reduced motion */
+    if (params.get("bare") === "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const turns = [[200, 166], [118, 166], [200, 225], [282, 166], [200, 107]];
+      let k = 0;
+      const step = () => {
+        if (document.hidden) return;
+        const r = stage.getBoundingClientRect(), [x, y] = turns[k++ % turns.length];
+        stage.dispatchEvent(new PointerEvent("pointermove", {
+          pointerType: "mouse", pointerId: 1, bubbles: true,
+          clientX: r.left + (x / 400) * r.width, clientY: r.top + (y / 320) * r.height,
+        }));
+      };
+      const timer = setInterval(step, 1900);
+      setTimeout(step, 500);
+      stage.addEventListener("pointermove", (e) => { if (e.isTrusted) clearInterval(timer); });
     }
   };
 })();
