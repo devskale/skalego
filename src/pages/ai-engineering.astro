@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { apps } from '@data/apps.js';
+import { apps, appUrl } from '@data/apps.js';
 
 // AI-Engineering-Landingpage (2026-09-19): Keyword-Fokus "AI Engineering" /
 // "KI-Entwicklung" — GSC 90d zeigte "artificial intelligence consulting" auf
@@ -273,7 +273,7 @@ const faqs = [
           {apps.map((a) => (
             <article class="bento-cell">
               <span class="bento-kicker">Tool</span>
-              <h3><a href={a.href}>{a.name}</a></h3>
+              <h3><a href={appUrl(a)}>{a.name}</a></h3>
               <p>{a.short}.</p>
             </article>
           ))}

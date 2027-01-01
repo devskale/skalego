@@ -72,6 +72,20 @@ const jsonld = {
 
         <BrowserFrame src={app.shot} alt={app.alt} url={toolUrl} loading="eager" class="app-page-shot" />
 
+      {page.steps && (
+        <section class="app-page-features">
+          <h2>So funktioniert es</h2>
+          <ol class="app-page-grid">
+            {page.steps.map((s, i) => (
+              <li class="app-feature">
+                <h3>{i + 1}. {s.name}</h3>
+                <p>{s.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       <section class="app-page-features">
         <h2>Was es kann</h2>
         <div class="app-page-grid">
@@ -179,6 +193,7 @@ const jsonld = {
     border-radius: var(--radius);
     overflow: hidden;
   }
+  ol.app-page-grid { list-style: none; margin: 0; padding: 0; }
   .app-feature {
     background: var(--bg);
     padding: 22px 20px;

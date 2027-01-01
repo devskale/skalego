@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import BrowserFrame from '@components/BrowserFrame.astro';
-import { apps } from '@data/apps.js';
+import { apps, appUrl } from '@data/apps.js';
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -29,7 +29,7 @@ const jsonld = {
             name: a.name,
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'Web',
-            url: new URL(a.href, 'https://skale.dev/').toString(),
+            url: new URL(appUrl(a), 'https://skale.dev/').toString(),
             description: a.desc,
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
             publisher: { '@id': 'https://skale.dev/#organization' },
@@ -40,7 +40,7 @@ const jsonld = {
   ],
 };
 
-const title = 'Apps & Tools: Firmenindex, PDF-Editor & mehr – skale.dev';
+const title = 'Apps & Tools: Firmenindex, PDF Annotator & mehr – skale.dev';
 const description = 'Firmenindex Österreich (über 330.000 Firmen), throway, PDF Annotator, ChopDok — kostenlose Web-Tools von skale.dev, direkt im Browser.';
 
 // Diagonal "open" arrow shown next to each card title
@@ -63,7 +63,7 @@ const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 
       <div class="app-grid">
         {apps.map((a) => (
-          <a href={a.page ? `/apps/${a.page.slug}/` : a.href} class="app-card">
+          <a href={appUrl(a)} class="app-card">
             <BrowserFrame bare compact src={a.shot} alt={a.alt} url={`https://skale.dev${a.href}`} class="app-shot" />
             <div class="app-body">
               <div class="app-name-row">

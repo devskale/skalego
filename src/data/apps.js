@@ -7,7 +7,7 @@
 // SEO-Content für Apps, deren Tool-URL selbst nur eine dünne JS-App ist
 // oder (throway) keine deutsche Beschreibung hat.
 // `page.kicker`, `page.ctaNote`, `page.links` sind optional; die Defaults im
-// Template gelten für Apps ohne Server-Upload.
+// Template gelten für Apps ohne Server-Upload. `page.steps` (optional) = Kurzanleitung.
 
 export const apps = [
   {
@@ -65,23 +65,30 @@ export const apps = [
     href: '/pdf-editor/',
     shot: '/logos/screenshot-pdfeditor.png',
     alt: 'Screenshot: PDF Annotator',
-    short: 'Annotieren und bearbeiten, komplett im Browser',
-    desc: 'PDF-Dokumente direkt im Browser annotieren und bearbeiten. Komplett client-seitig, ohne Server-Upload.',
+    short: 'Text und Anmerkungen ins PDF setzen, ohne Upload',
+    desc: 'Online PDF Annotator: Textfelder ins PDF setzen, z. B. „Bezahlt am 15.1.“ auf eine Rechnung, und als neue Datei speichern. Ohne Server-Upload.',
     page: {
       slug: 'pdf-annotator',
-      title: 'PDF Annotator online – kostenlos, im Browser, ohne Upload | skale.dev',
-      h1: 'PDF Annotator online: PDFs kostenlos im Browser annotieren',
-      intro: 'Text, Markierungen und Zeichnungen direkt ins PDF setzen, komplett lokal im Browser. Kein Upload: Dateien verlassen das Gerät nicht.',
+      title: 'PDF Annotator online: kostenlos & ohne Upload | skale.dev',
+      h1: 'PDF Annotator online: Text und Anmerkungen ins PDF setzen',
+      intro: 'Kostenloser Online PDF Annotator: Anmerkungen wie „Bezahlt am 15.1.“ direkt ins PDF schreiben und speichern. Ohne Anmeldung, die Datei bleibt auf dem Gerät.',
+      steps: [
+        { name: 'PDF öffnen', desc: 'Die Datei, z. B. rechnung.pdf, ins Browserfenster ziehen oder auswählen.' },
+        { name: 'Text platzieren', desc: '„Add text“ anklicken, dann die Stelle auf der Seite. Ein Doppelklick auf das Feld öffnet den Text zum Schreiben.' },
+        { name: 'PDF speichern', desc: '„Save PDF“ lädt eine Kopie herunter, z. B. rechnung_annotated.pdf. Das Original bleibt unverändert.' },
+      ],
       features: [
-        { name: 'Text & Notizen', desc: 'Textfelder und Notizen direkt im Dokument platzieren.' },
-        { name: 'Markieren', desc: 'Passagen hervorheben und Durchstreichungen setzen.' },
-        { name: 'Zeichnen', desc: 'Freihand-Annotationen, Formen und Signaturen.' },
-        { name: '100 % lokal', desc: 'Die Verarbeitung läuft im Browser, es gibt keinen Server-Upload.' },
+        { name: 'Textfelder frei platzieren', desc: 'Auf jeder Seite, verschiebbar und in der Größe anpassbar, z. B. „Freigegeben, 12.1.“ neben der Rechnungssumme.' },
+        { name: 'Schrift & Farben', desc: 'Schriftart, Größe von 6 bis 32, Text- und Hintergrundfarbe: etwa rote Schrift auf gelbem Feld für offene Punkte im Vertrag.' },
+        { name: 'Duplizieren & rückgängig', desc: 'Einen Vermerk wie „Entwurf“ kopieren statt neu tippen. Änderungen lassen sich zurücknehmen und wiederholen.' },
+        { name: '100 % lokal', desc: 'Öffnen, Annotieren und Speichern laufen im Browser. Ein Arbeitsvertrag oder Befund wird nicht an einen Server übertragen.' },
       ],
       faqs: [
-        { q: 'Werden meine PDF-Dateien hochgeladen?', a: 'Nein. Der PDF Annotator verarbeitet alles direkt im Browser (client-seitig). Die Datei wird nicht an einen Server übertragen und nach dem Schließen des Tabs nicht gespeichert.' },
+        { q: 'Werden PDF-Dateien hochgeladen?', a: 'Nein. Der PDF Annotator verarbeitet alles direkt im Browser. Die Datei wird nicht an einen Server übertragen und nach dem Schließen des Tabs nicht gespeichert. Deshalb vorher mit „Save PDF“ sichern.' },
         { q: 'Ist der PDF Annotator kostenlos?', a: 'Ja, kostenlos, ohne Anmeldung und werbefrei. Ein Projekt von skale.dev.' },
-        { q: 'Warum ist "ohne Upload" wichtig?', a: 'Vertrauliche Dokumente (Verträge, Befunde, Rechnungen) verlassen das Gerät nicht. Das macht das Tool DSGVO-freundlich für sensible Unterlagen.' },
+        { q: 'Lässt sich vorhandener Text im PDF ändern?', a: 'Nein. Der PDF Annotator ergänzt neue Textfelder, z. B. ein Datum oder einen Kommentar. Bestehende Absätze bleiben, wie sie sind. Ein Feld mit Hintergrundfarbe verdeckt Text nur optisch und eignet sich nicht zum Schwärzen.' },
+        { q: 'Gibt es Textmarker, Freihandzeichnen oder Unterschriften?', a: 'Derzeit nicht. Der PDF Annotator ist auf Textfelder spezialisiert, etwa für Prüfvermerke, Kommentare oder das Ausfüllen von Formularen ohne Eingabefelder.' },
+        { q: 'Wie lassen sich PDF-Seiten trennen oder zusammenfügen?', a: 'Dafür gibt es ChopDok, ebenfalls kostenlos auf skale.dev: z. B. drei Rechnungen zu einem PDF zusammenfügen oder Seite 2 löschen.' },
       ],
     },
   },
@@ -111,3 +118,6 @@ export const apps = [
     },
   },
 ];
+
+/** Canonical entry URL: the landing page if there is one, otherwise the tool itself. */
+export const appUrl = (app) => (app.page ? `/apps/${app.page.slug}/` : app.href);

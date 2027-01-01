@@ -2,7 +2,7 @@
 // Apps — the four self-serve tools, featured on the home page.
 // Data (names, links, shots, copy) comes from src/data/apps.js,
 // shared with /apps/ and its JSON-LD.
-import { apps } from '@data/apps.js';
+import { apps, appUrl } from '@data/apps.js';
 import BrowserFrame from '@components/BrowserFrame.astro';
 ---
 
@@ -15,7 +15,7 @@ import BrowserFrame from '@components/BrowserFrame.astro';
 
     <div class="apps-grid">
       {apps.map((a) => (
-        <a href={a.href} class="app-mini reveal">
+        <a href={appUrl(a)} class="app-mini reveal">
           <BrowserFrame bare compact src={a.shot} alt={a.alt} url={`https://skale.dev${a.href}`} class="app-mini-shot" />
           <span class="app-mini-body">
             <span class="app-mini-name">{a.name}</span>
