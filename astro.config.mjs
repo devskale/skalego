@@ -43,9 +43,15 @@ const isDev = process.env.NODE_ENV !== 'production';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://skale.dev',
-  integrations: [isDev ? react() : null, mdx(), sitemap(), isDev ? keystatic() : null, skillsStatic()].filter(
-    Boolean
-  ),
+  integrations: [
+    isDev ? react() : null,
+    mdx(),
+    sitemap({
+      filter: (page) => !page.endsWith('/erstgespraech/bestaetigen/'),
+    }),
+    isDev ? keystatic() : null,
+    skillsStatic(),
+  ].filter(Boolean),
   build: {
     format: 'directory',
     inlineStylesheets: 'auto',
