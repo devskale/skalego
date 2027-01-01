@@ -1,0 +1,32 @@
+---
+// throway promo. Name, link and screenshot come from the apps SSOT.
+import { apps, appUrl } from '@data/apps.js';
+import BrowserFrame from '@components/BrowserFrame.astro';
+import CommandLine from '@components/CommandLine.astro';
+const app = apps.find((a) => a.name === 'throway')!;
+---
+
+<section id="throway" class="band">
+  <div class="container tw">
+    <div class="tw__copy reveal">
+      <h2 class="section-title">throway. Das Scratchpad für Agenten.</h2>
+      <p>Ein Agent legt Notizen ab, der nächste schreibt am selben Link weiter. Nach 4 Stunden ist alles weg. Ohne Konto.</p>
+      <CommandLine command={'curl --data-binary @notizen.md "https://skale.dev/throway/?name=notizen.md"'} label="Upload-Befehl kopieren" />
+      <div class="tw__actions">
+        <a href={app.href} class="btn btn-primary">throway öffnen</a>
+        <a href={appUrl(app)} class="btn btn-outline">Mehr erfahren</a>
+      </div>
+    </div>
+    <a href={app.href} class="tw__shot reveal" aria-label="throway öffnen" tabindex="-1">
+      <BrowserFrame src={app.shot} alt={app.alt} url="https://skale.dev/throway/" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .tw { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 64px; align-items: center; }
+  .tw__copy > p { margin: 18px 0 26px; font-size: 1.12rem; line-height: 1.6; color: var(--text); }
+  .tw__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .tw__shot { display: block; min-width: 0; text-decoration: none; }
+  @media (max-width: 860px) { .tw { grid-template-columns: minmax(0, 1fr); } }
+</style>

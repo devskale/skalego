@@ -1,0 +1,32 @@
+---
+// Agent use cases, one line each. Illustrative patterns, not client projects
+// (PRODUCT.md: no fabricated client claims). Real projects: CaseStudies.astro.
+const cases = [
+  { title: 'Rechnungen prüfen', text: 'Gleicht mit der Bestellung ab, meldet nur Abweichungen.' },
+  { title: 'Anfragen beantworten', text: 'Entwirft Antwort und Angebot nach Preisliste.' },
+  { title: 'Posteingang sortieren', text: 'Erkennt Verträge und Bescheide, setzt Fristen.' },
+  { title: 'Wissen finden', text: 'Antwortet aus Handbüchern und Tickets, mit Quelle.' },
+];
+---
+
+<section id="beispiele">
+  <div class="container uc">
+    <h2 class="section-title reveal">Was Agenten erledigen.</h2>
+    <ul class="uc__list">
+      {cases.map((c) => (
+        <li class="reveal"><h3>{c.title}</h3><p>{c.text}</p></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .uc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px 64px; }
+  .uc__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 34px; }
+  .uc h3 {
+    font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: var(--text-bright);
+  }
+  .uc p { margin-top: 6px; font-size: 1.05rem; color: var(--text-dim); }
+  @media (max-width: 760px) { .uc { grid-template-columns: 1fr; } }
+</style>

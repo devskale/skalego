@@ -1,42 +1,37 @@
 ---
-// Case studies — two concrete implementation examples.
+// Case studies: two concrete implementation examples.
 const cases = [
   {
-    label: 'Rechnungserkennung',
-    title: 'Rechnungen automatisch strukturieren',
-    body: 'Mehrseitige Rechnungen werden gescannt, verstanden und in ein standardisiertes Format überführt. Vollständig lokal, ohne dass Daten das Unternehmen verlassen.',
-    tech: ['Qwen 3.6 35B (lokal)', 'Vision-Layout-Erkennung', 'Strukturierte JSON-Ausgabe', 'On-premise Infrastruktur'],
+    title: 'Rechnungen werden zu Daten',
+    body: 'Mehrseitige Scans rein, strukturierte Daten raus. Kein Beleg verlässt das Haus.',
+    tech: 'Qwen 3.6 35B, lokal betrieben',
   },
   {
-    label: 'Schwierige Dokumente',
-    title: 'Auch dort, wo OCR versagt',
-    body: 'Formulare, handschriftliche Notizen, eingescannte Akten. Die KI erkennt den Inhalt auch bei schlechter Qualität und liefert strukturierte Daten aus Chaos.',
-    tech: ['Multimodale Dokumentenanalyse', 'Handschriftenerkennung (HTR)', 'Semantische Extraktion', 'Workflow-Integration'],
+    title: 'Lesen, wo OCR versagt',
+    body: 'Formulare, Handschrift und alte Akten, auch in schlechter Qualität.',
+    tech: 'Multimodale Analyse mit Handschrifterkennung',
   },
 ];
 ---
 
-<section id="case-study">
+<section id="case-study" class="refs">
   <div class="container">
-    <header class="section-head reveal">
-      <h2 class="section-title">Projekte aus der Praxis.</h2>
-      <p class="section-sub">
-        Konkrete Probleme, konkrete Modelle. Zwei Beispiele
-        aus laufenden Implementierungen.
-      </p>
-    </header>
-
+    <h2 class="section-title reveal">Umgesetzt.</h2>
     <div class="case-grid">
       {cases.map((c) => (
         <article class="case-card reveal">
-          <div class="case-label">{c.label}</div>
           <h3>{c.title}</h3>
           <p>{c.body}</p>
-          <ul class="case-tech">
-            {c.tech.map((t) => <li>{t}</li>)}
-          </ul>
+          <p class="case-model">{c.tech}</p>
         </article>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  .case-grid { margin-top: 48px; }
+  .case-card h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
+  .case-card p { font-size: 1rem; }
+  .case-card .case-model { margin-bottom: 0; font-family: var(--mono); font-size: 0.8rem; color: var(--text-dim); }
+</style>

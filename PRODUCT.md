@@ -21,7 +21,7 @@ skale.dev is the marketing surface for an AI-engineering consultancy (DI Johann 
 
 ### What we sell (positioning, 2026-12)
 
-One line (user, 2026-12-15 evening, iterated): **Mehr schaffen mit KI Workflows —
+One line (user, 2027-01-01): **Individuelles KI Engineering.** Homepage: very little text, references, agent use cases, throway (scratchpad for agents), skale-skills and apps up front. Before that (2026-12-15 evening): **Mehr schaffen mit KI Workflows —
 KI integriert in Unternehmensprozesse, Arbeitsabläufe hocheffizient gestaltet.** Before that: „KI produktiv machen für Unternehmen“.
 Four pillars, in this order:
 

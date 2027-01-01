@@ -1,20 +1,18 @@
 ---
-// Apps — the four self-serve tools, featured on the home page.
+// Apps — the other self-serve tools (throway has its own section).
 // Data (names, links, shots, copy) comes from src/data/apps.js,
 // shared with /apps/ and its JSON-LD.
 import { apps, appUrl } from '@data/apps.js';
 import BrowserFrame from '@components/BrowserFrame.astro';
+const shown = apps.filter((a) => a.name !== 'throway');
 ---
 
-<section id="apps">
+<section id="apps" class="band">
   <div class="container">
-    <header class="section-head reveal">
-      <h2 class="section-title">Apps, die wir selbst betreiben.</h2>
-      <p class="section-sub">Webbasiert, agentisch.</p>
-    </header>
+    <h2 class="section-title reveal">Apps zum Ausprobieren.</h2>
 
     <div class="apps-grid">
-      {apps.map((a) => (
+      {shown.map((a) => (
         <a href={appUrl(a)} class="app-mini reveal">
           <BrowserFrame bare compact src={a.shot} alt={a.alt} url={`https://skale.dev${a.href}`} class="app-mini-shot" />
           <span class="app-mini-body">
@@ -26,3 +24,8 @@ import BrowserFrame from '@components/BrowserFrame.astro';
     </div>
   </div>
 </section>
+
+<style>
+  .apps-grid { margin-top: 48px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .apps-grid { grid-template-columns: 1fr; } }
+</style>

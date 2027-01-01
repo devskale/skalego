@@ -76,7 +76,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 112px; /* 32px announcement + 68px nav + breathing room */
+    scroll-padding-top: 88px; /* 68px nav + breathing room */
 }
 
 * { scrollbar-width: thin; scrollbar-color: var(--bg-alt) transparent; }
@@ -395,26 +395,10 @@ tr:hover .lol-picon { filter: none; opacity: 1; }
    Nav, hero, section scaffolding, each content section, footer.
    ============================================================ */
 
-/* ---- ANNOUNCEMENT STRIP (Vercel-style persistent slim bar) ---- */
-.announcement {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
-    height: 32px; display: flex; align-items: center; justify-content: center;
-    background: var(--bg-alt); border-bottom: 1px solid var(--border);
-    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em;
-}
-.announcement a {
-    color: var(--text-dim); text-decoration: none;
-    display: inline-flex; align-items: center; gap: 6px;
-    transition: color 0.18s var(--ease);
-}
-.announcement a:hover { color: var(--red-bright); }
-.announcement a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
-.announcement a::after { content: "→"; color: var(--red-bright); }
-
 /* ---- NAV ---- */
 /* floating pill: the bar itself is transparent, the inner row is the surface */
 #nav {
-    position: fixed; top: 32px; left: 0; right: 0; z-index: 1000;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
     padding: 12px 16px 0; pointer-events: none;
 }
 .nav-inner {
@@ -461,7 +445,7 @@ tr:hover .lol-picon { filter: none; opacity: 1; }
     position: relative; min-height: 78vh;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
-    padding: 148px 24px 96px;
+    padding: 132px 24px 96px;
 }
 .hero-glow {
     position: absolute; inset: 0; z-index: 0; pointer-events: none;
@@ -519,8 +503,8 @@ section { padding: 112px 0; position: relative; }
 /* rhythm: a hairline opens every section after the hero; .band tints alternate ones */
 section:not(#hero) { border-top: 1px solid var(--border); }
 section.band { background: var(--bg-alt); }
-/* keep anchored sections clear of the fixed nav + announcement when jumping via #hash */
-section[id] { scroll-margin-top: 122px; }
+/* keep anchored sections clear of the fixed nav when jumping via #hash */
+section[id] { scroll-margin-top: 16px; }
 #hero { scroll-margin-top: 0; }
 section#clients { padding: 56px 0 64px; }
 
@@ -893,7 +877,7 @@ body { counter-reset: sec; }
         backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
         padding: 14px 22px 22px; border: 1px solid var(--border-strong); border-radius: 22px;
         pointer-events: auto;
-        max-height: calc(100dvh - 132px); overflow-y: auto; flex-wrap: nowrap;
+        max-height: calc(100dvh - 100px); overflow-y: auto; flex-wrap: nowrap;
     }
     .nav-links.open { display: flex; }
     .nav-links a { padding: 14px 0; font-size: 1rem; width: 100%; min-height: 44px; display: flex; align-items: center; }
@@ -902,7 +886,7 @@ body { counter-reset: sec; }
     .btn { min-height: 48px; }
 
     section { padding: 84px 0; }
-    #hero { min-height: auto; padding: 132px 20px 72px; }
+    #hero { min-height: auto; padding: 108px 20px 64px; }
     .hero-inner { grid-template-columns: 1fr; gap: 40px; }
     .hero-content { text-align: center; max-width: 720px; margin: 0 auto; }
     .hero-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; margin: 0 auto; }

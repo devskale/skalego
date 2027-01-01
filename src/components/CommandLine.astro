@@ -1,0 +1,43 @@
+---
+// One shell command with a copy button. Works without JS (text stays selectable).
+interface Props { command: string; label: string }
+const { command, label } = Astro.props;
+---
+
+<div class="cmd">
+  <code>{command}</code>
+  <button type="button" data-cmd={command} aria-label={label}>Kopieren</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button[data-cmd]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.cmd ?? '');
+        b.textContent = 'Kopiert';
+      } catch {
+        b.textContent = 'Nicht möglich';
+      }
+      setTimeout(() => { b.textContent = 'Kopieren'; }, 1600);
+    })
+  );
+</script>
+
+<style>
+  .cmd {
+    display: flex; align-items: center; gap: 12px; max-width: 100%;
+    padding: 8px 8px 8px 18px; border: 1px solid var(--border-strong);
+    border-radius: var(--radius); background: var(--bg-alt);
+  }
+  .cmd code {
+    flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; padding: 6px 0;
+    font-family: var(--mono); font-size: 0.84rem; color: var(--text);
+  }
+  .cmd button {
+    flex: none; min-width: 88px; min-height: 40px; padding: 0 14px; cursor: pointer;
+    font: 500 0.84rem var(--font); color: var(--text-bright);
+    background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+  }
+  .cmd button:hover { border-color: var(--red); }
+  .cmd button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+</style>

@@ -1,5 +1,5 @@
 ---
-// Clients belt — marquee of customer logos. Belt paused on hover (layout.css).
+// Clients belt — static row of customer logos.
 // href optional — only linked clients get an <a> wrapper
 const logos = [
   { src: '/sylents.png', alt: 'sylents', dark: true, w: 300, h: 88 },
@@ -11,31 +11,36 @@ const logos = [
 ---
 
 <section id="clients" class="clients-bar">
-  <p class="belt-label reveal">Im Einsatz bei</p>
-  <div class="belt-mask">
-    <div class="belt-track">
-      <div class="belt-copy">
-        {logos.map((l) =>
-          l.href ? (
-            <a href={l.href} target="_blank" rel="noopener">
-              <img src={l.src} alt={l.alt} width={l.w} height={l.h} class={`belt-logo ${l.dark ? 'belt-logo-dark' : ''}`} loading="lazy" />
-            </a>
-          ) : (
-            <img src={l.src} alt={l.alt} width={l.w} height={l.h} class={`belt-logo ${l.dark ? 'belt-logo-dark' : ''}`} loading="lazy" />
-          )
-        )}
-      </div>
-      <div class="belt-copy" aria-hidden="true">
-        {logos.map((l) =>
-          l.href ? (
-            <a href={l.href} tabindex="-1" aria-hidden="true">
-              <img src={l.src} alt="" width={l.w} height={l.h} class={`belt-logo ${l.dark ? 'belt-logo-dark' : ''}`} loading="lazy" />
-            </a>
-          ) : (
-            <img src={l.src} alt="" width={l.w} height={l.h} class={`belt-logo ${l.dark ? 'belt-logo-dark' : ''}`} loading="lazy" />
-          )
-        )}
-      </div>
-    </div>
+  <div class="container">
+    <p class="belt-label">Im Einsatz bei</p>
+    <ul class="logos">
+      {logos.map((l) => {
+        const cls = `belt-logo ${l.dark ? 'belt-logo-dark' : ''}`;
+        return (
+          <li>
+            {l.href ? (
+              <a href={l.href} target="_blank" rel="noopener"><img src={l.src} alt={l.alt} width={l.w} height={l.h} class={cls} loading="lazy" /></a>
+            ) : (
+              <img src={l.src} alt={l.alt} width={l.w} height={l.h} class={cls} loading="lazy" />
+            )}
+          </li>
+        );
+      })}
+    </ul>
   </div>
 </section>
+
+<style>
+  .logos {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 40px;
+  }
+  .logos a { display: block; line-height: 0; }
+  .logos a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 2px; }
+  .logos .belt-logo { height: 42px; opacity: 0.85; }
+  @media (max-width: 760px) {
+    .logos { justify-content: center; }
+    .logos .belt-logo { height: 32px; }
+  }
+</style>
+
