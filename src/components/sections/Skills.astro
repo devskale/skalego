@@ -56,7 +56,7 @@ const skills = (entry?.data.skills ?? []).filter((s) => !s.hidden && own.include
   .sk__list code::before { content: '>'; color: var(--red-bright); font-weight: 500; }
   .sk__list span { display: block; margin-top: 10px; font-size: 0.9rem; color: var(--text-dim); line-height: 1.5; }
   .sk__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .sk__foot :global(.cmd) { flex: 0 1 460px; min-width: 0; }
+  .sk__foot :global(.cmd) { flex: 0 1 560px; min-width: 0; }
   @media (max-width: 900px) { .sk__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 480px) {
     .sk__list { grid-template-columns: 1fr; }
