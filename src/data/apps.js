@@ -69,6 +69,7 @@ export const apps = [
     desc: 'Online PDF Annotator: Textfelder ins PDF setzen, z. B. „Bezahlt am 15.1.“ auf eine Rechnung, und als neue Datei speichern. Ohne Server-Upload.',
     page: {
       slug: 'pdf-annotator',
+      hreflangEn: 'https://skale.dev/pdf-editor/',
       title: 'PDF Annotator online: kostenlos & ohne Upload | skale.dev',
       h1: 'PDF Annotator online: Text und Anmerkungen ins PDF setzen',
       intro: 'Kostenloser Online PDF Annotator: Anmerkungen wie „Bezahlt am 15.1.“ direkt ins PDF schreiben und speichern. Ohne Anmeldung, die Datei bleibt auf dem Gerät.',

@@ -56,6 +56,13 @@ const jsonld = {
 
 <BaseLayout title={page.title} description={page.intro} path={`/apps/${page.slug}/`}>
   <Fragment slot="head">
+    {page.hreflangEn && (
+      <>
+        <link rel="alternate" hreflang="de" href={url} />
+        <link rel="alternate" hreflang="en" href={page.hreflangEn} />
+        <link rel="alternate" hreflang="x-default" href={page.hreflangEn} />
+      </>
+    )}
     <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
   </Fragment>
 
