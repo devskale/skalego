@@ -6,7 +6,46 @@ import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { buildRegistry, bashScript, notFoundText, piScript } from './scripts/skills-lib.mjs';
+
+/** Real git commit date (ISO 8601) for a route's source file(s) — graceful undefined if git unavailable.
+ * @param {string} url
+ */
+function gitLastmod(url) {
+  const pathname = new URL(url).pathname;
+  /** @type {string[]} */
+  let sources = [];
+  if (pathname === '/') {
+    sources = ['src/pages/index.astro', 'src/components/sections'];
+  } else if (pathname.startsWith('/blog/') && pathname !== '/blog/') {
+    const slug = pathname.replace(/^\/blog\/|\/$/g, '');
+    sources = [`src/content/blog/${slug}`];
+  } else if (pathname === '/blog/') {
+    sources = ['src/pages/blog', 'src/content/blog'];
+  } else if (pathname.startsWith('/apps/') && pathname !== '/apps/') {
+    sources = ['src/data/apps.js', 'src/pages/apps/[slug].astro'];
+  } else if (pathname === '/apps/') {
+    sources = ['src/pages/apps.astro', 'src/data/apps.js'];
+  } else if (pathname === '/skills/') {
+    sources = ['src/pages/skills', 'src/content/blog/recommended-skills'];
+  } else {
+    const slug = pathname.replace(/^\/|\/$/g, '');
+    const astroFile = `src/pages/${slug}.astro`;
+    if (fs.existsSync(astroFile)) sources = [astroFile];
+  }
+  if (!sources.length) return undefined;
+  try {
+    const iso = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...sources], {
+      encoding: 'utf8',
+      timeout: 5000,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return iso || undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 // skillsStatic — write one static install-script file per skill into dist/s/<slug>
 // at build done. Serves `curl -fsSL https://skale.dev/s/<slug> | bash` from plain
@@ -48,6 +87,10 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: (page) => !page.endsWith('/erstgespraech/bestaetigen/'),
+      serialize(item) {
+        const lastmod = gitLastmod(item.url);
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
     isDev ? keystatic() : null,
     skillsStatic(),

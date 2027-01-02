@@ -1,0 +1,38 @@
+# skale.dev
+
+> Individuelles KI Engineering für Unternehmen aus Österreich: KI-Agenten für eigene Geschäftsprozesse, On-Premise LLMs auf eigener Hardware und frei nutzbare Web- & Agenten-Tools.
+
+## Services & KI Engineering
+
+- [Startseite](https://skale.dev/): Überblick über KI Engineering, Referenzen, Use Cases und Live-Tools.
+- [KI Engineering](https://skale.dev/ai-engineering/): Agenten, RAG, Workflows und Integration in bestehende Unternehmensprozesse.
+- [On-Premise KI & LLMs selbst hosten](https://skale.dev/on-premise-ki/): DSGVO-konforme Open-Weight-Modelle (Llama, Qwen, DeepSeek) auf eigener Hardware mit Ollama und vLLM.
+- [Agent Coding](https://skale.dev/agent-coding/): Software-Entwicklung mit autonomen Coding-Agenten, Review-Prozessen und Qualitätssicherung.
+
+## Produkte & kostenlose Web-Tools
+
+- [Firmenindex Österreich](https://skale.dev/firmenindex/): Echtzeit-Suche über >330.000 österreichische Unternehmen, Eigentümerstrukturen, Personen, Bilanzen und Zeitreise zu jedem Stichtag (auch per Agenten-API und `.md`-Endpunkten).
+- [throway](https://skale.dev/throway/): Disposable File Sharing, Temp URLs & Agent API — Dateien, Ordner, Markdown mit Review-Kommentaren und Fotogalerien ohne Anmeldung (4h Standard-TTL, 14d für Ordner). [Deutsche Übersicht](https://skale.dev/apps/throway/) · [Agenten-Leitfaden](https://skale.dev/throway/llms.txt).
+- [PDF Annotator](https://skale.dev/pdf-editor/): Kostenloser Online PDF Annotator im Browser — Textfelder und Vermerke lokal ins PDF setzen, ohne Server-Upload. [Deutsche Übersicht](https://skale.dev/apps/pdf-annotator/).
+- [ChopDok](https://skale.dev/chopdok): PDFs und Bilder lokal im Browser zusammenfügen, teilen und neu sortieren. [Deutsche Übersicht](https://skale.dev/apps/chopdok/).
+- [Apps & Tools Übersicht](https://skale.dev/apps/): Alle frei nutzbaren Web-Tools von skale.dev.
+
+## Für KI-Agenten & Entwickler
+
+- [skale.dev API-Index für KI-Agenten](https://skale.dev/agents/): Sofort nutzbare Endpoints ohne Login (throway, Firmenindex-Daten, Skills).
+- [Skills-Verzeichnis](https://skale.dev/skills/): Installierbare Agenten-Skills per `curl -fsSL https://skale.dev/s/<slug> | bash`.
+- [Firmenindex API-Dokumentation](https://skale.dev/firmenindex/api-docs): Maschinenlesbare Abfragen auf das österreichische Firmenbuch.
+- [LLM Leaderboard (LoL)](https://skale.dev/lol/): Kuratierte Übersicht aktueller Agentic-AI-Benchmarks.
+
+## Artikel (Blog)
+
+- [On-Premise LLM selbst hosten](https://skale.dev/blog/on-premise-llm-selbst-hosten/): Hardware, VRAM-Bedarf, Ollama/vLLM-Setup und Datenschutz-Praxis.
+- [KI-Beratung für KMU](https://skale.dev/blog/ki-beratung-fuer-kmu/): Worauf es bei KI-Projekten im Mittelstand wirklich ankommt.
+- [throway: Wegwerf-Dateispeicher für KI-Agenten](https://skale.dev/blog/throway-wegwerf-dateispeicher-fuer-ki-agenten/): Architektur, Python-stdlib, ETag-Schutz und selbstbeschreibende API.
+- [Firmenindex Historie](https://skale.dev/blog/firmenindex-historie/): Wie der Firmenindex Österreich technisch entstanden ist.
+- [Empfohlene Agenten-Skills](https://skale.dev/blog/recommended-skills/): Auswahl erprobter Skills für den Alltag mit Coding-Agenten.
+
+## Rechtliches & Kontakt
+
+- [Impressum](https://skale.dev/impressum/) · [Datenschutz](https://skale.dev/datenschutz/) · [Nutzungsbedingungen](https://skale.dev/tos/)
+- Betreiber: DI Johann Waldherr, skale.dev (Österreich) — https://skale.dev/#contact
