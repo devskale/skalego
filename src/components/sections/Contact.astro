@@ -28,8 +28,13 @@ const steps = ['Thema', 'Einschätzung', 'Rückruf'];
 
     <!-- no-JS fallback; hidden once the form boots -->
     <div class="eg__card eg__fallback reveal" data-eg-fallback>
-      <p>Schreiben Sie uns kurz, worum es geht, wir melden uns für einen Termin.</p>
-      <a href="mailto:dev@skale.dev?subject=Erstgespr%C3%A4ch%20KI-Projekt" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
+      <span class="eg__kicker">Direktkontakt</span>
+      <h3 class="eg__h">Kurz schildern, direkt sprechen.</h3>
+      <p>Schreiben Sie uns kurz, worum es geht. Wir melden uns direkt mit Terminvorschlägen.</p>
+      <div class="eg__fallback-actions">
+        <a href="mailto:dev@skale.dev?subject=Erstgespr%C3%A4ch%20KI-Projekt" class="btn btn-primary btn-lg">Erstgespräch vereinbaren</a>
+      </div>
+      <p class="eg__meta">Direkt mit DI Johann Waldherr · Wien &amp; DACH · unverbindlich</p>
     </div>
 
     <form class="eg__card reveal" data-eg novalidate hidden>
@@ -329,10 +334,25 @@ const steps = ['Thema', 'Einschätzung', 'Rückruf'];
   .eg__facts a { color: var(--text-bright); text-underline-offset: 3px; }
 
   .eg__card {
-    background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 24px;
-    padding: 28px; box-shadow: 0 40px 90px -50px rgba(229, 57, 53, 0.45);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+    border: 1px solid var(--border-strong); border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 60px -28px rgba(0, 0, 0, 0.85);
   }
-  .eg__fallback { display: grid; gap: 20px; justify-items: start; color: var(--text-dim); }
+  .eg__fallback { display: grid; gap: 14px; justify-items: start; color: var(--text-dim); }
+  .eg__fallback .eg__h { margin: 0; }
+  .eg__fallback > p { margin: 0; font-size: 0.96rem; line-height: 1.6; max-width: 44ch; }
+  .eg__kicker {
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-bright);
+  }
+  .eg__fallback-actions { margin-top: 8px; }
+  .eg__meta {
+    width: 100%; margin-top: 10px !important; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono); font-size: 0.75rem !important;
+    color: var(--text-faint); letter-spacing: 0.01em;
+  }
   .eg__card[hidden], .eg__pane[hidden] { display: none; }
 
   /* progress: named steps, finished ones stay clickable */

@@ -193,21 +193,32 @@ body {
 }
 .btn[hidden] { display: none; }
 .btn:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-.btn-primary { background: linear-gradient(180deg, #d93a34, var(--red-btn)); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,0.22) inset, 0 10px 32px -8px rgba(229,57,53,0.55); }
-.btn-primary:hover { background: var(--red-btn-hover); transform: translateY(-1px); box-shadow: 0 8px 28px rgba(229,57,53,0.28); }
+.btn-primary {
+    background: linear-gradient(180deg, #d93a34, var(--red-btn));
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.24) inset, 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+.btn-primary:hover {
+    background: linear-gradient(180deg, #e5433d, var(--red-btn-hover));
+    border-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.28) inset, 0 6px 18px -6px rgba(0, 0, 0, 0.72);
+}
 .btn-primary:active { transform: translateY(0) scale(0.98); }
 .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
 .btn-outline:hover { border-color: var(--text-dim); color: var(--text-bright); background: var(--bg-card); }
 .btn-outline:active { transform: scale(0.98); }
 .btn-lg { padding: 15px 30px; font-size: 1rem; }
 
-/* nav CTA: ghost button variant */
+/* nav CTA: concentric pill button inside the floating pill nav */
 .btn-nav-cta {
-    color: var(--text) !important; padding: 8px 16px !important;
-    border: 1px solid var(--border) !important; border-radius: var(--radius-sm) !important;
+    color: var(--text-bright) !important; padding: 9px 18px !important;
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid var(--border-strong) !important; border-radius: var(--radius-pill) !important;
     font-weight: 500 !important; transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background 0.18s var(--ease);
 }
-.btn-nav-cta:hover { color: var(--text-bright) !important; border-color: var(--red) !important; background: var(--red-soft) !important; }
+.btn-nav-cta:hover { color: #fff !important; border-color: var(--red) !important; background: var(--red-soft) !important; }
 
 /* ---- MODELS TABLE ---- */
 .table-scroll { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
@@ -396,30 +407,32 @@ tr:hover .lol-picon { filter: none; opacity: 1; }
    ============================================================ */
 
 /* ---- NAV ---- */
-/* floating pill: the bar itself is transparent, the inner row is the surface */
+/* floating pill: subtle top fade prevents bright content peeking above the pill */
 #nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-    padding: 12px 16px 0; pointer-events: none;
+    padding: 12px 16px 14px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(8, 8, 10, 0.86) 0%, rgba(8, 8, 10, 0.32) 62%, transparent 100%);
 }
 .nav-inner {
     pointer-events: auto;
     max-width: 1148px; margin: 0 auto; padding: 0 10px 0 22px;
     height: 56px; display: flex; align-items: center; justify-content: space-between;
-    background: rgba(16, 16, 19, 0.62);
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    background: rgba(11, 11, 14, 0.84);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
     border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
-    transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.75);
+    transition: background 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 #nav.nav-scrolled .nav-inner {
-    background: rgba(12, 12, 15, 0.88);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+    background: rgba(10, 10, 13, 0.93);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 18px 40px -16px rgba(0, 0, 0, 0.92);
 }
 .nav-logo { display: flex; align-items: center; gap: 2px; text-decoration: none; }
 .nav-links { display: flex; align-items: center; gap: 30px; }
 .nav-links a {
-    color: var(--text-dim); text-decoration: none; font-size: 0.88rem;
+    color: #a1a1aa; text-decoration: none; font-size: 0.88rem;
     font-weight: 500;
     /* opacity included: the :has() dim above must fade, not snap (flicker fix) */
     transition: color 0.18s var(--ease), opacity 0.18s var(--ease);
@@ -519,8 +532,8 @@ body { counter-reset: sec; }
 .section-title {
     font-family: var(--display);
     font-size: clamp(2.05rem, 4.7vw, 3.9rem);
-    font-weight: 650; color: var(--text-bright); line-height: 1.02;
-    letter-spacing: -0.045em; text-wrap: balance;
+    font-weight: 650; color: var(--text-bright); line-height: 1.06;
+    letter-spacing: -0.03em; text-wrap: balance;
 }
 @media (min-width: 961px) {
     .section-head {

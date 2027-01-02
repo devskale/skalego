@@ -5,7 +5,8 @@ const { command, label } = Astro.props;
 ---
 
 <div class="cmd">
-  <code>{command}</code>
+  <span class="cmd__prompt" aria-hidden="true">$</span>
+  <div class="cmd__scroll" tabindex="0" aria-label={label}><code>{command}</code></div>
   <button type="button" data-cmd={command} aria-label={label}>Kopieren</button>
 </div>
 
@@ -15,29 +16,51 @@ const { command, label } = Astro.props;
       try {
         await navigator.clipboard.writeText(b.dataset.cmd ?? '');
         b.textContent = 'Kopiert';
+        b.dataset.copied = 'true';
       } catch {
         b.textContent = 'Nicht möglich';
       }
-      setTimeout(() => { b.textContent = 'Kopieren'; }, 1600);
+      setTimeout(() => {
+        b.textContent = 'Kopieren';
+        delete b.dataset.copied;
+      }, 1600);
     })
   );
 </script>
 
 <style>
   .cmd {
-    display: flex; align-items: center; gap: 12px; max-width: 100%;
-    padding: 8px 8px 8px 18px; border: 1px solid var(--border-strong);
-    border-radius: var(--radius); background: var(--bg-alt);
+    display: flex; align-items: center; gap: 10px; max-width: 100%;
+    padding: 6px 6px 6px 14px; border: 1px solid var(--border-strong);
+    border-radius: 12px; background: #0a0a0d;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
   }
+  .cmd__prompt {
+    flex: none; font-family: var(--mono); font-size: 0.82rem; font-weight: 600;
+    color: var(--red-bright); user-select: none;
+  }
+  .cmd__scroll {
+    flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent);
+  }
+  .cmd__scroll::-webkit-scrollbar { display: none; }
+  .cmd__scroll:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 4px; }
   .cmd code {
-    flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; padding: 6px 0;
-    font-family: var(--mono); font-size: 0.84rem; color: var(--text);
+    display: block; white-space: nowrap; line-height: 1.5; padding: 6px 20px 6px 0;
+    font-family: var(--mono); font-size: 0.82rem; color: var(--text-bright);
   }
   .cmd button {
-    flex: none; min-width: 88px; min-height: 40px; padding: 0 14px; cursor: pointer;
-    font: 500 0.84rem var(--font); color: var(--text-bright);
-    background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+    flex: none; min-width: 82px; min-height: 36px; padding: 0 12px; cursor: pointer;
+    font: 500 0.76rem var(--mono); letter-spacing: 0.01em; color: var(--text);
+    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background 0.18s var(--ease);
   }
-  .cmd button:hover { border-color: var(--red); }
-  .cmd button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  .cmd button:hover { border-color: rgba(255, 255, 255, 0.24); color: var(--text-bright); background: rgba(255, 255, 255, 0.09); }
+  .cmd button[data-copied='true'] { border-color: rgba(95, 208, 104, 0.45); color: #86efac; background: rgba(95, 208, 104, 0.1); }
+  .cmd button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  @media (max-width: 760px) {
+    .cmd button { min-height: 40px; }
+  }
 </style>

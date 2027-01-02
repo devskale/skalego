@@ -36,13 +36,30 @@ const skills = (entry?.data.skills ?? []).filter((s) => !s.hidden && own.include
 </section>
 
 <style>
-  .sk__head p { margin-top: 18px; font-size: 1.12rem; color: var(--text); }
+  .sk__head p { margin-top: 18px; font-size: 1.12rem; color: var(--text-dim); max-width: 54ch; }
   .sk__list {
-    list-style: none; margin: 48px 0 44px; padding: 0;
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px;
+    list-style: none; margin: 44px 0 36px; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
   }
-  .sk__list code { display: block; font-family: var(--mono); font-size: clamp(1.15rem, 2vw, 1.5rem); color: var(--red-bright); }
-  .sk__list span { display: block; margin-top: 6px; color: var(--text-dim); }
+  .sk__list li {
+    background: var(--bg); padding: 26px 24px;
+    transition: background 0.2s var(--ease);
+  }
+  .sk__list li:hover { background: #111115; }
+  .sk__list code {
+    display: flex; align-items: baseline; gap: 8px;
+    font-family: var(--mono); font-size: clamp(1.02rem, 1.5vw, 1.22rem); font-weight: 600;
+    letter-spacing: -0.015em; color: var(--text-bright);
+  }
+  .sk__list code::before { content: '>'; color: var(--red-bright); font-weight: 500; }
+  .sk__list span { display: block; margin-top: 10px; font-size: 0.9rem; color: var(--text-dim); line-height: 1.5; }
   .sk__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  @media (max-width: 760px) { .sk__list { grid-template-columns: 1fr 1fr; } }
+  .sk__foot :global(.cmd) { flex: 0 1 460px; min-width: 0; }
+  @media (max-width: 900px) { .sk__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) {
+    .sk__list { grid-template-columns: 1fr; }
+    .sk__foot :global(.cmd) { flex-basis: 100%; }
+  }
 </style>
