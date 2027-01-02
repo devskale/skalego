@@ -27,5 +27,7 @@ const shown = apps.filter((a) => !['throway', 'Firmenindex Österreich'].include
 
 <style>
   .apps-grid { margin-top: 48px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .apps-grid :global(.app-mini-shot) { background: none; border-bottom: 0; }
+  .apps-grid :global(.app-mini-shot img) { opacity: 1; }
   @media (max-width: 860px) { .apps-grid { grid-template-columns: 1fr; } }
 </style>

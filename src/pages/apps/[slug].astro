@@ -77,7 +77,7 @@ const jsonld = {
         <a href={toolUrl} class="btn btn-primary app-page-cta">{app.name} öffnen →</a>
       </header>
 
-        <BrowserFrame src={app.shot} alt={app.alt} url={toolUrl} loading="eager" class="app-page-shot" />
+      <BrowserFrame hero src={app.shot} alt={app.alt} url={toolUrl} loading="eager" class="app-page-shot" />
 
       {page.steps && (
         <section class="app-page-features">
@@ -172,7 +172,7 @@ const jsonld = {
   }
   .app-page-cta { margin-bottom: 4px; }
 
-  .app-page-shot { margin-bottom: 8px; }
+  .app-page-shot { margin: 8px 0 12px; }
 
   .app-page-features { padding: 44px 0 8px; }
   .app-page-links { padding: 36px 0 8px; }
