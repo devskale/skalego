@@ -27,7 +27,7 @@ export const apps = [
     desc: 'Wegwerf-Dateispeicher für Agenten und Programme. Datei hochladen, kurze URL bekommen, alles läuft nach 4 Stunden automatisch ab.',
     page: {
       slug: 'throway',
-      title: 'Datei hochladen ohne Anmeldung, Link teilen | throway',
+      title: 'throway (skale.dev): Datei hochladen ohne Anmeldung',
       h1: 'throway: Datei hochladen, Link teilen, läuft automatisch ab',
       intro: 'Dateien ohne Anmeldung hochladen und als kurze URL teilen, im Browser oder per curl. Standardmäßig wird jede Datei nach 4 Stunden automatisch gelöscht.',
       kicker: 'App · Kostenlos · Ohne Anmeldung',
