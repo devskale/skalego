@@ -18,6 +18,8 @@ Disallow: /api/
 Disallow: /firmenindex/api$
 Disallow: /firmenindex/api?
 Disallow: /firmenindex/api/
+# Beleg-/PDF-Ausschnitte im Firmenindex nicht crawlen (spart Crawl-Budget)
+Disallow: /firmenindex/beleg
 
 # Throway: Hauptseiten (/, /help, /api, /write_for_agents, /sitemap.xml, /assets) indexierbar,
 # User-Inhalte (Uploads, Bundles, Dirs, Pics) niemals crawlen/indexieren
